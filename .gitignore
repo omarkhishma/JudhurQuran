@@ -43,3 +43,14 @@ Example Data/
 
 # Pinned validation tools (Jing), fetched by sha256: uv run python -m jadhr_pipeline.lexicon_xml fetch-jing
 data/tools/
+
+# Internal working material: the plan, decisions, research notes, the design handoff, the owner's vision and the
+# coding agents' instructions. Kept beside the code for the maintainers and versioned in a private store
+# (git --git-dir=.git-internal --work-tree=.), never in this public repository.
+/.git-internal/
+/docs/
+/Claude Design Handoff/
+/Quran Idea.md
+/CLAUDE.md
+/apps/web/CLAUDE.md
+/apps/web/AGENTS.md
