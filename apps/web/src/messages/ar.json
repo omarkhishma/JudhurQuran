@@ -118,7 +118,7 @@
     "doorRead": "اقرأ",
     "doorReadSub": "المصحف كاملًا: {sc, plural, one {سورة واحدة} two {سورتان} few {{surahs} سور} many {{surahs} سورة} other {{surahs} سورة}} و{vc, plural, one {آية واحدة} two {آيتان} few {{verses} آيات} many {{verses} آية} other {{verses} آية}}، وكل كلمة مفتوحة على جذرها.",
     "doorLookup": "ابحث في المعجم",
-    "doorLookupSub": "{rc, plural, one {جذر واحد} two {جذران} few {{roots} جذور} many {{roots} جذرًا} other {{roots} جذر}} و{lc, plural, one {كلمة واحدة} two {كلمتان} few {{lemmas} كلمات} many {{lemmas} كلمة} other {{lemmas} كلمة}}، وأوزانها، وما قاله فيها {lexica, plural, one {معجم واحد} two {معجمان} few {{lx} معاجم} many {{lx} معجمًا} other {{lx} معجم}}.",
+    "doorLookupSub": "{rc, plural, one {جذر واحد} two {جذران} few {{roots} جذور} many {{roots} جذرًا} other {{roots} جذر}} و{lc, plural, one {كلمة معجمية واحدة} two {كلمتان معجميتان} few {{lemmas} كلمات معجمية} many {{lemmas} كلمة معجمية} other {{lemmas} كلمة معجمية}}، وأوزانها، وما قاله فيها {lexica, plural, one {معجم واحد} two {معجمان} few {{lx} معاجم} many {{lx} معجمًا} other {{lx} معجم}}.",
     "doorMap": "ارسم الخريطة",
     "doorMapSub": "عائلة الجذر على لوحة مفتوحة: الجذر، فالصيغ، فالآيات — ثم صدّرها.",
     "everything": "كل ما في المنصة",
