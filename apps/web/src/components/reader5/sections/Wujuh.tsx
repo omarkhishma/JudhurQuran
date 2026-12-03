@@ -193,7 +193,7 @@ export function WujuhBlock({ w }: { w: WordPayload }) {
       <ContrastList items={addad} sources={r.sources} title={t("secAddad")} lead={t("addadLead")} />
       {(other.length > 0 || kin.length > 0) && (
         <details className="flex flex-col gap-2" data-testid="root-kin">
-          <summary className="cursor-pointer text-[12.5px] text-t2">{t("rootKin", { n: formatNumber(other.length + kin.length, locale) })}</summary>
+          <summary className="flex min-h-[44px] cursor-pointer items-center text-[12.5px] text-t2">{t("rootKin", { n: formatNumber(other.length + kin.length, locale) })}</summary>
           <p className="mt-1 text-[11.5px] text-t3">{t("rootKinLead")}</p>
           {other.map((e) => (
             <Entry key={e.id} e={e} src={r.sources[e.source_id]} here={here} />
