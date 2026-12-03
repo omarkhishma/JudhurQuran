@@ -773,7 +773,8 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
             </span>
           )}
         </span>
-        <span className="text-t3">{detected ? (DETECT_NOTE[detected.kind] ? t(DETECT_NOTE[detected.kind]) : "") : t("typeQuery")}</span>
+        {/* «the word itself is searched too» holds for an Arabic sūra name only: a Latin one is not searched as a word */}
+        <span className="text-t3">{detected ? (DETECT_NOTE[detected.kind] && !(detected.kind === "surah" && !hasArabic(dq)) ? t(DETECT_NOTE[detected.kind]) : "") : t("typeQuery")}</span>
         {exactHref && (
           <Link href={exactHref} className="btn ms-auto min-h-[32px]">
             {range ? t("goToRange", { ref: range }) : detected?.kind === "word_loc" ? t("goToWord", { ref: verseRef(`${exact!.key}:${detected.word}`, locale) }) : t("goToVerse", { ref: verseRef(exact!.key, locale) })}
