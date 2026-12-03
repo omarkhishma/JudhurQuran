@@ -159,6 +159,14 @@ function EntryHeader({ w }: { w: WordPayload }) {
           <p className="text-[12px] text-t3">
             {t("thisOccurrence", { ref: verseRef(occ.verse_key, locale), surah: occ.surah.name_ar })}
           </p>
+          {/* the word's plain meaning at this place, first, from the Tafsir Center — before the segments too: on a phone's
+              half sheet the meaning was below the fold, and in Arabic it led with the corpus's English (audit 27 F23;
+              research 28 Q12) */}
+          {occ.tc?.meaning[0] && occ.tc.source && (
+            <p className="mt-1 text-[15px] leading-relaxed text-t1" lang="ar" dir="rtl" data-testid="meaning-here">
+              {occ.tc.meaning[0]} <span className="text-[11.5px] text-t3">— {t("work_tafsircenter")}</span>
+            </p>
+          )}
           <div className="mt-1 flex flex-wrap items-center gap-1.5" dir="rtl">
             {occ.segments.map((s) => (
               <span key={s.index} className={"seg-chip" + (s.kind === "stem" ? " is-stem" : "")} title={s.kind === "stem" ? (locale === "ar" ? s.features?.pos?.ar : s.features?.pos?.en) : locale === "ar" ? s.label?.ar : s.label?.en}>
@@ -171,13 +179,6 @@ function EntryHeader({ w }: { w: WordPayload }) {
               </span>
             ))}
           </div>
-          {/* the word's plain meaning at this place, first, from the Tafsir Center: on a phone's half sheet the meaning
-              was below the fold, and in Arabic it led with the corpus's English (audit 27 F23) */}
-          {occ.tc?.meaning[0] && occ.tc.source && (
-            <p className="mt-1 text-[15px] leading-relaxed text-t1" lang="ar" dir="rtl" data-testid="meaning-here">
-              {occ.tc.meaning[0]} <span className="text-[11.5px] text-t3">— {t("work_tafsircenter")}</span>
-            </p>
-          )}
           {occ.gloss_en && (
             <p className="mt-1 text-[12.5px] italic text-t2" lang="en" dir="ltr">
               {occ.gloss_en} <span className="not-italic text-t3">— {t.rich("corpusGlossCredit", { term: (c) => <Term id="corpus">{c}</Term> })}</span>
