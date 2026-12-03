@@ -70,7 +70,12 @@ def test_every_verse_has_its_two_vectors_of_one_model_and_ten_neighbours_outside
         ("en", verses, 1, "saheeh"),
     ]
     assert all(r["lo"] == r["hi"] == 4 * chosen().dim for r in v)
-    models = {r["model"] for r in q("select distinct model from content.verse_vectors union select distinct model from content.verse_neighbours")}
+    models = {
+        r["model"]
+        for r in q(
+            "select distinct model from content.verse_vectors union select distinct model from content.verse_neighbours"
+        )
+    }
     assert models == {chosen().tag}
     n = q("select count(*)::int as n, count(distinct verse_id)::int as v from content.verse_neighbours")[0]
     assert n == {"n": 10 * verses, "v": verses}
@@ -100,7 +105,9 @@ def test_the_vectors_are_unit_length_and_a_verse_is_nearest_its_own_explanation(
     rng = np.random.default_rng(7)
     i = rng.choice(len(ar), 200, replace=False)
     j = (i + 1000) % len(ar)
-    assert float(np.mean(np.sum(ar[i] * en[i], axis=1))) > float(np.mean(np.sum(ar[i] * en[j], axis=1))) + 0.02
+    assert (
+        float(np.mean(np.sum(ar[i] * en[i], axis=1))) > float(np.mean(np.sum(ar[i] * en[j], axis=1))) + 0.02
+    )
 
 
 def test_a_verses_nearest_verses_are_served_as_built() -> None:
@@ -217,11 +224,19 @@ def _recall(conn, topics: list[dict], latin: bool, embed) -> tuple[float, float]
     """recall@20 of the fused ranking and of the sources' words alone, as research 25 measured them."""
     fused, words = [], []
     for t in topics:
-        rel = {r["verse_key"] for r in rows(conn, "select verse_key from content.topic_links where topic_id = :t", {"t": t["id"]})}
+        rel = {
+            r["verse_key"]
+            for r in rows(
+                conn, "select verse_key from content.topic_links where topic_id = :t", {"t": t["id"]}
+            )
+        }
         vec, _ = embed(t["q"])
         idx = semantic.index(conn)
         sem = [r for r, _ in semantic.nearest(idx, vec, "en" if latin else "ar")]
-        keys = {r["id"]: r["key"] for r in rows(conn, "select id, key from content.verses where id = any(:i)", {"i": sem})}
+        keys = {
+            r["id"]: r["key"]
+            for r in rows(conn, "select id, key from content.verses where id = any(:i)", {"i": sem})
+        }
         lex = semantic._lexical(t["q"], latin) or []
         top = [k for k, _ in semantic.fuse([keys[i] for i in sem], lex)][:20]
         fused.append(len(rel & set(top)) / min(len(rel), 20))

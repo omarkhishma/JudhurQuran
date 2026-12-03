@@ -271,7 +271,9 @@ def test_the_texts_beyond_the_quran_are_searched() -> None:
         pg = search_pg(conn, q, 40)
     assert len(held["hadith"]) >= 3 and len(held["book"]) >= 1
     for group, kind in (("texts", "hadith"), ("books", "book")):
-        assert {h["uri"] for h in pg["results"][group]} == held[kind] and pg["totals"][group] == len(held[kind])
+        assert {h["uri"] for h in pg["results"][group]} == held[kind] and pg["totals"][group] == len(
+            held[kind]
+        )
         assert {h["text"]["kind"] for h in pg["results"][group]} == {kind}
     d = search(q, limit=40)
     found = d["results"]["texts"]
@@ -280,7 +282,9 @@ def test_the_texts_beyond_the_quran_are_searched() -> None:
     for h in found[: len(held["hadith"])]:
         assert h["excerpt"].count("⁨") >= 3 and h["text"]["title_ar"] and h["top"]["title_ar"]
     books = d["results"]["books"]
-    assert {h["uri"] for h in books[: len(held["book"])]} == held["book"] and {h["text"]["kind"] for h in books} == {"book"}
+    assert {h["uri"] for h in books[: len(held["book"])]} == held["book"] and {
+        h["text"]["kind"] for h in books
+    } == {"book"}
     first = next(h for h in found if h["uri"] == "hadith:bukhari:1")
     assert first["chapter"]["title_ar"].startswith("باب كيف كان بدء الوحي") and first["start"]
     # paging one kind: the second page follows the first
@@ -384,7 +388,9 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
     assert search("2:255")["results"]["meanings"] == [] and search("2:255")["totals"].get("meanings", 0) == 0
 
 
-def test_a_failed_statement_in_the_index_path_still_falls_back_to_postgres(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_failed_statement_in_the_index_path_still_falls_back_to_postgres(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """The index path shares the request's connection: a statement of its that fails (a cold cache over the statement
     timeout, as after a restart) leaves the transaction aborted, and the fallback must not inherit it."""
     from jadhr_api import search_os
@@ -403,7 +409,16 @@ def test_a_failed_statement_in_the_index_path_still_falls_back_to_postgres(monke
 
 
 def test_a_sura_is_found_by_the_spellings_people_type() -> None:
-    for q, n in (("سورة الكهف", 18), ("يس", 36), ("surah yasin", 36), ("Surah Al-Kahf", 18), ("al baqarah", 2), ("ya sin", 36), ("surat al ikhlas", 112), ("al imran", 3)):
+    for q, n in (
+        ("سورة الكهف", 18),
+        ("يس", 36),
+        ("surah yasin", 36),
+        ("Surah Al-Kahf", 18),
+        ("al baqarah", 2),
+        ("ya sin", 36),
+        ("surat al ikhlas", 112),
+        ("al imran", 3),
+    ):
         d = search(q)
         assert d["detected"]["kind"] == "surah", q
         assert d["detected"]["surah"] == n, q

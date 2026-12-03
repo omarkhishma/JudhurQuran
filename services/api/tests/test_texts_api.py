@@ -37,7 +37,11 @@ BOOKS = yaml.safe_load((REPO / "data/books.yaml").read_text(encoding="utf-8"))["
 
 def test_the_shelf_lists_the_seven_collections_after_the_quran_then_the_books() -> None:
     shelf = get("/api/v1/texts")["data"]
-    assert [t["slug"] for t in shelf] == ["quran", *[c["slug"] for c in COLLECTIONS], *[b["slug"] for b in BOOKS]]
+    assert [t["slug"] for t in shelf] == [
+        "quran",
+        *[c["slug"] for c in COLLECTIONS],
+        *[b["slug"] for b in BOOKS],
+    ]
     assert all(t["kind"] == "book" and t["info"]["version"] for t in shelf[1 + len(COLLECTIONS) :])
     for t, c in zip(shelf[1 : 1 + len(COLLECTIONS)], COLLECTIONS, strict=True):
         assert t["kind"] == "hadith" and t["passage_count"] == len(_records(c["edition"]))

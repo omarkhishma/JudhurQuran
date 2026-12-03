@@ -344,7 +344,11 @@ TRUNCATE_ORDER = [
 
 
 def _rows(
-    path: Path, columns: list[str], json_cols: set[str], rename: dict[str, str], decode: dict[str, Any] | None = None
+    path: Path,
+    columns: list[str],
+    json_cols: set[str],
+    rename: dict[str, str],
+    decode: dict[str, Any] | None = None,
 ) -> Iterator[tuple[Any, ...]]:
     with path.open(encoding="utf-8") as fh:
         for line in fh:

@@ -25,4 +25,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.execute("alter table graphs.comments drop constraint comments_quote_gone; alter table graphs.comments drop column quote;")
+    op.execute(
+        "alter table graphs.comments drop constraint comments_quote_gone; alter table graphs.comments drop column quote;"
+    )

@@ -15,7 +15,9 @@ from jadhr_api.main import app
 
 client = TestClient(app)
 REPO = Path(__file__).resolve().parents[3]
-BOOKS = {b["slug"]: b for b in yaml.safe_load((REPO / "data/books.yaml").read_text(encoding="utf-8"))["books"]}
+BOOKS = {
+    b["slug"]: b for b in yaml.safe_load((REPO / "data/books.yaml").read_text(encoding="utf-8"))["books"]
+}
 DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
@@ -38,7 +40,9 @@ def test_a_books_card_is_its_versions_header() -> None:
     editor = re.search(r"#META# 040\.EdEDITOR\s*::\s*(.+)", raw).group(1).strip()
     assert b["kind"] == "book" and b["title_ar"] == title and b["author_ar"] == "الطبري"
     assert b["info"]["edition"]["editor"] == editor and editor in b["meta_ar"]
-    assert b["info"]["version"] == BOOKS["tabari-jamicbayan"]["version"] and b["source"]["id"] == "openiti-books"
+    assert (
+        b["info"]["version"] == BOOKS["tabari-jamicbayan"]["version"] and b["source"]["id"] == "openiti-books"
+    )
     # its volumes are those its page markers name
     vols = {int(v) for v in re.findall(r"PageV(\d+)P\d+", raw)} - {0}
     assert b["info"]["volumes"] == len(vols) and b["info"]["pages_trusted"]
@@ -56,7 +60,9 @@ def test_a_paragraph_is_cited_by_the_printed_page_it_opens_on() -> None:
         "base": p["cite"]["base"],
     }
     # the author, the work and the editor, which a page of it is cited after (B56)
-    assert p["cite"]["ar"].startswith(p["cite"]["base"] + "، ") and not re.search(r"ف[٠-٩]+$", p["cite"]["base"])
+    assert p["cite"]["ar"].startswith(p["cite"]["base"] + "، ") and not re.search(
+        r"ف[٠-٩]+$", p["cite"]["base"]
+    )
     # one volume: «ص٤٩، ف١»
     assert p["cite"]["ar"].endswith(f"ص{page}، ف{p['meta']['on_page']}".translate(DIGITS))
     # many volumes: «١/٣، ف٢»

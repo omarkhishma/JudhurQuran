@@ -244,7 +244,10 @@ def test_lemmas_by_id_give_their_slugs() -> None:
     assert set(by) == {ilm["lemma_id"], nur["lemma_id"]}
     assert by[ilm["lemma_id"]]["slug"] == "ilm" and by[ilm["lemma_id"]]["root"] == "علم"
     assert client.get("/api/v1/lemmas", params={"ids": "a,b"}).status_code == 400
-    assert client.get("/api/v1/lemmas", params={"ids": ",".join(str(i) for i in range(1, 202))}).status_code == 422
+    assert (
+        client.get("/api/v1/lemmas", params={"ids": ",".join(str(i) for i in range(1, 202))}).status_code
+        == 422
+    )
 
 
 def test_roots_by_key_count_their_patterns_and_words() -> None:
@@ -270,7 +273,9 @@ def test_root_graph_groups_its_words_by_pattern() -> None:
     occ = {x["slug"]: x["occurrences"] for x in g["lemmas"]}
     for p in g["patterns"]:
         assert p["occurrences"] == sum(occ[s] for s in p["lemmas"])
-    assert [p["occurrences"] for p in g["patterns"]] == sorted((p["occurrences"] for p in g["patterns"]), reverse=True)
+    assert [p["occurrences"] for p in g["patterns"]] == sorted(
+        (p["occurrences"] for p in g["patterns"]), reverse=True
+    )
 
 
 def test_word_verses_page_by_verse_with_every_place() -> None:
@@ -298,7 +303,9 @@ def test_word_verses_page_by_verse_with_every_place() -> None:
     assert sum(s["verses"] for s in d["surahs"]) >= d["total"]
     one = d["surahs"][0]
     narrowed = get("/api/v1/words/ilm/verses", surah=one["surah"], limit=50)
-    assert narrowed["total"] == one["verses"] and all(v["verse_key"].startswith(f"{one['surah']}:") for v in narrowed["data"])
+    assert narrowed["total"] == one["verses"] and all(
+        v["verse_key"].startswith(f"{one['surah']}:") for v in narrowed["data"]
+    )
     form = d["forms"][0]
     by_form = get("/api/v1/words/ilm/verses", form=form["form"], limit=50)
     assert by_form["total"] == form["verses"]
@@ -542,7 +549,13 @@ def test_searches_questions_and_statistics_count_in_a_tighter_bucket(monkeypatch
     )  # the rest still within the general limit
     assert c.get(heavy[1], headers={**who, "x-jadhr-internal": "t0ken"}).status_code == 200
     assert c.get(heavy[1], headers={"x-forwarded-for": "203.0.113.11"}).status_code == 200  # another address
-    for path in ("/api/v1/ask", "/api/v1/analyse", "/api/v1/analyse/form", "/api/v1/stats/matrix", "/api/v1/search"):
+    for path in (
+        "/api/v1/ask",
+        "/api/v1/analyse",
+        "/api/v1/analyse/form",
+        "/api/v1/stats/matrix",
+        "/api/v1/search",
+    ):
         assert m.HEAVY.match(path), path
     for path in (
         "/api/v1/searching",

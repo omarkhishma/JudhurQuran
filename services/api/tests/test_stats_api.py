@@ -29,10 +29,17 @@ def test_the_overview_is_the_tables_counts() -> None:
     assert o["words"] == q("select count(*)::int as n from content.words")[0]["n"]
     assert o["verses"] == q("select count(*)::int as n from content.verses")[0]["n"] == 6236
     assert o["surahs"] == 114
-    assert o["roots"] == q("select count(distinct root_id)::int as n from content.words where root_id is not null")[0]["n"]
-    hapax = q("select count(*)::int as n from (select lemma_id from content.words where lemma_id is not null group by 1 having count(*) = 1) x")
+    assert (
+        o["roots"]
+        == q("select count(distinct root_id)::int as n from content.words where root_id is not null")[0]["n"]
+    )
+    hapax = q(
+        "select count(*)::int as n from (select lemma_id from content.words where lemma_id is not null group by 1 having count(*) = 1) x"
+    )
     assert o["hapax_lemmas"] == hapax[0]["n"]
-    longest = q("select v.key, count(*)::int as n from content.words w join content.verses v on v.id = w.verse_id group by v.key order by n desc limit 1")[0]
+    longest = q(
+        "select v.key, count(*)::int as n from content.words w join content.verses v on v.id = w.verse_id group by v.key order by n desc limit 1"
+    )[0]
     assert o["longest_verse"] == {"key": longest["key"], "words": longest["n"]}
     assert o["place"]["meccan"]["surahs"] + o["place"]["medinan"]["surahs"] == 114
     assert "unit" in o["method"] and o["method"]["counted"]
@@ -46,7 +53,10 @@ def test_frequency_is_a_group_by_of_the_words() -> None:
         tags=sorted(_FUNCTION_TAGS),
     )
     assert [(i["key"], i["count"]) for i in f["items"]][:5] == [(w["key"], w["n"]) for w in want][:5]
-    total = q("select count(*)::int as n from content.words where not (pos = any(:tags))", tags=sorted(_FUNCTION_TAGS))[0]["n"]
+    total = q(
+        "select count(*)::int as n from content.words where not (pos = any(:tags))",
+        tags=sorted(_FUNCTION_TAGS),
+    )[0]["n"]
     assert f["total_words"] == total and f["items"][0]["share"] == round(f["items"][0]["count"] / total, 5)
     medinan = get("/api/v1/stats/frequency", kind="lemma", place="medinan", content=False, limit=3)
     want = q(
@@ -59,7 +69,12 @@ def test_frequency_is_a_group_by_of_the_words() -> None:
 
 def test_a_roots_distribution_counts_each_of_its_words_once() -> None:
     d = get("/api/v1/stats/distribution", root="علم")
-    by = {r["surah"]: r["n"] for r in q("select w.surah, count(*)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = 'علم' group by w.surah")}
+    by = {
+        r["surah"]: r["n"]
+        for r in q(
+            "select w.surah, count(*)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = 'علم' group by w.surah"
+        )
+    }
     assert d["total"] == sum(by.values()) == sum(d["pages"]) == sum(d["juz"])
     assert {s["surah"]: s["count"] for s in d["surahs"] if s["count"]} == by
     assert len(d["pages"]) == 604 and len(d["surahs"]) == 114
@@ -76,8 +91,13 @@ def test_collocations_are_the_shared_verses_and_their_measures() -> None:
         k=top["key"],
     )[0]["n"]
     assert top["verses"] == shared
-    v1 = q("select count(distinct verse_id)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = 'علم'")[0]["n"]
-    v2 = q("select count(distinct verse_id)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = :k", k=top["key"])[0]["n"]
+    v1 = q(
+        "select count(distinct verse_id)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = 'علم'"
+    )[0]["n"]
+    v2 = q(
+        "select count(distinct verse_id)::int as n from content.words w join content.roots r on r.id = w.root_id where r.key = :k",
+        k=top["key"],
+    )[0]["n"]
     assert c["verses"] == v1 and top["verses_of_root"] == v2
     assert top["pmi"] == round(math.log2(shared * 6236 / (v1 * v2)), 3)
     assert all(i["verses"] >= c["min_shared"] for i in c["items"])
@@ -113,10 +133,15 @@ def test_the_network_keeps_only_reported_associations() -> None:
     n = get("/api/v1/stats/network", top=40, per_node=3)
     keys = {x["key"] for x in n["nodes"]}
     assert len(keys) == 40
-    assert n["edges"] and all(e["a"] in keys and e["b"] in keys and e["verses"] >= 3 and e["pmi"] > 0 for e in n["edges"])
+    assert n["edges"] and all(
+        e["a"] in keys and e["b"] in keys and e["verses"] >= 3 and e["pmi"] > 0 for e in n["edges"]
+    )
 
 
 def test_rank_frequency_sums_to_every_word_with_a_lemma() -> None:
     r = get("/api/v1/stats/rank-frequency")
-    assert sum(r["counts"]) == q("select count(*)::int as n from content.words where lemma_id is not null")[0]["n"]
+    assert (
+        sum(r["counts"])
+        == q("select count(*)::int as n from content.words where lemma_id is not null")[0]["n"]
+    )
     assert r["counts"] == sorted(r["counts"], reverse=True) and r["cumulative"][-1] == 1.0
