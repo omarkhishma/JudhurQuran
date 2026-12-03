@@ -152,3 +152,15 @@ test("the page passes axe in both themes and fits a phone (P18)", async ({ page,
     if (isMobile) await expectNoHorizontalScroll(page);
   }
 });
+
+test("a difference asked is answered first by the book that draws it, verbatim and credited (research 28 Q09)", async ({ page }) => {
+  type A = { answer: { furuq: { heading_ar: string; text_ar: string }[] } };
+  const a = await api<A>(page, `/ask?q=${encodeURIComponent("ما الفرق بين الخوف والخشية")}`);
+  await page.goto(`/ask?q=${encodeURIComponent("ما الفرق بين الخوف والخشية")}`);
+  const f = page.getByTestId("ask-furuq");
+  await expect(f).toContainText("الفرق بين الخوف والخشية");
+  await expect(f).toContainText(a.answer.furuq[0].text_ar.slice(0, 30));
+  await expect(f).toContainText("الفروق اللغوية");
+  // before the figures
+  expect((await f.boundingBox())!.y).toBeLessThan((await page.locator(".askq-compare").boundingBox())!.y);
+});

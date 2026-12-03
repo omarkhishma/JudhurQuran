@@ -237,8 +237,28 @@ function PairView({ a, reading, q }: { a: PairAnswer; reading: Reading | null; q
   }
   const c = a.counts!;
   const rows: [string, "n" | "v" | "meccan" | "medinan"][] = [["colTimes", "n"], ["colVerses", "v"], ["placeMeccan", "meccan"], ["placeMedinan", "medinan"]];
+  const furuq = a.furuq ?? [];
   return (
     <div className="flex flex-col gap-3">
+      {/* the difference asked about, in the words of the book that draws it — first, since it is what was asked; the
+          figures follow (research 28 Q09) */}
+      {furuq.length > 0 && (
+        <section className="flex flex-col gap-2" aria-labelledby="askq-furuq" data-testid="ask-furuq">
+          <h3 id="askq-furuq" className="label-caps">{t("furuqTitle")}</h3>
+          {furuq.map((f) => (
+            <figure key={f.id} className="rounded-xl border border-line bg-card-2 p-3">
+              <p className="text-[14px] font-semibold" lang="ar" dir="rtl">{f.heading_ar}</p>
+              <blockquote className="ar-classical mt-1 text-[17px] leading-[1.95] text-t1" lang="ar" dir="rtl">
+                {f.text_ar}
+              </blockquote>
+              <figcaption className="mt-1.5 text-[11.5px] text-t3">
+                {[locale === "ar" ? f.author_ar : f.author_en, locale === "ar" ? f.title_ar : f.title_en, f.page ? t("furuqPage", { vol: formatNumber(f.page_vol ?? 1, locale), page: formatNumber(f.page, locale) }) : null].filter(Boolean).join("، ")}
+                {!f.review && <span className="block">{t("furuqExtracted")}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
       <table className="askq-compare">
         <thead>
           <tr>
@@ -278,7 +298,7 @@ function PairView({ a, reading, q }: { a: PairAnswer; reading: Reading | null; q
         <p className="text-[13px] text-t2">{t("relationsSet", { relations: a.relations.map((r) => t(`rel_${r.relation}`)).join("، ") })}</p>
       )}
       {a.verses.length > 0 && <Verses items={a.verses} />}
-      <p className="text-[11.5px] text-t3">{t("compareNote")}</p>
+      <p className="text-[11.5px] text-t3">{t(furuq.length > 0 ? "compareNoteNumbers" : "compareNote")}</p>
     </div>
   );
 }

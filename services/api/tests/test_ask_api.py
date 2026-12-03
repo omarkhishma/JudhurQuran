@@ -170,6 +170,18 @@ def test_where_lists_the_surahs_by_their_count_and_the_first_verses() -> None:
     assert len(a["first"]) == 10 and a["first"][0]["key"].startswith("2:")
 
 
+def test_a_difference_asked_is_answered_by_the_book_that_draws_it() -> None:
+    """research 28 Q09: «ما الفرق بين الخوف والخشية» quotes al-ʿAskarī's chapter on the pair, verbatim, with its page."""
+    a = client.get("/api/v1/ask", params={"q": "ما الفرق بين الخوف والخشية"}).json()["answer"]
+    assert a["kind"] == "compare"
+    f = a["furuq"][0]
+    row = q("select c.text_ar, e.heading_ar from content.relation_candidates c join content.relation_entries e on e.id = c.entry_id where c.id = 'askari-furuq:0696:r'")[0]
+    assert f["heading_ar"] == row["heading_ar"] == "الفرق بين الخوف والخشية"
+    assert f["text_ar"] == row["text_ar"] and (f["page_vol"], f["page"]) == (1, 241)
+    # two words no chapter sets apart are answered with the figures alone
+    assert client.get("/api/v1/ask", params={"q": "قارن بين الشمس والقمر"}).json()["answer"]["furuq"] == []
+
+
 def test_two_words_compared_and_together_count_their_shared_verses() -> None:
     shared = q(
         """select count(*)::int as n from (select verse_id from content.words w join content.lemmas l on l.id = w.lemma_id

@@ -999,7 +999,36 @@ def _pair(conn: Connection, r: Reading, kind: str, limit: int, offset: int) -> d
             for kind_, items in word_relations(conn, a["slug"]).items():
                 rel += [{"relation": kind_, **x} for x in items if x.get("slug") == b["slug"]]
         out["relations"] = rel
+        out["furuq"] = _furuq(conn, a.get("root_key") or a.get("key"), b.get("root_key") or b.get("key"))
     return out
+
+
+def _furuq(conn: Connection, ra: str | None, rb: str | None, limit: int = 3) -> list[dict[str, Any]]:
+    """What the books of furūq say of two words (research 28 Q09): the chapters that set one against the other —
+    al-ʿAskarī's «الفرق بين الخوف والخشية» — quoted as the book gives them, with the book, its page and the board's
+    verdict where it has read them; a chapter it rejected is left out, and an end it mapped to another root moves."""
+    from . import board
+
+    if not ra or not rb or ra == rb:
+        return []
+    moved = [i for i, v in board.layer(conn, "relation_candidates").items() if {ra, rb} & set((v["value"].get("ends") or {}).values())]
+    cands = rows(
+        conn,
+        """select c.id, c.source_id, c.entry_id, c.root_key, c.target_root_key, c.text_ar, c.locator, c.page_vol, c.page,
+                  c.status, e.heading_ar, s.title_ar, s.title_en, s.author_ar, s.author_en, s.death_hijri,
+                  s.attribution_ar, s.attribution_en
+             from content.relation_candidates c join content.relation_entries e on e.id = c.entry_id
+             join content.relation_sources s on s.id = c.source_id
+            where c.type = 'furuq_contrast'
+              and ((c.root_key = :a and c.target_root_key = :b) or (c.root_key = :b and c.target_root_key = :a)
+                   or c.id = any(cast(:moved as text[])))
+            order by s.sort_order, c.entry_id, c.id""",
+        {"a": ra, "b": rb, "moved": moved},
+    )
+    out = [c for c in board.marked(conn, "relation_candidates", cands) if {c["root_key"], c["target_root_key"]} == {ra, rb}]
+    # a chapter naming only the two first, then those that set them among more words
+    out.sort(key=lambda c: len(re.findall(r"\s(?:و|بين)", c["heading_ar"] or "")))
+    return out[:limit]
 
 
 def _theme(conn: Connection, r: Reading, limit: int) -> dict[str, Any]:

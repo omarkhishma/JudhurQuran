@@ -4956,6 +4956,10 @@
     "unresolved_surah": "We could not tell the surah. Choose it above.",
     "unresolved_focus": "Choose above what you are asking about.",
     "fallbackLead": "And this is what search by meaning found for your question",
-    "noModel": "No language model writes anything you read here: the figures are the Quranic Arabic Corpus's, the meanings are their books', credited, and the sentences are fixed templates we fill with the numbers."
+    "noModel": "No language model writes anything you read here: the figures are the Quranic Arabic Corpus's, the meanings are their books', credited, and the sentences are fixed templates we fill with the numbers.",
+    "furuqTitle": "What the books of distinctions say",
+    "furuqPage": "vol. {vol}, p. {page}",
+    "furuqExtracted": "Extracted automatically from the book's text as it stands; not yet reviewed by an editor.",
+    "compareNoteNumbers": "The figures are from the Quranic Arabic Corpus alone."
   }
 }
