@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { api, ar, arCount, arKey, expectNoHorizontalScroll } from "./helpers";
+import { api, ar, arCount, arKey, atVerse, expectNoHorizontalScroll } from "./helpers";
 
 /**
  * Reader v5 (PLAN P2, design 03): journey A and a regression test for each prototype bug that applies
@@ -27,6 +27,8 @@ async function slugAt(page: Page, loc: string): Promise<string> {
   const d = await api<{ verses: { ayah: number; words: { position: number; lemma_slug: string }[] }[] }>(page, `/surahs/${s}`);
   return d.verses.find((v) => v.ayah === a)!.words.find((w) => w.position === p)!.lemma_slug;
 }
+
+
 
 test("journey A: tap a word → entry with its root counts → family → verse → tafsir", async ({ page }) => {
   await returning(page);
@@ -273,6 +275,30 @@ test("phone: the sheet opens at half height, under the header, and grows to full
   await expectNoHorizontalScroll(page);
 });
 
+test("a first visit by a verse's address shows the verse: no tour over it, and on a phone no sheet over it (research 28 Q02)", async ({ page, isMobile }) => {
+  await page.goto("/quran/2/255");
+  const verse = page.locator('[data-verse="2:255"]');
+  await expect(verse).toBeVisible();
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("dialog", { name: "تعريف سريع" })).toHaveCount(0);
+  await expect(page).toHaveURL(/\/quran\/2\/255/);
+  if (isMobile) {
+    await expect(page.locator(".reader-v5")).not.toHaveAttribute("data-sheet", "open");
+    const box = await verse.boundingBox();
+    const vh = page.viewportSize()!.height;
+    // the verse's first line is on the screen
+    expect(box!.y).toBeLessThan(vh);
+    expect(box!.y + 40).toBeGreaterThan(0);
+  } else await expect(page.locator(".reader-panel")).toContainText("٢:٢٥٥");
+  // nor over a second address opened in the same tab; the tour waits for a later visit
+  await page.goto("/quran/18");
+  await page.waitForTimeout(800);
+  await expect(page.getByRole("dialog", { name: "تعريف سريع" })).toHaveCount(0);
+  const later = await page.context().newPage();
+  await later.goto("/quran/1");
+  await expect(later.getByRole("dialog", { name: "تعريف سريع" })).toBeVisible();
+});
+
 test("onboarding: the demo word is عِلْمًا in Ṭā Hā 20:114 (RDR-570)", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("jadhr-personal", JSON.stringify({ state: { visited: true, onboarded: false }, version: 1 })));
   await page.goto("/quran/1");
@@ -303,7 +329,7 @@ test("verse mode: the vetted occasions of revelation first, the classical books 
   const classical = k.asbab.filter((a) => a.work !== "tafsircenter");
   expect(vetted.length).toBeGreaterThan(0);
   expect(classical.length).toBeGreaterThan(0);
-  await page.goto("/quran/16/106");
+  await atVerse(page, "16:106");
   const layer = panel(page).locator(".layer", { has: page.getByRole("button", { name: /أسباب النزول/ }) });
   const layerClassical = layer.locator(".kn-layer-classical");
   // vetted narrations are shown; the classical ones sit in their own layer, closed until asked for
@@ -319,7 +345,7 @@ test("verse mode: the vetted occasions of revelation first, the classical books 
   // a verse only the classical books treat: no vetted narration, said so; their layer still closed
   const only = await api<K>(page, "/verses/102:1/knowledge");
   expect(only.asbab.every((a) => a.work !== "tafsircenter")).toBeTruthy();
-  await page.goto("/quran/102/1");
+  await atVerse(page, "102:1");
   const l2 = panel(page).locator(".layer", { has: page.getByRole("button", { name: /أسباب النزول/ }) });
   await expect(l2).toContainText("لا رواية محقَّقة");
   await expect(l2.locator(".kn-layer-classical")).not.toHaveAttribute("open", "");
@@ -539,7 +565,7 @@ test("In the Quran: the whole root and a sūra filter (RDR-558)", async ({ page 
 
 test("tafsir side by side: up to three works at once (P2.10)", async ({ page }) => {
   await returning(page);
-  await page.goto("/quran/2/255");
+  await atVerse(page, "2:255");
   const p = panel(page);
   await p.getByRole("button", { name: "جنبًا إلى جنب" }).click();
   await expect(p.locator(".tafsir-cols.is-compare > article")).toHaveCount(2);

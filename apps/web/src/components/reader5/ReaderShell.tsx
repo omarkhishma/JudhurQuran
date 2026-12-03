@@ -53,6 +53,17 @@ export function ReaderShell({ chapter, children, footer }: { chapter: ChapterInf
       useReader.getState().setMode("surah");
       setPrefs({ panelOpen: true });
     } else if (mode === "review") useReader.getState().setReview(true);
+    // a first visit by an address that names a text (not the generic entry, which opens Ask) came for that text: the
+    // tour waits for a later visit instead of covering the verse (research 28 Q02) — kept for the tab's session, so a
+    // second link opened in it is not covered either
+    let deferred = false;
+    try {
+      if (!personal.visited && !useReader.getState().ask && mode !== "ask") sessionStorage.setItem("jadhr-tour-later", "1");
+      deferred = sessionStorage.getItem("jadhr-tour-later") === "1";
+    } catch {
+      deferred = !personal.visited && mode !== "ask";
+    }
+    if (deferred) useReader.setState({ onbDeferred: true });
     personal.markVisited();
   }, [setPrefs]);
 

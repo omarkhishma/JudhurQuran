@@ -176,10 +176,12 @@ export function ReadingSurface({ chapter, initial, page, children }: { chapter: 
     if (w !== null && (w || at)) {
       openWord({ slug: w, at: at && onSurface(at) ? at : null });
       setPrefs({ panelOpen: true });
-    } else if (v && onSurface(v)) {
+    } else if (v && onSurface(v) && window.matchMedia("(min-width: 900px)").matches) {
+      // beside the text on a desktop; on a phone the verse's sheet would cover the verse the reader came to read, so the
+      // verse is shown whole and marked, its tafsīr one tap away on its own tools (research 28 Q02)
       openVerse(v);
       setPrefs({ panelOpen: true });
-    }
+    } else arrival.current = false; // nothing opened: the reader's first move is a history entry of its own
     const target = at ? anchor(at.split(":")[0], at.split(":")[1]) : v ? anchor(v.split(":")[0], v.split(":")[1]) : window.location.hash.slice(1);
     requestAnimationFrame(() => {
       const el = target ? document.getElementById(target) : resume ? document.getElementById(`v${resume.passage}`) : null;

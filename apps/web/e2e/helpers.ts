@@ -52,3 +52,13 @@ export async function followSignInLink(page: Page, path: string): Promise<void> 
   await page.goto(path);
   await page.getByRole("button", { name: "ادخل", exact: true }).click();
 }
+
+/**
+ * A verse's address with its panel open: beside the text on a desktop at once; on a phone the verse is shown whole and
+ * its sheet waits for a tap on the verse's number (research 28 Q02), so the tap is made.
+ */
+export async function atVerse(page: Page, key: string) {
+  const [s, a] = key.split(":");
+  await page.goto(`/quran/${s}/${a}`);
+  if ((page.viewportSize()?.width ?? 1440) < 900) await page.locator(`[data-verse-btn="${key}"]`).click();
+}

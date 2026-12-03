@@ -64,6 +64,8 @@ type ReaderState = {
   shapesView: "root" | "pattern";
   shapesPattern: string | null;
   onbBeat: number; // onboarding beat; session state so it survives the jump to the demo sūra
+  /** a first visit that came by a sūra, verse or word address: the tour waits for a later visit, so it hides nothing the reader came for (research 28 Q02) */
+  onbDeferred: boolean;
 
   openWord: (sel: Selection, opts?: { fromHistory?: boolean }) => void;
   openVerse: (key: string) => void;
@@ -114,6 +116,7 @@ export const useReader = create<ReaderState>((set, get) => ({
   shapesView: "root",
   shapesPattern: null,
   onbBeat: 0,
+  onbDeferred: false,
 
   openWord: (sel, opts) => {
     const s = get();

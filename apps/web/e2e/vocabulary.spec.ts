@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { api, ar } from "./helpers";
+import { api, ar, atVerse } from "./helpers";
 
 /** P3.6: how common a verse's and a sūra's words are in the Quran, shown as what it measures (L4). */
 
@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 test("verse mode states the verse's lexical level, its share of common words and its words found nowhere else", async ({ page }) => {
   const v = await api<{ lexical_profile: Profile }>(page, "/verses/2:255");
   const p = v.lexical_profile;
-  await page.goto("/quran/2/255");
+  await atVerse(page, "2:255");
   const line = page.locator(".vocab-line");
   await expect(line).toBeVisible();
   await expect(line).toContainText(`المستوى المعجمي ${ar(p.level)} من ${ar(5)}`);

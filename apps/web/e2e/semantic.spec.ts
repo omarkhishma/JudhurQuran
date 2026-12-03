@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { api, expectNoHorizontalScroll } from "./helpers";
+import { api, atVerse, expectNoHorizontalScroll } from "./helpers";
 
 /**
  * Search by meaning (P17, PV-08, PV-09, PV-14): the verses close in meaning to a search, as the API ranks them, each
@@ -90,7 +90,7 @@ test("a verse's nearest verses, computed, in its knowledge layers, as the API se
   const sim = await api<{ items: { verse: { key: string } }[] }>(page, "/verses/2:153/similar");
   expect(sim.items).toHaveLength(10);
   await returning(page);
-  await page.goto("/quran/2/153");
+  await atVerse(page, "2:153");
   const layer = page.locator(".layer").filter({ hasText: "آيات قريبة المعنى (محسوبة)" });
   await layer.locator(".layer-head").click();
   await expect(layer).toContainText("لا حكم بأن الآيتين بمعنى واحد");

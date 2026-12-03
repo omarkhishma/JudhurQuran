@@ -382,8 +382,9 @@ function Onboarding({ chapter }: { chapter: ChapterInfo }) {
   const jumpTo = useReader((s) => s.jumpTo);
   const beat = useReader((s) => s.onbBeat);
   const setBeat = useReader((s) => s.setOnbBeat);
+  const deferred = useReader((s) => s.onbDeferred);
   const hydrated = useIsClient();
-  if (!hydrated || onboarded || review) return null;
+  if (!hydrated || onboarded || review || deferred) return null;
   const b = BEATS[beat];
   return (
     <div className="onboarding popover" role="dialog" aria-label={t("onboardingLabel")}>

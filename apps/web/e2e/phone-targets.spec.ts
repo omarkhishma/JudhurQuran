@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { atVerse } from "./helpers";
 
 /**
  * Touch targets on a phone (P2.9; RDR-415, RDR-586): the header's tools at least 40 px, every control of the
@@ -38,7 +39,7 @@ test("on a phone the header's tools are at least 40 px and the sheet's controls 
   await page.getByRole("button", { name: "وسّع لوحة المعجم" }).click();
   await page.waitForTimeout(300);
   expect(await small(page, ".reader-sheet", 44), "sheet controls, full").toEqual([]);
-  await page.goto("/quran/2/255");
+  await atVerse(page, "2:255");
   await expect(sheet).toBeVisible();
   await page.waitForTimeout(400);
   expect(await small(page, ".reader-sheet", 44), "sheet controls, a verse").toEqual([]);
