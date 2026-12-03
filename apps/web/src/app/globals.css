@@ -8073,6 +8073,13 @@ a.wotd-pill:hover {
 }
 
 /* a set made by a rule (B29): the patterns to choose from, a short list that scrolls */
+/* the learner's view (research 28 Q11): one switch, set apart at the head of the reading preferences */
+.prefs-learner {
+  margin: 0 0 6px;
+  border: 1px solid color-mix(in oklab, var(--c-word) 45%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--c-word) 8%, transparent);
+}
 .set-builder-patterns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

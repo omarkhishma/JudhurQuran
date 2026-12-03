@@ -2753,7 +2753,9 @@
     "dataContextGrouped": "{from} to {to}, as {count, plural, one {one commentator groups it} other {{n} commentators group it}}",
     "forDevelopers": "For developers",
     "rootKin": "From the root's other words ({n})",
-    "rootKinLead": "Chapters and entries tied to the word's root rather than to it, or naming another of its words."
+    "rootKinLead": "Chapters and entries tied to the word's root rather than to it, or naming another of its words.",
+    "prefLearner": "Learner's view",
+    "prefLearnerHint": "Word by word, the grammar bar, study mode and term explanations — together, in one tap."
   },
   "board": {
     "reviewed": "Reviewed by the editorial board",

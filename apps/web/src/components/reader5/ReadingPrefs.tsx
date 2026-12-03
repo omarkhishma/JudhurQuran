@@ -47,6 +47,16 @@ export function ReadingPrefs({ onClose }: { onClose: (how?: "key" | "pointer") =
   return (
     <div ref={box} className="popover prefs-popover" role="dialog" aria-label={t("readingTitle")}>
       <p className="label-caps px-1.5 pb-1">{t("readingTitle")}</p>
+      {/* the learner's view in one switch, at the head: its four parts were items nine to fourteen of the list below
+          (research 28 Q11); each stays its own switch there */}
+      <div className="prefs-learner">
+        <Switch
+          checked={p.interlinear && p.grammarBand && p.wordStates && p.explainTerms}
+          onChange={(v) => p.set({ interlinear: v, grammarBand: v, wordStates: v, explainTerms: v })}
+          label={t("prefLearner")}
+          hint={t("prefLearnerHint")}
+        />
+      </div>
       <Switch checked={translationOn} onChange={(v) => p.set({ translationLine: v })} label={t("prefTranslation")} hint={t("prefTranslationHint")} />
       {translationOn && (works.data?.data.length ?? 0) > 1 && (
         // which translation the line under each verse shows (RDR-557)
