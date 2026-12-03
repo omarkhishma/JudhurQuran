@@ -56,9 +56,15 @@ export function ProfileScreen({ initialTab }: { initialTab: Tab }) {
     if (synced) void refetch();
   }, [synced, refetch]);
   const strip = useRef<HTMLDivElement>(null);
-  // on a phone the strip scrolls sideways: the open tab is brought into view, as the shared nav does
+  // on a phone the strip scrolls sideways: the open tab is brought into view inside it — sideways only, since
+  // scrollIntoView also moved the page, which opened 419 px down on a phone (research 28 Q18)
   useEffect(() => {
-    strip.current?.querySelector<HTMLElement>("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const s = strip.current;
+    const el = s?.querySelector<HTMLElement>("[aria-pressed=true]");
+    if (!s || !el) return;
+    const r = el.getBoundingClientRect();
+    const box = s.getBoundingClientRect();
+    if (r.left < box.left || r.right > box.right) s.scrollBy({ left: r.left - box.left - (box.width - r.width) / 2 });
   }, [tab]);
 
   function go(next: Tab) {

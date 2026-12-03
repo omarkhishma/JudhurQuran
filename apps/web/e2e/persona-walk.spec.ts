@@ -39,3 +39,9 @@ test("the sources page leads with the Quran's text and gives hadith and recitati
   await expect(firstCard).toContainText("مجمع الملك فهد");
   await expect(page.locator("main h2", { hasText: "الحديث وكتب التراث" })).toHaveCount(1);
 });
+
+test("the profile opens at its top on a phone (Q18)", async ({ page }) => {
+  await page.goto("/me");
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
