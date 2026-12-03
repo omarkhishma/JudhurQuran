@@ -38,6 +38,18 @@ async function seed(page: Page) {
 type Tc = { meaning: string[]; sarf: string[]; irab: string[]; qiraat_same: boolean };
 type W = { slug: string; corpus_freq: number; occurrence: { location: string; tc: Tc } };
 
+test("chapters and distinctions tied to the root only wait in a closed group, apart from what is about the word (research 28 Q10)", async ({ page }) => {
+  await seed(page);
+  await page.goto("/quran/2?w=qayyum&at=2:255:7#v255");
+  const p = panel(page);
+  const kin = p.getByTestId("root-kin");
+  await expect(kin).toBeAttached();
+  await expect(kin).not.toHaveAttribute("open", "");
+  await expect(kin).toContainText("الفرق بين المستقيم");
+  // nothing about «إقامة الصلاة» or «المستقيم» stands outside the group, as if about القيّوم
+  await expect(p.locator(".wujuh-sense:not([data-testid=root-kin] .wujuh-sense)", { hasText: "المستقيم" })).toHaveCount(0);
+});
+
 test("the word's plain meaning at its place leads the entry, in view on a phone's half sheet (audit 27 F23)", async ({ page }) => {
   await seed(page);
   const w = await api<W>(page, "/words/kursiyy?limit=0&at=2:255:42");

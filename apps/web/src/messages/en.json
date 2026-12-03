@@ -2360,7 +2360,6 @@
     "period_madani": "Medinan",
     "secWujuh": "Senses in the Quran (wujūh)",
     "wujuhLead": "The wujūh books list the senses a word carries in the Quran, each with the verses that show it.",
-    "wujuhOther": "Chapters on other words of the same root:",
     "citesHere": "this verse is cited for it",
     "secFuruq": "Near words and their differences (furūq)",
     "furuqLead": "How the word differs from words close to it in meaning, after Abū Hilāl al-ʿAskarī.",
@@ -2753,7 +2752,9 @@
     },
     "mindMap": "Mind map",
     "dataContextGrouped": "{from} to {to}, as {count, plural, one {one commentator groups it} other {{n} commentators group it}}",
-    "forDevelopers": "For developers"
+    "forDevelopers": "For developers",
+    "rootKin": "From the root's other words ({n})",
+    "rootKinLead": "Chapters and entries tied to the word's root rather than to it, or naming another of its words."
   },
   "board": {
     "reviewed": "Reviewed by the editorial board",

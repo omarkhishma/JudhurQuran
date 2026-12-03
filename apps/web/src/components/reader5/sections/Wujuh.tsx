@@ -11,6 +11,7 @@ import { Fold } from "../VerseKnowledge";
 import { showHemistichs } from "@/lib/openiti";
 import { ReviewMark, ReviewStatus } from "../BoardMark";
 import { CreditLine } from "../CreditLine";
+import { normalize } from "@/lib/arabic/normalize";
 
 export function useWordRelations(slug: string, at: string | null) {
   return useQuery({
@@ -98,7 +99,7 @@ function ContrastList({ items, sources, title, lead }: { items: Contrast[]; sour
   return (
     <div className="flex flex-col gap-2">
       <p className="label-caps">{title}</p>
-      <p className="text-[11.5px] text-t3">{lead}</p>
+      {lead && <p className="text-[11.5px] text-t3">{lead}</p>}
       {shown.map((c) => (
         <div key={c.id} className="wujuh-sense">
           <p className="ar-classical text-[15px] font-bold text-t1" lang="ar">{c.heading_ar ?? `${c.headword_ar}${c.target_ar ? ` / ${c.target_ar}` : ""}`}</p>
@@ -158,36 +159,49 @@ function FieldList({ items, sources }: { items: FieldRow[]; sources: Record<stri
  */
 export function WujuhBlock({ w }: { w: WordPayload }) {
   const t = useTranslations("rd");
+  const locale = useLocale();
   const at = w.occurrence?.location ?? null;
   const here = at ? at.split(":").slice(0, 2).join(":") : null;
   const q = useWordRelations(w.slug, at);
   if (!q.data) return null;
   const r = q.data;
-  const main = r.wujuh.filter((e) => e.scope !== "other-lemma");
-  const other = r.wujuh.filter((e) => e.scope === "other-lemma");
+  // What is about this word leads; chapters tied to the root only, and furūq and aḍdād that name another word of it,
+  // wait in one closed group, said to be about the root's other words — قيّوم opened «باب إقامة الصلاة» and «الفرق
+  // بين المستقيم والصحيح» as if about itself (research 28 Q10). A root chapter citing this very verse stays in view.
+  const main = r.wujuh.filter((e) => e.scope === "lemma" || (e.scope === "root" && e.senses.some((s) => s.cites_here)));
+  const other = r.wujuh.filter((e) => !main.includes(e));
+  const bare = (x: string) => normalize(x).replace(/^ال(?=..)/, "");
+  const self = bare(w.ar.bare);
+  const names = (c: Contrast) => [c.headword_ar, c.target_ar].some((x) => x && bare(x) === self);
+  const furuq = r.furuq.filter(names);
+  const addad = r.addad.filter(names);
+  const kin = [...r.furuq, ...r.addad].filter((c) => !names(c));
   const fields = r.fields ?? [];
   if (!r.wujuh.length && !r.furuq.length && !r.addad.length && !fields.length) return null;
   return (
     <div className="flex flex-col gap-3">
-      {r.wujuh.length > 0 && (
+      {main.length > 0 && (
         <div className="flex flex-col gap-2">
           <p className="label-caps">{t("secWujuh")}</p>
           <p className="text-[11.5px] text-t3">{t("wujuhLead")}</p>
           {main.map((e) => (
             <Entry key={e.id} e={e} src={r.sources[e.source_id]} here={here} />
           ))}
-          {other.length > 0 && (
-            <>
-              <p className="text-[11.5px] text-t3">{t("wujuhOther")}</p>
-              {other.map((e) => (
-                <Entry key={e.id} e={e} src={r.sources[e.source_id]} here={here} />
-              ))}
-            </>
-          )}
         </div>
       )}
-      <ContrastList items={r.furuq} sources={r.sources} title={t("secFuruq")} lead={t("furuqLead")} />
-      <ContrastList items={r.addad} sources={r.sources} title={t("secAddad")} lead={t("addadLead")} />
+      <ContrastList items={furuq} sources={r.sources} title={t("secFuruq")} lead={t("furuqLead")} />
+      <ContrastList items={addad} sources={r.sources} title={t("secAddad")} lead={t("addadLead")} />
+      {(other.length > 0 || kin.length > 0) && (
+        <details className="flex flex-col gap-2" data-testid="root-kin">
+          <summary className="cursor-pointer text-[12.5px] text-t2">{t("rootKin", { n: formatNumber(other.length + kin.length, locale) })}</summary>
+          <p className="mt-1 text-[11.5px] text-t3">{t("rootKinLead")}</p>
+          {other.map((e) => (
+            <Entry key={e.id} e={e} src={r.sources[e.source_id]} here={here} />
+          ))}
+          <ContrastList items={kin.filter((c) => r.furuq.includes(c))} sources={r.sources} title={t("secFuruq")} lead="" />
+          <ContrastList items={kin.filter((c) => r.addad.includes(c))} sources={r.sources} title={t("secAddad")} lead="" />
+        </details>
+      )}
       <FieldList items={fields} sources={r.sources} />
       <ReviewStatus items={[...r.wujuh.flatMap((e) => e.senses), ...r.furuq, ...r.addad, ...fields]} none={t("extractedNote")} />
       <ul className="flex flex-col gap-0.5">
