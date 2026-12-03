@@ -688,7 +688,14 @@
     "bestOpenWord": "Open the word",
     "bestOpenRoot": "The root's page",
     "bestPlaces": "Its places in the Quran",
-    "bestRootOnly": "{count, plural, one {once} other {{n} times}} in the Quran"
+    "bestRootOnly": "{count, plural, one {once} other {{n} times}} in the Quran",
+    "surahLead": "Sūra",
+    "surahRead": "Read the sūra",
+    "surahAbout": "About the sūra",
+    "surahMeccan": "Meccan",
+    "surahMedinan": "Medinan",
+    "surahAlso": "also the name of a sūra",
+    "intentMeaning": "a word's meaning"
   },
   "footer": {
     "label": "Site links",

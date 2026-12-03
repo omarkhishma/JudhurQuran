@@ -397,3 +397,47 @@ def test_a_failed_statement_in_the_index_path_still_falls_back_to_postgres(monke
     r = client.get("/api/v1/search", params={"q": "علم", "limit": 6})
     assert r.status_code == 200, r.text[:300]
     assert r.json()["engine"] == "postgres" and r.json()["results"]["lemmas"]
+
+
+# ── How people search (research 28): sūras by any spelling, named verses, a request for a word's meaning ──
+
+
+def test_a_sura_is_found_by_the_spellings_people_type() -> None:
+    for q, n in (("سورة الكهف", 18), ("يس", 36), ("surah yasin", 36), ("Surah Al-Kahf", 18), ("al baqarah", 2), ("ya sin", 36), ("surat al ikhlas", 112), ("al imran", 3)):
+        d = search(q)
+        assert d["detected"]["kind"] == "surah", q
+        assert d["detected"]["surah"] == n, q
+
+
+def test_a_bare_word_that_also_names_a_sura_stays_a_word_with_the_sura_beside_it() -> None:
+    d = search("kahf")
+    assert d["detected"]["kind"] == "translit"
+    assert d["detected"]["surah_hint"] == 18
+    assert slugs(d)[0] == "kahf"
+
+
+def test_a_named_verse_opens_its_place() -> None:
+    for q in ("آية الكرسي", "ايه الكرسى", "ayat al kursi", "Ayatul Kursi"):
+        d = search(q)
+        assert d["detected"]["kind"] == "verse_ref", q
+        assert (d["detected"]["surah"], d["detected"]["ayah"]) == (2, 255), q
+        assert d["results"]["verses"][0]["key"] == "2:255", q
+    d = search("خواتيم البقرة")
+    assert [v["key"] for v in d["results"]["verses"]] == ["2:285", "2:286"]
+
+
+def test_a_request_for_a_meaning_searches_the_word() -> None:
+    for q in ("معنى الصمد", "ما معنى كلمة الصمد؟", "تفسير الصمد"):
+        d = search(q)
+        assert d["detected"]["kind"] == "arabic_word", q
+        assert d["detected"]["intent"] == "meaning" and d["detected"]["term"] == "الصمد", q
+        assert slugs(d)[0] == "samad", q
+        assert d["query"] == q
+    for q in ("what does sabr mean", "meaning of sabr", "sabr meaning"):
+        d = search(q)
+        assert d["detected"]["intent"] == "meaning", q
+        assert slugs(d)[0] == "sabr", q
+
+
+def test_an_exact_transliteration_names_its_word_first() -> None:
+    assert slugs(search("sabr"))[0] == "sabr"

@@ -2627,6 +2627,15 @@ button.type-chip:hover {
   font-size: 34px;
   line-height: 1.6;
 }
+/* a sūra offered beside a word that is also its name: the same card, quieter (research 28 Q03) */
+.best-match.is-aside {
+  gap: 6px;
+  padding: 10px 14px;
+  background: transparent;
+}
+.best-match.is-aside .best-head {
+  font-size: 24px;
+}
 .result-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

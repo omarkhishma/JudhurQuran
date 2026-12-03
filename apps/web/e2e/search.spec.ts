@@ -93,3 +93,27 @@ test("a word typed as everyday spelling that the mushaf writes otherwise says so
   await expect(page.locator(".result-row, .chip").first()).toBeVisible();
   await expect(page.getByTestId("rasm-note")).toHaveCount(0);
 });
+
+test("search: as people ask — a sūra by name leads with the sūra, a named verse opens its place, a request for a meaning answers with the word, a quoted verse is not a question (research 28 Q03–Q05, Q19)", async ({ page }) => {
+  await page.goto("/search?q=" + encodeURIComponent("سورة الكهف"));
+  const lead = page.getByTestId("surah-lead");
+  await expect(lead).toContainText("سورة الكهف");
+  await expect(lead.getByRole("link", { name: "اقرأ السورة" })).toHaveAttribute("href", /\/quran\/18$/);
+  await page.goto("/en/search?q=" + encodeURIComponent("surah yasin"));
+  await expect(page.getByTestId("surah-lead")).toContainText("سورة يس");
+  // a word that is also a sūra's name: the word first, the sūra beside it
+  await page.goto("/en/search?q=kahf");
+  const best = page.getByTestId("best-match");
+  await expect(best).toBeVisible();
+  const aside = page.getByTestId("surah-lead");
+  await expect(aside).toContainText("سورة الكهف");
+  expect((await best.boundingBox())!.y).toBeLessThan((await aside.boundingBox())!.y);
+  await page.goto("/search?q=" + encodeURIComponent("آية الكرسي"));
+  await expect(page.locator(".search-detect").getByRole("link", { name: "اذهب إلى ٢:٢٥٥" })).toHaveAttribute("href", /\/quran\/2\/255/);
+  await page.goto("/search?q=" + encodeURIComponent("معنى الصمد"));
+  await expect(page.locator(".detect-pill")).toContainText("معنى كلمة");
+  await expect(page.getByTestId("best-match")).toContainText("ص م د");
+  await page.goto("/search?q=" + encodeURIComponent("قل هو الله احد"));
+  await expect(page.locator("main")).toContainText("١١٢:١");
+  await expect(page.locator(".search-fallback", { hasText: "اسأل القرآن" })).toHaveCount(0);
+});

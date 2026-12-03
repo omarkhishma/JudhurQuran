@@ -100,20 +100,95 @@ def _simplify_latin(s: str) -> str:
     return re.sub(r"(.)\1+", r"\1", s)
 
 
+_SURAH_WORD = re.compile(r"^\s*(?:the\s+)?(?:s[uo]{1,2}rah?t?|sura)\b[\s\-]*", re.I)
+_LATIN_ARTICLE = re.compile(r"^(?:a[ln]|a[rstdz]h?|adh|ath)[\s\-]+")
+
+
+def surah_key(s: str) -> str:
+    """A sūra's Latin name reduced so the spellings people type meet (research 28 Q03): Yaseen, Ya-Sin and yasin;
+    Al-Baqara, al baqarah and baqara; Ar-Rahmaan and rahman — the word «surah» and the article off, long vowels
+    and doubled letters single, a final h dropped."""
+    s = s.lower().translate(str.maketrans("āīūḥṣḍṭẓġ", "aiuhsdtzg"))
+    s = _SURAH_WORD.sub("", s).strip()
+    s = _LATIN_ARTICLE.sub("", s)
+    s = re.sub(r"[^a-z]", "", s)
+    for a, b in (("ee", "i"), ("ii", "i"), ("aa", "a"), ("oo", "u"), ("uu", "u"), ("ou", "u"), ("ay", "ai")):
+        s = s.replace(a, b)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return re.sub(r"h$", "", s)
+
+
+# names in common use that are not the corpus's transliteration of the sūra's name
+_SURAH_ALIASES = {"imran": 3, "alimran": 3, "tauba": 9, "dahr": 76, "insan": 76, "duha": 93, "inshira": 94, "lahab": 111}
+
+
 def _surah_by_name(conn: Connection, q: str) -> dict[str, Any] | None:
     surahs = rows(conn, "select number, name_ar, name_translit, name_en, verse_count from content.surahs")
     qa = normalize(q).removeprefix("سوره ").strip()
-    ql = _simplify_latin(q.removeprefix("surah ").removeprefix("sura "))
     for s in surahs:
         if qa and normalize(s["name_ar"]) == qa:
             return s
-        if (
-            ql
-            and len(ql) >= 3
-            and (ql == _simplify_latin(s["name_translit"]) or ql == _simplify_latin(s["name_en"]))
-        ):
-            return s
-    return None
+    if has_arabic(q):
+        return None
+    k = surah_key(q)
+    if len(k) < 3:
+        return None
+    n = _SURAH_ALIASES.get(k)
+    return next((s for s in surahs if s["number"] == n or k in (surah_key(s["name_translit"]), surah_key(s["name_en"]))), None)
+
+
+def _latin_surah_named(q: str) -> bool:
+    """A Latin query that says it is a sūra — «surah yasin», «al kahf» — rather than a bare word that also names one
+    («nur», «kahf»), which stays a word with the sūra offered beside it."""
+    low = q.strip().lower()
+    return bool(_SURAH_WORD.match(low) or _LATIN_ARTICLE.match(low) or re.match(r"^a[ln]-", low))
+
+
+# Verses known by a name (research 28 Q05): the names in everyday use, each attested in the hadith or the tafsīr
+# literature, resolved to their place. Arabic keys are normalised; Latin ones folded to letters.
+_NAMED_VERSES_AR = {
+    "ايه الكرسي": (2, 255, None),
+    "ايه الدين": (2, 282, None),
+    "ايه المداينه": (2, 282, None),
+    "ايه النور": (24, 35, None),
+    "خواتيم البقره": (2, 285, 286),
+    "خواتيم سوره البقره": (2, 285, 286),
+    "اواخر سوره البقره": (2, 285, 286),
+    "اخر سوره البقره": (2, 285, 286),
+}
+_NAMED_VERSES_LAT = re.compile(
+    r"^(?:the\s+)?(?:(?:ayat|ayah|aya|ayet)(?:\s*[-_]?\s*(?:al|ul|ul-|el))?|ayatul|ayatal)\s*[-_]?\s*kurs[iy]$"
+    r"|^(?:the\s+)?throne\s+verse$|^verse\s+of\s+(?:the\s+)?throne$",
+    re.I,
+)
+
+
+def named_verse(q: str) -> tuple[int, int, int | None] | None:
+    if has_arabic(q):
+        return _NAMED_VERSES_AR.get(normalize(q).strip())
+    return (2, 255, None) if _NAMED_VERSES_LAT.match(q.strip()) else None
+
+
+# How people ask for a word's meaning (research 28 Q04): «معنى الصمد», «ما معنى كلمة الصمد؟», «تفسير الصمد»,
+# «meaning of sabr», «what does sabr mean». The word is searched; the detection says the meaning was asked.
+_INTENT_AR = re.compile(
+    r"^\s*(?:ما\s+(?:هو\s+|هي\s+)?)?(?:معني|معنى|تفسير|شرح|اعراب|إعراب)\s+(?:كلمه\s+|كلمة\s+|لفظ\s+|لفظه\s+|لفظة\s+)?(?P<x>.+?)\s*[؟?]?\s*$"
+)
+_INTENT_EN = (
+    re.compile(r"^\s*(?:what\s+(?:is|'s)\s+)?(?:the\s+)?(?:meaning|definition|translation)\s+of\s+(?:the\s+word\s+)?(?P<x>.+?)\s*\??\s*$", re.I),
+    re.compile(r"^\s*what\s+does\s+(?:the\s+word\s+)?(?P<x>.+?)\s+mean\s*\??\s*$", re.I),
+    re.compile(r"^\s*(?:define|translate)\s+(?P<x>.+?)\s*\??\s*$", re.I),
+    re.compile(r"^\s*(?P<x>\S+)\s+(?:meaning|definition)\s*\??\s*$", re.I),
+)
+
+
+def read_intent(q: str) -> tuple[str, str | None]:
+    """The query with a request for meaning taken off, and «meaning» when one was there."""
+    m = _INTENT_AR.match(q) if has_arabic(q) else next((p.match(q) for p in _INTENT_EN if p.match(q)), None)
+    if not m:
+        return q, None
+    x = m.group("x").strip().strip("\"'«»“”")
+    return (x, "meaning") if x else (q, None)
 
 
 def _pattern_match(conn: Connection, raw: str) -> dict[str, Any] | None:
@@ -191,9 +266,13 @@ def detect(conn: Connection, q: str) -> tuple[str, dict[str, Any]]:
         s = _surah_by_name(conn, parts[0])
         if s:
             return "verse_ref", {"surah": s["number"], "ayah": int(parts[1]), "to": None}
+    nv = named_verse(raw)
+    if nv:
+        return "verse_ref", {"surah": nv[0], "ayah": nv[1], "to": nv[2], "named": True}
     s = _surah_by_name(conn, raw)
-    if s:
+    if s and (has_arabic(raw) or _latin_surah_named(raw) or _latin_kind(conn, raw) == "latin"):
         return "surah", {"surah": s["number"]}
+    surah_hint = s["number"] if s else None
     p = _pattern_match(conn, raw)
     if p:
         return "pattern", {"pattern": p["slug"]}
@@ -210,7 +289,7 @@ def detect(conn: Connection, q: str) -> tuple[str, dict[str, Any]]:
         candidates = root_input_candidates(raw)
         if candidates:
             return "root", {"letters": candidates[0], "candidates": candidates}
-    return _latin_kind(conn, raw), {}
+    return _latin_kind(conn, raw), ({"surah_hint": surah_hint} if surah_hint else {})
 
 
 # a root result carries its letters (the root builder narrows by position) and its meaning: Ibn Fāris's
@@ -256,12 +335,15 @@ def rank_lemmas(lemmas: list[dict[str, Any]], q: str) -> list[dict[str, Any]]:
     offers عِلْم before عَلِمَ, as a reader looking a word up most often means the noun."""
     qn = normalize(q)
     qv = _vowelled(q) if _HARAKAT.search(q) else None
+    # a Latin query names first the word it spells (sabr is ṣabr before ṣadr, research 28 Q06)
+    ql = None if has_arabic(q) else fold_latin(q)
 
     def key(i_l: tuple[int, dict[str, Any]]) -> tuple[int, int, int, int]:
         i, lem = i_l
         ar = str(lem.get("ar") or "")
+        tr = str((lem.get("envelope") or {}).get("translit") or lem.get("translit") or "")
         # a query written with its vowels names that word first (عَلِمَ the verb, عِلْم the noun)
-        tier = 0 if qv and _vowelled(ar) == qv else 1 if normalize(ar) == qn else 2
+        tier = 0 if qv and _vowelled(ar) == qv else 1 if normalize(ar) == qn or (ql and tr and fold_latin(tr) == ql) else 2
         return (tier, 1 if lem.get("pos") == "V" else 0, -int(lem.get("occurrences") or 0), i)
 
     return [lem for _, lem in sorted(enumerate(lemmas), key=key)]
@@ -283,6 +365,8 @@ def search(
     ranking fused with the sources' words, with ``semantic`` saying how it was made or why it is missing."""
     from . import search_os, semantic
 
+    asked = q
+    q, intent = read_intent(q)
     out: dict[str, Any] | None = None
     if only == "semantic":
         # a page of the semantic group alone: nothing else is asked
@@ -314,6 +398,10 @@ def search(
         out["results"]["semantic"] = sem.pop("items")
         out["totals"]["semantic"] = sem["total"]
         out["semantic"] = sem
+    if intent:
+        # the word was searched; the detection says the meaning was asked, and of what
+        out["query"] = asked
+        out["detected"].update(intent=intent, term=q)
     return out
 
 
@@ -410,6 +498,11 @@ def search_pg(
         )
     elif kind == "surah":
         s = one(conn, "select * from content.surahs where number = :n", {"n": info["surah"]})
+        if s:
+            results["surahs"].append(s)
+    if info.get("surah_hint"):
+        # a word that is also a sūra's name: the sūra is offered beside the word (research 28 Q03)
+        s = one(conn, "select * from content.surahs where number = :n", {"n": info["surah_hint"]})
         if s:
             results["surahs"].append(s)
     elif kind == "root":

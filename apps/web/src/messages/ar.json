@@ -688,7 +688,14 @@
     "bestOpenWord": "افتح الكلمة",
     "bestOpenRoot": "صفحة الجذر",
     "bestPlaces": "مواضعها في القرآن",
-    "bestRootOnly": "ورد في القرآن {count, plural, one {مرة واحدة} two {مرتين} few {{n} مرات} many {{n} مرة} other {{n} مرة}}"
+    "bestRootOnly": "ورد في القرآن {count, plural, one {مرة واحدة} two {مرتين} few {{n} مرات} many {{n} مرة} other {{n} مرة}}",
+    "surahLead": "سورة",
+    "surahRead": "اقرأ السورة",
+    "surahAbout": "عن السورة",
+    "surahMeccan": "مكية",
+    "surahMedinan": "مدنية",
+    "surahAlso": "وهي اسم سورة أيضًا",
+    "intentMeaning": "معنى كلمة"
   },
   "footer": {
     "label": "روابط الموقع",

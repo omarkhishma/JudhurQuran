@@ -269,7 +269,10 @@ export function useSuggestions(q: string): { items: SuggestionItem[]; data: (Sea
     // a single word, root or gloss is answered by the word, its root and its forms first; a phrase or a reference by the
     // verses (audit 27 F02, as the search page)
     const wordFirst = ["arabic_word", "root", "translit", "english", "latin"].includes(data.detected.kind);
-    const order = wordFirst
+    // a sūra asked for by name leads (research 28 Q03)
+    const order = data.detected.kind === "surah"
+      ? ["surahs", "lemmas", "roots", "words", "patterns", "verses", "semantic", "dict", "hadith", "books", "mine"]
+      : wordFirst
       ? ["lemmas", "roots", "words", "patterns", "surahs", "verses", "semantic", "dict", "hadith", "books", "mine"]
       : ["verses", "semantic", "surahs", "roots", "lemmas", "words", "patterns", "dict", "hadith", "books", "mine"];
     for (const k of order) out.push(...(g[k] ?? []));

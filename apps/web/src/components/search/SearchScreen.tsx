@@ -31,7 +31,7 @@ type Passage = { uri: string; ref: string; text: { slug: string; kind: string };
 export type SearchPayload = {
   query: string;
   engine?: string;
-  detected: { kind: string; label_ar: string; label_en: string; surah?: number; ayah?: number; word?: number; to?: number | null; number?: number; pattern?: string; ar?: string; translit?: string };
+  detected: { kind: string; label_ar: string; label_en: string; intent?: "meaning"; term?: string; surah_hint?: number; surah?: number; ayah?: number; word?: number; to?: number | null; number?: number; pattern?: string; ar?: string; translit?: string };
   results: {
     verses: Verse[];
     surahs: { number: number; name_ar: string; name_translit: string; verse_count: number; revelation_place?: string }[];
@@ -337,11 +337,14 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
   // then words, roots and patterns before the verses (design 05 §5.2: Words · Roots · Patterns · Passages). A phrase or a
   // reference keeps the verses first. The verses-first order for every query (SRC-17, adapted) left the word a casual
   // reader typed three screens down (audit 27 F01).
-  const wordFirst = !!detected && ["arabic_word", "root", "translit", "english", "latin"].includes(detected.kind);
+  const wordFirst = !!detected && ["arabic_word", "root", "translit", "english", "latin", "surah"].includes(detected.kind);
+  // a sūra asked for by name — or a word that is also a sūra's name — has its own card, so not a group as well
+  const surahLead = kinds.surahs && (detected?.kind === "surah" || !!detected?.surah_hint) ? surahs[0] : undefined;
   const order: Kind[] = wordFirst
-    ? ["words", "roots", "patterns", "surahs", "verses", "semantic", "meanings", "dictionary", "hadith", "books", "mine"]
+    ? ["words", "roots", "patterns", ...(surahLead ? [] : (["surahs"] as Kind[])), "verses", "semantic", "meanings", "dictionary", "hadith", "books", "mine"]
     : ["verses", "semantic", "meanings", "words", "roots", "patterns", "surahs", "dictionary", "hadith", "books", "mine"];
-  const bestLemma = wordFirst && !lettered && detected?.kind !== "root" && kinds.words ? shownWords.find((l) => l.slug) : undefined;
+  // a sūra asked for with more than its name («سورة الكهف») has no word to offer; its bare name («الكهف») does
+  const bestLemma = wordFirst && !lettered && detected?.kind !== "root" && !(detected?.kind === "surah" && /\s/.test(dq.trim())) && kinds.words ? shownWords.find((l) => l.slug) : undefined;
   const bestRoot = wordFirst && !lettered && kinds.roots ? (bestLemma ? roots.find((x) => x.key === bestLemma.root) : detected?.kind === "root" ? roots[0] : undefined) : undefined;
   const bestCard =
     bestLemma || bestRoot ? (
@@ -406,6 +409,32 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
         </p>
       </section>
     ) : null;
+
+  // A sūra named in any spelling — «سورة الكهف», «يس», «surah yasin» — is answered by the sūra itself, first; a word that
+  // is also a sūra's name («nur», «kahf») keeps its word first and offers the sūra beside it (research 28 Q03)
+  const surahCard = surahLead ? (
+    <section className={"best-match" + (detected?.kind === "surah" ? "" : " is-aside")} aria-labelledby="surah-lead-title" data-testid="surah-lead">
+      <h2 id="surah-lead-title" className="label-caps">
+        {detected?.kind === "surah" ? t("bestMatch") : t("surahAlso")}
+      </h2>
+      <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <Link href={`/quran/${surahLead.number}`} className="best-head ar-classical text-word" lang="ar" dir="rtl">
+          {`سورة ${surahLead.name_ar}`}
+        </Link>
+        <span className="text-[12.5px] text-t2">
+          {[locale === "ar" ? null : surahLead.name_translit, t("versesN", cnt(surahLead.verse_count, locale)), surahLead.revelation_place === "meccan" ? t("surahMeccan") : surahLead.revelation_place === "medinan" ? t("surahMedinan") : null].filter(Boolean).join(" • ")}
+        </span>
+      </p>
+      <p className="flex flex-wrap gap-2">
+        <Link href={`/quran/${surahLead.number}`} className={"btn" + (detected?.kind === "surah" ? " btn-primary" : "")}>
+          {t("surahRead")}
+        </Link>
+        <Link href={`/quran/${surahLead.number}?mode=about`} className="btn">
+          {t("surahAbout")}
+        </Link>
+      </p>
+    </section>
+  ) : null;
 
   // each kind's section, rendered in the order the query calls for (below)
   const sections: Record<Kind, React.ReactNode> = {
@@ -732,7 +761,12 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
       <div className="search-detect" aria-live="polite">
         <span className="text-t3">{t("understoodAs")}</span>
         <span className={"detect-pill" + (detected?.kind === "root" ? " is-root" : onPattern ? " is-form" : "")}>
-          {detected ? (locale === "ar" ? detected.label_ar : detected.label_en) : "—"}
+          {detected ? (detected.intent === "meaning" ? t("intentMeaning") : locale === "ar" ? detected.label_ar : detected.label_en) : "—"}
+          {detected?.intent === "meaning" && detected.term && (
+            <span className="ar-classical ms-1.5 text-[15px]" dir="auto">
+              {detected.term}
+            </span>
+          )}
           {onPattern && detected?.ar && (
             <span className="ar-classical ms-1.5 text-[15px]" lang="ar">
               {detected.ar}
@@ -751,7 +785,8 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
           {t("fallbackNote")}
         </p>
       )}
-      {dq && looksLikeQuestion(dq) && (
+      {/* a verse quoted («قل هو الله احد») is found, not asked: the banner waits for a query no verse holds (research 28 Q19) */}
+      {dq && looksLikeQuestion(dq) && detected?.intent !== "meaning" && !(detected?.kind === "arabic_phrase" && verses.total > 0 && !/[؟?]\s*$/.test(dq)) && (
         <p className="search-fallback" role="note">
           {t("askBanner")}{" "}
           <Link href={`/ask?q=${encodeURIComponent(dq)}`} className="text-word underline">{t("askBannerGo")}</Link>
@@ -804,7 +839,17 @@ export function SearchScreen({ initialQ, initial, initialKinds, initialLetters }
               </p>
             </div>
           )}
-          {bestCard}
+          {detected?.kind === "surah" ? (
+            <>
+              {surahCard}
+              {bestCard}
+            </>
+          ) : (
+            <>
+              {bestCard}
+              {surahCard}
+            </>
+          )}
           {order.map((k) => (
             <Fragment key={k}>{sections[k]}</Fragment>
           ))}
