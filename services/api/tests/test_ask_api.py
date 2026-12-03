@@ -175,7 +175,9 @@ def test_a_difference_asked_is_answered_by_the_book_that_draws_it() -> None:
     a = client.get("/api/v1/ask", params={"q": "ما الفرق بين الخوف والخشية"}).json()["answer"]
     assert a["kind"] == "compare"
     f = a["furuq"][0]
-    row = q("select c.text_ar, e.heading_ar from content.relation_candidates c join content.relation_entries e on e.id = c.entry_id where c.id = 'askari-furuq:0696:r'")[0]
+    row = q(
+        "select c.text_ar, e.heading_ar from content.relation_candidates c join content.relation_entries e on e.id = c.entry_id where c.id = 'askari-furuq:0696:r'"
+    )[0]
     assert f["heading_ar"] == row["heading_ar"] == "الفرق بين الخوف والخشية"
     assert f["text_ar"] == row["text_ar"] and (f["page_vol"], f["page"]) == (1, 241)
     # two words no chapter sets apart are answered with the figures alone

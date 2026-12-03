@@ -1011,7 +1011,11 @@ def _furuq(conn: Connection, ra: str | None, rb: str | None, limit: int = 3) -> 
 
     if not ra or not rb or ra == rb:
         return []
-    moved = [i for i, v in board.layer(conn, "relation_candidates").items() if {ra, rb} & set((v["value"].get("ends") or {}).values())]
+    moved = [
+        i
+        for i, v in board.layer(conn, "relation_candidates").items()
+        if {ra, rb} & set((v["value"].get("ends") or {}).values())
+    ]
     cands = rows(
         conn,
         """select c.id, c.source_id, c.entry_id, c.root_key, c.target_root_key, c.text_ar, c.locator, c.page_vol, c.page,
@@ -1025,7 +1029,11 @@ def _furuq(conn: Connection, ra: str | None, rb: str | None, limit: int = 3) -> 
             order by s.sort_order, c.entry_id, c.id""",
         {"a": ra, "b": rb, "moved": moved},
     )
-    out = [c for c in board.marked(conn, "relation_candidates", cands) if {c["root_key"], c["target_root_key"]} == {ra, rb}]
+    out = [
+        c
+        for c in board.marked(conn, "relation_candidates", cands)
+        if {c["root_key"], c["target_root_key"]} == {ra, rb}
+    ]
     # a chapter naming only the two first, then those that set them among more words
     out.sort(key=lambda c: len(re.findall(r"\s(?:و|بين)", c["heading_ar"] or "")))
     return out[:limit]

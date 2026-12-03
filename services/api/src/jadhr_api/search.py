@@ -119,7 +119,16 @@ def surah_key(s: str) -> str:
 
 
 # names in common use that are not the corpus's transliteration of the sūra's name
-_SURAH_ALIASES = {"imran": 3, "alimran": 3, "tauba": 9, "dahr": 76, "insan": 76, "duha": 93, "inshira": 94, "lahab": 111}
+_SURAH_ALIASES = {
+    "imran": 3,
+    "alimran": 3,
+    "tauba": 9,
+    "dahr": 76,
+    "insan": 76,
+    "duha": 93,
+    "inshira": 94,
+    "lahab": 111,
+}
 
 
 def _surah_by_name(conn: Connection, q: str) -> dict[str, Any] | None:
@@ -134,7 +143,14 @@ def _surah_by_name(conn: Connection, q: str) -> dict[str, Any] | None:
     if len(k) < 3:
         return None
     n = _SURAH_ALIASES.get(k)
-    return next((s for s in surahs if s["number"] == n or k in (surah_key(s["name_translit"]), surah_key(s["name_en"]))), None)
+    return next(
+        (
+            s
+            for s in surahs
+            if s["number"] == n or k in (surah_key(s["name_translit"]), surah_key(s["name_en"]))
+        ),
+        None,
+    )
 
 
 def _latin_surah_named(q: str) -> bool:
@@ -175,7 +191,10 @@ _INTENT_AR = re.compile(
     r"^\s*(?:ما\s+(?:هو\s+|هي\s+)?)?(?:معني|معنى|تفسير|شرح|اعراب|إعراب)\s+(?:كلمه\s+|كلمة\s+|لفظ\s+|لفظه\s+|لفظة\s+)?(?P<x>.+?)\s*[؟?]?\s*$"
 )
 _INTENT_EN = (
-    re.compile(r"^\s*(?:what\s+(?:is|'s)\s+)?(?:the\s+)?(?:meaning|definition|translation)\s+of\s+(?:the\s+word\s+)?(?P<x>.+?)\s*\??\s*$", re.I),
+    re.compile(
+        r"^\s*(?:what\s+(?:is|'s)\s+)?(?:the\s+)?(?:meaning|definition|translation)\s+of\s+(?:the\s+word\s+)?(?P<x>.+?)\s*\??\s*$",
+        re.I,
+    ),
     re.compile(r"^\s*what\s+does\s+(?:the\s+word\s+)?(?P<x>.+?)\s+mean\s*\??\s*$", re.I),
     re.compile(r"^\s*(?:define|translate)\s+(?P<x>.+?)\s*\??\s*$", re.I),
     re.compile(r"^\s*(?P<x>\S+)\s+(?:meaning|definition)\s*\??\s*$", re.I),
@@ -343,7 +362,13 @@ def rank_lemmas(lemmas: list[dict[str, Any]], q: str) -> list[dict[str, Any]]:
         ar = str(lem.get("ar") or "")
         tr = str((lem.get("envelope") or {}).get("translit") or lem.get("translit") or "")
         # a query written with its vowels names that word first (عَلِمَ the verb, عِلْم the noun)
-        tier = 0 if qv and _vowelled(ar) == qv else 1 if normalize(ar) == qn or (ql and tr and fold_latin(tr) == ql) else 2
+        tier = (
+            0
+            if qv and _vowelled(ar) == qv
+            else 1
+            if normalize(ar) == qn or (ql and tr and fold_latin(tr) == ql)
+            else 2
+        )
         return (tier, 1 if lem.get("pos") == "V" else 0, -int(lem.get("occurrences") or 0), i)
 
     return [lem for _, lem in sorted(enumerate(lemmas), key=key)]

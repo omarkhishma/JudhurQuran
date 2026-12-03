@@ -225,7 +225,9 @@ def surah_interlinear(conn: Connection, number: int) -> dict[str, Any]:
         meaning = w["meaning"] if tok not in seen else None
         seen.add(tok)
         out[w["location"]] = [meaning or fallback.get(w["location"]), w["gloss_en"], w["root"], w["pattern"]]
-    src = one(conn, "select title_ar, title_en from content.knowledge_sources where id = 'tafsircenter-quran-db'")
+    src = one(
+        conn, "select title_ar, title_en from content.knowledge_sources where id = 'tafsircenter-quran-db'"
+    )
     work = None
     if src:
         # «قاعدة بيانات القرآن الكريم — مركز تفسير للدراسات القرآنية (…)»: the work, then who publishes it; the English
