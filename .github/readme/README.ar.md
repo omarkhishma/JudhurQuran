@@ -30,7 +30,7 @@
 <p align="center">
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-a8682c" alt="Licence: AGPL-3.0"></a>
   <a href="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml"><img src="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml/badge.svg?branch=build/vision" alt="CI"></a>
-  <img src="https://img.shields.io/badge/interface-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%C2%B7%20English-2b62ce" alt="Interface: Arabic and English">
+  <img src="https://img.shields.io/badge/interface-Arabic%20%C2%B7%20English-2b62ce" alt="Interface: Arabic and English">
 </p>
 
 ---
