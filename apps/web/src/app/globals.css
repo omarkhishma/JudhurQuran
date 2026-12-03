@@ -4290,6 +4290,7 @@ a.wotd-pill:hover {
 .keep-btn {
   min-width: 84px;
 }
+/* an outline in the word's colour: fourteen solid buttons down a set outshouted the words (research 28 Q29) */
 .keep-btn:not(.is-learning):not(.is-known) {
   background: var(--t1);
   border-color: var(--t1);
