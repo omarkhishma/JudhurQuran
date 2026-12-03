@@ -16,7 +16,15 @@
   <a href="README.ur.md">اردو</a>
 </p>
 
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-a8682c" alt="Licence: AGPL-3.0"></a>
+  <a href="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml"><img src="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml/badge.svg?branch=build/vision" alt="CI"></a>
+  <img src="https://img.shields.io/badge/interface-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%C2%B7%20English-2b62ce" alt="Interface: Arabic and English">
+</p>
+
 ---
+
+> **État :** Jadhr n'est pas encore en ligne publiquement. Pour savoir quand il ouvrira, suivez ce dépôt (Watch → Custom → Releases). D'ici là, vous pouvez [l'installer sur votre machine](#linstaller-soi-même).
 
 **Jadhr (جذر, « racine »)** est une plateforme ouverte pour lire le Coran mot à mot. En arabe, la plupart des mots naissent d'une racine de trois ou quatre lettres : de *ر ح م* viennent *raḥma* (miséricorde), *raḥīm* (miséricordieux), *al-Raḥmān*, *arḥām* (matrices) et d'autres encore. Jadhr rend cette famille cachée visible. Touchez n'importe quel mot du mushaf : vous voyez sa racine, son schème, son sens dans ce verset selon les sources classiques, chaque endroit où sa famille apparaît, et ce qu'en disent dix lexiques classiques. Puis disposez toute la famille sur une carte.
 

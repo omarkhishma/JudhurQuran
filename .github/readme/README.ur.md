@@ -18,7 +18,15 @@
   <b>اردو</b>
 </p>
 
+<p align="center">
+  <a href="../../LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-a8682c" alt="Licence: AGPL-3.0"></a>
+  <a href="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml"><img src="https://github.com/omarkhishma/JudhurQuran/actions/workflows/ci.yml/badge.svg?branch=build/vision" alt="CI"></a>
+  <img src="https://img.shields.io/badge/interface-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%20%C2%B7%20English-2b62ce" alt="Interface: Arabic and English">
+</p>
+
 ---
+
+> **صورتِ حال:** جذر ابھی عوام کے لیے آن لائن نہیں ہے۔ اس کے کھلنے کی خبر کے لیے اس ریپوزیٹری کو واچ کریں (Watch، پھر Custom، پھر Releases)۔ تب تک آپ اسے [اپنے کمپیوٹر پر چلا سکتے ہیں](#اسے-خود-چلائیں)۔
 
 **جذر** (یعنی «جڑ») قرآن کو لفظ بہ لفظ پڑھنے کا ایک کھلا پلیٹ فارم ہے۔ عربی کے اکثر الفاظ تین یا چار حروف کی ایک جڑ (مادّے) سے نکلتے ہیں: «ر ح م» سے رحمت، رحیم، الرحمٰن، ارحام اور دوسرے الفاظ بنتے ہیں۔ جذر اس چھپے ہوئے خاندان کو سامنے لاتا ہے۔ مصحف کے کسی بھی لفظ کو چھوئیں تو آپ اس کی جڑ، اس کا وزن، کلاسیکی مآخذ کے مطابق اس آیت میں اس کا معنی، ہر وہ مقام جہاں اس کا خاندان آیا ہے، اور دس کلاسیکی لغات اس کے بارے میں کیا کہتی ہیں، سب دیکھ لیتے ہیں۔ پھر پورے خاندان کو ایک نقشے پر پھیلا دیں۔
 
