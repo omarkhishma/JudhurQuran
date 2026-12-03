@@ -35,7 +35,8 @@ export function PatternFunction({ p }: { p: PatternInfo }) {
   if (fn) return <span><TermText text={fn} /></span>;
   const id = p.form_number ? FORM_TERM[p.form_number] : null;
   if (id) return <Term id={id}>{t("formN", { n: formatNumber(p.form_number!, locale) })}</Term>;
-  return <span className="text-t3">{t("patternFunctionPending")}</span>;
+  // nothing written yet is said by saying nothing: a placeholder on every row of a family read as unfinished (research 28 Q14)
+  return null;
 }
 
 export function WordChip({ m, current }: { m: LemmaLite; current?: boolean }) {

@@ -117,7 +117,8 @@ test("the layers of a word's meaning, each from its sources, and the data card's
   }
   // the contextual layer: nothing set yet, said so, with the commentators' groupings; the meaning here is the Center's
   const ctx = p.locator("#layer-contextual");
-  await expect(ctx).toContainText("لم تحدّد إدارة جذر سياق هذه الكلمة بعد.");
+  // nothing set: the commentators' grouping speaks, with no «not set yet» beside it (research 28 Q14)
+  await expect(ctx).not.toContainText("لم تحدّد إدارة جذر سياق هذه الكلمة بعد.");
   await expect(ctx).toContainText("كيف يجمع أهل التفسير الآيات حولها:");
   await expect(ctx.locator(".sense-row").first()).toContainText(w.occurrence.tc.meaning[0]);
   await expect(ctx.locator(".ctx-word")).toHaveCount(1);

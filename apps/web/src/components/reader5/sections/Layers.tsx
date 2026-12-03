@@ -140,7 +140,9 @@ export function ContextualLayer({ w, here }: { w: WordPayload; here: ReactNode }
         </div>
       ) : (
         <div className="ctx-box is-unset">
-          <p className="text-[12.5px] text-t2">{t("ctxUnset")}</p>
+          {/* the commentators' grouping speaks for itself; that the administration set none is said only when nothing else
+              is (research 28 Q14) */}
+          {!(ctx.data?.groupings.length ?? 0) && <p className="text-[12.5px] text-t2">{t("ctxUnset")}</p>}
           {(ctx.data?.groupings.length ?? 0) > 0 && (
             <>
               <p className="text-[11.5px] text-t3">{t("ctxGroupingsLead")}</p>
@@ -218,7 +220,8 @@ export function DefinedRelations({ w }: { w: WordPayload }) {
   return (
     <div className="flex flex-col gap-2">
       {!any ? (
-        <p className="text-[12.5px] text-t3">{rel.isPending ? "" : t("relNoneYet")}</p>
+        // no near or opposite word set yet: nothing said to a reader, the administration's door below (research 28 Q14)
+        link.board && !rel.isPending ? <p className="text-[12.5px] text-t3">{t("relNoneYet")}</p> : null
       ) : (
         groups
           .filter(([, xs]) => xs.length > 0)
