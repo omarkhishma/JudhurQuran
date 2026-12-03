@@ -324,7 +324,9 @@ function CiteBody({ opened, chapter }: { opened: CiteTarget; chapter: ChapterInf
             <button key={f} type="button" className="seg" aria-pressed={format === f} onClick={() => setFormat(f)}>{t(`fmt_${f}`)}</button>
           ))}
         </div>
-        <pre className="whitespace-pre-wrap rounded-md bg-card-2 p-3 text-[12.5px] leading-relaxed" dir="ltr">{texts[format]}</pre>
+        {/* each line set by its own first letter: an Arabic citation reads right to left with its quotation marks in
+            place, BibTeX and RIS left to right (research 28 Q23) */}
+        <pre className="whitespace-pre-wrap rounded-md bg-card-2 p-3 text-[12.5px] leading-relaxed [unicode-bidi:plaintext]" dir="auto">{texts[format]}</pre>
         <button type="button" className="btn btn-primary self-start" onClick={() => copy(texts[format], t("citationCopied"))}>{t("copyCitation")}</button>
         <p className="text-[11.5px] text-t3">{t("citeSourcesNote")}</p>
         {/* the entry as data (RDR-398): what we derived, with the permalink, the dataset version and where the licences are */}

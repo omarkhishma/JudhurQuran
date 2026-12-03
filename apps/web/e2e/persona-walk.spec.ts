@@ -51,3 +51,13 @@ test("the classroom's tab title and heading say the same word (Q25)", async ({ p
   await expect(page).toHaveTitle(/^الصف/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("الصف");
 });
+
+test("an Arabic citation reads right to left with its quotation in place (Q23)", async ({ page }) => {
+  await page.addInitScript((r) => localStorage.setItem("jadhr-personal", JSON.stringify(r)), RETURNING);
+  await page.goto("/quran/1");
+  await page.locator('[data-verse-btn="1:2"]').click();
+  await page.locator(".reader-panel, .reader-sheet").getByRole("button", { name: "استشهد" }).first().click();
+  const pre = page.getByRole("dialog").locator("pre");
+  await expect(pre).toHaveAttribute("dir", "auto");
+  expect(await pre.evaluate((e) => getComputedStyle(e).direction)).toBe("rtl");
+});
