@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { api, ar, expectNoHorizontalScroll } from "./helpers";
+import { api, ar, atVerse, expectNoHorizontalScroll } from "./helpers";
 
 type Word = { location: string; root: { key: string; spaced: string; occurrences: number } | null; verse: { key: string } };
 
@@ -30,7 +30,7 @@ test("surah → word → root → occurrence → tafsir", async ({ page }) => {
   await expect(page).toHaveURL(/\/quran\/\d+/);
 
   // The verse's tafsir is one tap away and is credited.
-  await page.goto(`/quran/${w.verse.key.replace(":", "/")}`);
+  await atVerse(page, w.verse.key);
   await expect(page.getByText("التفسير الميسر").first()).toBeVisible();
 });
 

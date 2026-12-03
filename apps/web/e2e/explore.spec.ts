@@ -108,7 +108,7 @@ test("the deck's buttons do the same on a phone, and nothing overflows (COL-41, 
   await expectNoHorizontalScroll(page);
   await page.getByRole("button", { name: "ادرسها بالبطاقات" }).click();
   const deck = page.getByRole("dialog", { name: /بطاقات/ });
-  await deck.getByRole("button", { name: "احتفظ", exact: true }).click();
+  await deck.getByRole("button", { name: "احتفظ بها للدرس", exact: true }).click();
   await expect(deck).toContainText(`${ar(2)} من`);
   await expectNoHorizontalScroll(page);
 });
