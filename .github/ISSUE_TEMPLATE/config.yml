@@ -3,6 +3,3 @@ contact_links:
   - name: Questions and ideas · الأسئلة والأفكار
     url: https://github.com/omarkhishma/JudhurQuran/discussions
     about: Ask how something works or share an idea, in Arabic or English. · اسأل عن طريقة الاستعمال أو شارك فكرة، بالعربية أو بالإنجليزية.
-  - name: Security problem · ثغرة أمنية
-    url: https://github.com/omarkhishma/JudhurQuran/security/advisories/new
-    about: Report it privately, never in a public issue. · أبلغ عنها سرًّا، لا في بلاغ عام.
