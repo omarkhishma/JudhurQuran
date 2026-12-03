@@ -34,12 +34,12 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-reader.webp" alt="Le lecteur, le mot al-Raḥmān sélectionné et son panneau ouvert"></td>
-    <td width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Le verset du Trône et ses tafsirs côte à côte"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-reader.webp" alt="Le lecteur, le mot al-Raḥmān sélectionné et son panneau ouvert"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Le verset du Trône et ses tafsirs côte à côte"></td>
   </tr>
   <tr>
-    <td><b>Le panneau du mot.</b> Racine, schème (wazn), nature du mot, nombre d'occurrences, son sens à cet endroit précis, la glose mot à mot, et six couches de sens : contextuelle, lexicale, sémantique, morphologique, grammaticale, lectures et graphie.</td>
-    <td><b>Les tafsirs côte à côte.</b> Sept tafsirs, d'al-Ṭabarī à al-Muyassar, jusqu'à trois comparés à la fois, avec les traductions et les passages des livres de tafsir classiques sur le verset.</td>
+    <td valign="top"><b>Le panneau du mot.</b> Racine, schème (wazn), nature du mot, nombre d'occurrences, son sens à cet endroit précis, la glose mot à mot, et six couches de sens : contextuelle, lexicale, sémantique, morphologique, grammaticale, lectures et graphie.</td>
+    <td valign="top"><b>Les tafsirs côte à côte.</b> Sept tafsirs, d'al-Ṭabarī à al-Muyassar, jusqu'à trois comparés à la fois, avec les traductions et les passages des livres de tafsir classiques sur le verset.</td>
   </tr>
 </table>
 
@@ -47,12 +47,12 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-root.webp" alt="La page de la racine r-ḥ-m : 339 occurrences, 313 versets, 62 sourates, 9 formes"></td>
-    <td width="50%"><img src="../assets/screens/en-dictionary.webp" alt="La racine ʿ-l-m dans le dictionnaire et ses dix lexiques"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="La page de la racine r-ḥ-m : 339 occurrences, 313 versets, 62 sourates, 9 formes"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="La racine ʿ-l-m dans le dictionnaire et ses dix lexiques"></td>
   </tr>
   <tr>
-    <td><b>Les pages de racine.</b> Combien de fois la racine apparaît, dans combien de versets et de sourates, son sens premier selon Ibn Fāris, la famille rangée par schème, et une concordance de chaque occurrence.</td>
-    <td><b>Le dictionnaire.</b> 13 076 racines dans dix lexiques classiques, du <i>Kitāb al-ʿAyn</i> d'al-Khalīl au <i>Lisān al-ʿArab</i>, au <i>Tāj al-ʿArūs</i> et au <i>Lexicon</i> de Lane, chaque article tel que son auteur l'a écrit.</td>
+    <td valign="top"><b>Les pages de racine.</b> Combien de fois la racine apparaît, dans combien de versets et de sourates, son sens premier selon Ibn Fāris, la famille rangée par schème, et une concordance de chaque occurrence.</td>
+    <td valign="top"><b>Le dictionnaire.</b> 13 076 racines dans dix lexiques classiques, du <i>Kitāb al-ʿAyn</i> d'al-Khalīl au <i>Lisān al-ʿArab</i>, au <i>Tāj al-ʿArūs</i> et au <i>Lexicon</i> de Lane, chaque article tel que son auteur l'a écrit.</td>
   </tr>
 </table>
 
@@ -60,12 +60,12 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-editor.webp" alt="L'éditeur de cartes avec des cartes racine, schème, mot et verset"></td>
-    <td width="50%"><img src="../assets/screens/en-mindmap.webp" alt="Une carte mentale radiale de la racine r-ḥ-m"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-editor.webp" alt="L'éditeur de cartes avec des cartes racine, schème, mot et verset"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-mindmap.webp" alt="Une carte mentale radiale de la racine r-ḥ-m"></td>
   </tr>
   <tr>
-    <td><b>L'éditeur de cartes.</b> Un canevas ouvert de cartes racine, schème, mot, verset et note. Construisez des cartes par racine, par thème ou par sens (quasi-synonymes avec les notes classiques de « différence », contraires, champs sémantiques). Enregistrez-les, partagez-les pour commentaires, publiez, dupliquez, citez-les par version et exportez-les en image ou en JSON.</td>
-    <td><b>Cartes mentales.</b> Tout mot ou racine en carte radiale : la racine au centre, ses schèmes autour, ses mots les plus fréquents sous chaque schème, puis les thèmes et les mots apparentés.</td>
+    <td valign="top"><b>L'éditeur de cartes.</b> Un canevas ouvert de cartes racine, schème, mot, verset et note. Construisez des cartes par racine, par thème ou par sens (quasi-synonymes avec les notes classiques de « différence », contraires, champs sémantiques). Enregistrez-les, partagez-les pour commentaires, publiez, dupliquez, citez-les par version et exportez-les en image ou en JSON.</td>
+    <td valign="top"><b>Cartes mentales.</b> Tout mot ou racine en carte radiale : la racine au centre, ses schèmes autour, ses mots les plus fréquents sous chaque schème, puis les thèmes et les mots apparentés.</td>
   </tr>
 </table>
 
@@ -73,20 +73,20 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-search.webp" alt="Recherche de « patience » : résultats par mot, par sens et par source"></td>
-    <td width="50%"><img src="../assets/screens/en-ask.webp" alt="Interroger le Coran : combien de fois la miséricorde est-elle mentionnée ? Réponse : 114"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-search.webp" alt="Recherche de « patience » : résultats par mot, par sens et par source"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-ask.webp" alt="Interroger le Coran : combien de fois la miséricorde est-elle mentionnée ? Réponse : 114"></td>
   </tr>
   <tr>
-    <td><b>Recherche par mot, racine ou sens.</b> En arabe ou en anglais, avec ou sans voyelles, par lettres de la racine, ou par le sens : un modèle ouvert, hébergé sur notre propre serveur, trouve les versets proches par le sens. Filtrez par Coran, tafsir, dictionnaires, hadith, livres ou vos propres textes.</td>
-    <td><b>Interroger le Coran.</b> Des questions en arabe ou en anglais : combien de fois, où, quel sens, la différence entre deux mots, les versets sur un thème. Les réponses viennent uniquement des données et des sources, et montrent comment la question a été comprise pour que vous puissiez la corriger.</td>
+    <td valign="top"><b>Recherche par mot, racine ou sens.</b> En arabe ou en anglais, avec ou sans voyelles, par lettres de la racine, ou par le sens : un modèle ouvert, hébergé sur notre propre serveur, trouve les versets proches par le sens. Filtrez par Coran, tafsir, dictionnaires, hadith, livres ou vos propres textes.</td>
+    <td valign="top"><b>Interroger le Coran.</b> Des questions en arabe ou en anglais : combien de fois, où, quel sens, la différence entre deux mots, les versets sur un thème. Les réponses viennent uniquement des données et des sources, et montrent comment la question a été comprise pour que vous puissiez la corriger.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-stats.webp" alt="Le Coran en chiffres : 77 429 mots, 6 236 versets, 1 642 racines"></td>
-    <td width="50%"><img src="../assets/screens/en-hadith.webp" alt="Ṣaḥīḥ al-Bukhārī, hadith 1, avec sa chaîne de transmetteurs"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-stats.webp" alt="Le Coran en chiffres : 77 429 mots, 6 236 versets, 1 642 racines"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-hadith.webp" alt="Ṣaḥīḥ al-Bukhārī, hadith 1, avec sa chaîne de transmetteurs"></td>
   </tr>
   <tr>
-    <td><b>Le Coran en chiffres.</b> Comptes et répartitions, mecquois et médinois, schèmes et relations, cartes de chaleur, réseaux et matrices de similarité, chacun avec son tableau. Purement descriptif : aucun « miracle numérique ».</td>
-    <td><b>Hadith et livres classiques.</b> Les Six Livres et le Muwaṭṭaʾ avec leurs transmetteurs, et 37 livres classiques, chaque mot ouvert sur sa racine et sur le même dictionnaire.</td>
+    <td valign="top"><b>Le Coran en chiffres.</b> Comptes et répartitions, mecquois et médinois, schèmes et relations, cartes de chaleur, réseaux et matrices de similarité, chacun avec son tableau. Purement descriptif : aucun « miracle numérique ».</td>
+    <td valign="top"><b>Hadith et livres classiques.</b> Les Six Livres et le Muwaṭṭaʾ avec leurs transmetteurs, et 37 livres classiques, chaque mot ouvert sur sa racine et sur le même dictionnaire.</td>
   </tr>
 </table>
 
@@ -94,9 +94,9 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 
 <table>
   <tr>
-    <td width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Le panneau du mot sur téléphone"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Le lecteur sur téléphone en thème sombre"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Une page de racine sur téléphone"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Le panneau du mot sur téléphone"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Le lecteur sur téléphone en thème sombre"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Une page de racine sur téléphone"></td>
   </tr>
 </table>
 

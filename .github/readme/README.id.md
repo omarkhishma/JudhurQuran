@@ -34,12 +34,12 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-reader.webp" alt="Pembaca dengan kata ar-Raḥmān terpilih dan panelnya terbuka"></td>
-    <td width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Ayat Kursi dengan tafsir-tafsirnya berdampingan"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-reader.webp" alt="Pembaca dengan kata ar-Raḥmān terpilih dan panelnya terbuka"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Ayat Kursi dengan tafsir-tafsirnya berdampingan"></td>
   </tr>
   <tr>
-    <td><b>Panel kata.</b> Akar, pola (wazan), jenis kata, berapa kali muncul, maknanya di tempat ini secara tepat, terjemahan kata per kata, dan enam lapis makna: kontekstual, leksikal, semantik, morfologis, gramatikal, serta qiraat dan rasm.</td>
-    <td><b>Tafsir berdampingan.</b> Tujuh tafsir, dari ath-Thabari hingga al-Muyassar, hingga tiga dibandingkan sekaligus, beserta terjemahan dan bagian-bagian kitab tafsir klasik tentang ayat itu.</td>
+    <td valign="top"><b>Panel kata.</b> Akar, pola (wazan), jenis kata, berapa kali muncul, maknanya di tempat ini secara tepat, terjemahan kata per kata, dan enam lapis makna: kontekstual, leksikal, semantik, morfologis, gramatikal, serta qiraat dan rasm.</td>
+    <td valign="top"><b>Tafsir berdampingan.</b> Tujuh tafsir, dari ath-Thabari hingga al-Muyassar, hingga tiga dibandingkan sekaligus, beserta terjemahan dan bagian-bagian kitab tafsir klasik tentang ayat itu.</td>
   </tr>
 </table>
 
@@ -47,12 +47,12 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-root.webp" alt="Halaman akar r-ḥ-m: 339 tempat, 313 ayat, 62 surah, 9 bentuk"></td>
-    <td width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Akar ʿ-l-m di kamus dengan sepuluh kamusnya"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="Halaman akar r-ḥ-m: 339 tempat, 313 ayat, 62 surah, 9 bentuk"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Akar ʿ-l-m di kamus dengan sepuluh kamusnya"></td>
   </tr>
   <tr>
-    <td><b>Halaman akar.</b> Berapa kali akar itu muncul, di berapa ayat dan surah, makna asalnya menurut Ibnu Faris, keluarganya dikelompokkan menurut pola, dan konkordansi setiap tempatnya.</td>
-    <td><b>Kamus.</b> 13.076 akar dalam sepuluh kamus klasik, dari <i>Kitab al-ʿAyn</i> karya al-Khalil hingga <i>Lisan al-ʿArab</i>, <i>Taj al-ʿArus</i>, dan <i>Lexicon</i> karya Lane, setiap entri seperti yang ditulis pengarangnya.</td>
+    <td valign="top"><b>Halaman akar.</b> Berapa kali akar itu muncul, di berapa ayat dan surah, makna asalnya menurut Ibnu Faris, keluarganya dikelompokkan menurut pola, dan konkordansi setiap tempatnya.</td>
+    <td valign="top"><b>Kamus.</b> 13.076 akar dalam sepuluh kamus klasik, dari <i>Kitab al-ʿAyn</i> karya al-Khalil hingga <i>Lisan al-ʿArab</i>, <i>Taj al-ʿArus</i>, dan <i>Lexicon</i> karya Lane, setiap entri seperti yang ditulis pengarangnya.</td>
   </tr>
 </table>
 
@@ -60,12 +60,12 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-editor.webp" alt="Penyunting peta dengan kartu akar, pola, kata, dan ayat"></td>
-    <td width="50%"><img src="../assets/screens/en-mindmap.webp" alt="Peta pikiran radial untuk akar r-ḥ-m"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-editor.webp" alt="Penyunting peta dengan kartu akar, pola, kata, dan ayat"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-mindmap.webp" alt="Peta pikiran radial untuk akar r-ḥ-m"></td>
   </tr>
   <tr>
-    <td><b>Penyunting peta.</b> Kanvas terbuka berisi kartu akar, pola, kata, ayat, dan catatan. Bangun peta menurut akar, topik, atau makna (kata-kata yang berdekatan makna dengan catatan "perbedaan" klasik, antonim, medan makna). Simpan, bagikan untuk dikomentari, terbitkan, salin, kutip menurut versinya, dan ekspor sebagai gambar atau JSON.</td>
-    <td><b>Peta pikiran.</b> Kata atau akar apa pun dalam peta radial: akar di tengah, pola-polanya di sekeliling, kata-kata yang paling sering di bawah setiap pola, lalu topik dan kata-kata terkait.</td>
+    <td valign="top"><b>Penyunting peta.</b> Kanvas terbuka berisi kartu akar, pola, kata, ayat, dan catatan. Bangun peta menurut akar, topik, atau makna (kata-kata yang berdekatan makna dengan catatan "perbedaan" klasik, antonim, medan makna). Simpan, bagikan untuk dikomentari, terbitkan, salin, kutip menurut versinya, dan ekspor sebagai gambar atau JSON.</td>
+    <td valign="top"><b>Peta pikiran.</b> Kata atau akar apa pun dalam peta radial: akar di tengah, pola-polanya di sekeliling, kata-kata yang paling sering di bawah setiap pola, lalu topik dan kata-kata terkait.</td>
   </tr>
 </table>
 
@@ -73,20 +73,20 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-search.webp" alt="Pencarian 'patience' dengan hasil menurut kata, makna, dan sumber"></td>
-    <td width="50%"><img src="../assets/screens/en-ask.webp" alt="Tanya Al-Qur'an: berapa kali rahmat disebut? Jawaban: 114"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-search.webp" alt="Pencarian 'patience' dengan hasil menurut kata, makna, dan sumber"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-ask.webp" alt="Tanya Al-Qur'an: berapa kali rahmat disebut? Jawaban: 114"></td>
   </tr>
   <tr>
-    <td><b>Cari menurut kata, akar, atau makna.</b> Dalam bahasa Arab atau Inggris, dengan atau tanpa harakat, dengan huruf akar, atau menurut makna: model terbuka yang berjalan di server kami sendiri menemukan ayat-ayat yang dekat maknanya. Saring menurut Al-Qur'an, tafsir, kamus, hadis, kitab, atau teks Anda sendiri.</td>
-    <td><b>Tanya Al-Qur'an.</b> Pertanyaan dalam bahasa Arab atau Inggris: berapa kali, di mana, apa artinya, perbedaan antara dua kata, ayat-ayat tentang suatu topik. Jawaban hanya berasal dari data dan sumber, dan memperlihatkan bagaimana pertanyaan dipahami agar Anda bisa membetulkannya.</td>
+    <td valign="top"><b>Cari menurut kata, akar, atau makna.</b> Dalam bahasa Arab atau Inggris, dengan atau tanpa harakat, dengan huruf akar, atau menurut makna: model terbuka yang berjalan di server kami sendiri menemukan ayat-ayat yang dekat maknanya. Saring menurut Al-Qur'an, tafsir, kamus, hadis, kitab, atau teks Anda sendiri.</td>
+    <td valign="top"><b>Tanya Al-Qur'an.</b> Pertanyaan dalam bahasa Arab atau Inggris: berapa kali, di mana, apa artinya, perbedaan antara dua kata, ayat-ayat tentang suatu topik. Jawaban hanya berasal dari data dan sumber, dan memperlihatkan bagaimana pertanyaan dipahami agar Anda bisa membetulkannya.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-stats.webp" alt="Al-Qur'an dalam angka: 77.429 kata, 6.236 ayat, 1.642 akar"></td>
-    <td width="50%"><img src="../assets/screens/en-hadith.webp" alt="Shahih al-Bukhari, hadis 1, dengan rantai perawinya"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-stats.webp" alt="Al-Qur'an dalam angka: 77.429 kata, 6.236 ayat, 1.642 akar"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-hadith.webp" alt="Shahih al-Bukhari, hadis 1, dengan rantai perawinya"></td>
   </tr>
   <tr>
-    <td><b>Al-Qur'an dalam angka.</b> Hitungan dan sebaran, Makkiyah dan Madaniyah, pola dan relasi, peta panas, jaringan, dan matriks kemiripan, masing-masing dengan tabelnya. Hanya deskriptif: tanpa "mukjizat angka".</td>
-    <td><b>Hadis dan kitab klasik.</b> Kutubus Sittah dan al-Muwaththa' beserta perawinya, dan 37 kitab klasik; setiap kata terbuka ke akarnya dan ke kamus yang sama.</td>
+    <td valign="top"><b>Al-Qur'an dalam angka.</b> Hitungan dan sebaran, Makkiyah dan Madaniyah, pola dan relasi, peta panas, jaringan, dan matriks kemiripan, masing-masing dengan tabelnya. Hanya deskriptif: tanpa "mukjizat angka".</td>
+    <td valign="top"><b>Hadis dan kitab klasik.</b> Kutubus Sittah dan al-Muwaththa' beserta perawinya, dan 37 kitab klasik; setiap kata terbuka ke akarnya dan ke kamus yang sama.</td>
   </tr>
 </table>
 
@@ -94,9 +94,9 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 
 <table>
   <tr>
-    <td width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Panel kata di ponsel"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Pembaca di ponsel dengan tema gelap"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Halaman akar di ponsel"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Panel kata di ponsel"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Pembaca di ponsel dengan tema gelap"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Halaman akar di ponsel"></td>
   </tr>
 </table>
 

@@ -43,12 +43,12 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/screens/en-reader.webp" alt="The reader with the word al-Raḥmān selected and its panel open"></td>
-    <td width="50%"><img src=".github/assets/screens/en-tafsir.webp" alt="The Throne Verse with its tafsirs side by side"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-reader.webp" alt="The reader with the word al-Raḥmān selected and its panel open"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-tafsir.webp" alt="The Throne Verse with its tafsirs side by side"></td>
   </tr>
   <tr>
-    <td><b>The word panel.</b> Root, pattern (wazn), part of speech, how often it occurs, its meaning at this exact place, the word-by-word gloss, and six layers of meaning: contextual, lexical, semantic, morphological, grammatical, and readings and spelling.</td>
-    <td><b>Tafsir side by side.</b> Seven tafsirs, from al-Ṭabarī to al-Muyassar, with up to three compared at once, translations, and the passages of the classical tafsir books on the verse.</td>
+    <td valign="top"><b>The word panel.</b> Root, pattern (wazn), part of speech, how often it occurs, its meaning at this exact place, the word-by-word gloss, and six layers of meaning: contextual, lexical, semantic, morphological, grammatical, and readings and spelling.</td>
+    <td valign="top"><b>Tafsir side by side.</b> Seven tafsirs, from al-Ṭabarī to al-Muyassar, with up to three compared at once, translations, and the passages of the classical tafsir books on the verse.</td>
   </tr>
 </table>
 
@@ -56,12 +56,12 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/screens/en-root.webp" alt="The root r-ḥ-m page: 339 places, 313 verses, 62 sūras, 9 forms"></td>
-    <td width="50%"><img src=".github/assets/screens/en-dictionary.webp" alt="The root ʿ-l-m in the dictionary with its ten lexicons"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-root.webp" alt="The root r-ḥ-m page: 339 places, 313 verses, 62 sūras, 9 forms"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-dictionary.webp" alt="The root ʿ-l-m in the dictionary with its ten lexicons"></td>
   </tr>
   <tr>
-    <td><b>Root pages.</b> How many times the root occurs, in how many verses and sūras, its original meaning from Ibn Fāris, the family grouped by pattern, and a concordance of every place.</td>
-    <td><b>The dictionary.</b> 13,076 roots across ten classical lexicons, from al-Khalīl's <i>al-ʿAyn</i> to <i>Lisān al-ʿArab</i>, <i>Tāj al-ʿArūs</i> and Lane's <i>Lexicon</i>, each article shown as its author wrote it.</td>
+    <td valign="top"><b>Root pages.</b> How many times the root occurs, in how many verses and sūras, its original meaning from Ibn Fāris, the family grouped by pattern, and a concordance of every place.</td>
+    <td valign="top"><b>The dictionary.</b> 13,076 roots across ten classical lexicons, from al-Khalīl's <i>al-ʿAyn</i> to <i>Lisān al-ʿArab</i>, <i>Tāj al-ʿArūs</i> and Lane's <i>Lexicon</i>, each article shown as its author wrote it.</td>
   </tr>
 </table>
 
@@ -69,12 +69,12 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/screens/en-editor.webp" alt="The map editor with root, pattern, word and verse cards"></td>
-    <td width="50%"><img src=".github/assets/screens/en-mindmap.webp" alt="A radial mind map of the root r-ḥ-m"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-editor.webp" alt="The map editor with root, pattern, word and verse cards"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-mindmap.webp" alt="A radial mind map of the root r-ḥ-m"></td>
   </tr>
   <tr>
-    <td><b>The map editor.</b> An open canvas of root, pattern, word, verse and note cards. Build maps by root, by topic or by meaning (near-synonyms with the classical "difference" notes, opposites, fields). Save them, share them for comments, publish, fork, cite by version, and export as an image or JSON.</td>
-    <td><b>Mind maps.</b> Any word or root as a radial map: the root at the centre, its patterns around it, its most frequent words under each pattern, then topics and related words.</td>
+    <td valign="top"><b>The map editor.</b> An open canvas of root, pattern, word, verse and note cards. Build maps by root, by topic or by meaning (near-synonyms with the classical "difference" notes, opposites, fields). Save them, share them for comments, publish, fork, cite by version, and export as an image or JSON.</td>
+    <td valign="top"><b>Mind maps.</b> Any word or root as a radial map: the root at the centre, its patterns around it, its most frequent words under each pattern, then topics and related words.</td>
   </tr>
 </table>
 
@@ -82,20 +82,20 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/assets/screens/en-search.webp" alt="Search for 'patience' with results by word, meaning and source"></td>
-    <td width="50%"><img src=".github/assets/screens/en-ask.webp" alt="Ask the Quran: how many times is mercy mentioned? Answer: 114"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-search.webp" alt="Search for 'patience' with results by word, meaning and source"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-ask.webp" alt="Ask the Quran: how many times is mercy mentioned? Answer: 114"></td>
   </tr>
   <tr>
-    <td><b>Search by word, root or meaning.</b> In Arabic or English, with or without diacritics, by root letters, or by meaning: an open model running on our own server finds verses close in sense. Filter by the Quran, tafsir, dictionaries, hadith, books or your own texts.</td>
-    <td><b>Ask the Quran.</b> Questions in plain Arabic or English: how often, where, what it means, the difference between two words, the verses on a topic. Answers come from the data and the sources only, and show how the question was understood so you can correct it.</td>
+    <td valign="top"><b>Search by word, root or meaning.</b> In Arabic or English, with or without diacritics, by root letters, or by meaning: an open model running on our own server finds verses close in sense. Filter by the Quran, tafsir, dictionaries, hadith, books or your own texts.</td>
+    <td valign="top"><b>Ask the Quran.</b> Questions in plain Arabic or English: how often, where, what it means, the difference between two words, the verses on a topic. Answers come from the data and the sources only, and show how the question was understood so you can correct it.</td>
   </tr>
   <tr>
-    <td width="50%"><img src=".github/assets/screens/en-stats.webp" alt="The Quran in numbers: 77,429 words, 6,236 verses, 1,642 roots"></td>
-    <td width="50%"><img src=".github/assets/screens/en-hadith.webp" alt="Ṣaḥīḥ al-Bukhārī, hadith 1, with its chain of narrators"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-stats.webp" alt="The Quran in numbers: 77,429 words, 6,236 verses, 1,642 roots"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-hadith.webp" alt="Ṣaḥīḥ al-Bukhārī, hadith 1, with its chain of narrators"></td>
   </tr>
   <tr>
-    <td><b>The Quran in numbers.</b> Counts and distributions, Meccan and Medinan, patterns and relations, heatmaps, networks and similarity matrices, each with its table. Descriptive only: no "numerical miracles".</td>
-    <td><b>Hadith and classical books.</b> The Six Books and the Muwaṭṭaʾ with their narrators, and 37 classical books, every word open to its root and the same dictionary.</td>
+    <td valign="top"><b>The Quran in numbers.</b> Counts and distributions, Meccan and Medinan, patterns and relations, heatmaps, networks and similarity matrices, each with its table. Descriptive only: no "numerical miracles".</td>
+    <td valign="top"><b>Hadith and classical books.</b> The Six Books and the Muwaṭṭaʾ with their narrators, and 37 classical books, every word open to its root and the same dictionary.</td>
   </tr>
 </table>
 
@@ -103,9 +103,9 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 
 <table>
   <tr>
-    <td width="33%"><img src=".github/assets/screens/en-phone-word.webp" alt="The word panel as a sheet on a phone"></td>
-    <td width="33%"><img src=".github/assets/screens/en-phone-dark.webp" alt="The reader on a phone in the dark theme"></td>
-    <td width="33%"><img src=".github/assets/screens/en-phone-root.webp" alt="A root page on a phone"></td>
+    <td valign="top" width="33%"><img src=".github/assets/screens/en-phone-word.webp" alt="The word panel as a sheet on a phone"></td>
+    <td valign="top" width="33%"><img src=".github/assets/screens/en-phone-dark.webp" alt="The reader on a phone in the dark theme"></td>
+    <td valign="top" width="33%"><img src=".github/assets/screens/en-phone-root.webp" alt="A root page on a phone"></td>
   </tr>
 </table>
 

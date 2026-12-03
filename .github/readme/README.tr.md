@@ -34,12 +34,12 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-reader.webp" alt="er-Raḥmān kelimesi seçili ve paneli açık okuyucu"></td>
-    <td width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Âyetü'l-Kürsî ve tefsirleri yan yana"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-reader.webp" alt="er-Raḥmān kelimesi seçili ve paneli açık okuyucu"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-tafsir.webp" alt="Âyetü'l-Kürsî ve tefsirleri yan yana"></td>
   </tr>
   <tr>
-    <td><b>Kelime paneli.</b> Kök, kalıp (vezin), kelime türü, kaç kez geçtiği, tam bu yerdeki anlamı, kelime kelime meal ve altı anlam katmanı: bağlamsal, sözlük, semantik, morfolojik, gramatik, kıraat ve imla.</td>
-    <td><b>Yan yana tefsirler.</b> Taberî'den el-Müyesser'e yedi tefsir; aynı anda üçe kadar karşılaştırma, mealler ve klasik tefsir kitaplarının ayetle ilgili bölümleri.</td>
+    <td valign="top"><b>Kelime paneli.</b> Kök, kalıp (vezin), kelime türü, kaç kez geçtiği, tam bu yerdeki anlamı, kelime kelime meal ve altı anlam katmanı: bağlamsal, sözlük, semantik, morfolojik, gramatik, kıraat ve imla.</td>
+    <td valign="top"><b>Yan yana tefsirler.</b> Taberî'den el-Müyesser'e yedi tefsir; aynı anda üçe kadar karşılaştırma, mealler ve klasik tefsir kitaplarının ayetle ilgili bölümleri.</td>
   </tr>
 </table>
 
@@ -47,12 +47,12 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-root.webp" alt="r-ḥ-m kök sayfası: 339 yer, 313 ayet, 62 sure, 9 biçim"></td>
-    <td width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Sözlükte ʿ-l-m kökü ve on sözlüğü"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="r-ḥ-m kök sayfası: 339 yer, 313 ayet, 62 sure, 9 biçim"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Sözlükte ʿ-l-m kökü ve on sözlüğü"></td>
   </tr>
   <tr>
-    <td><b>Kök sayfaları.</b> Kökün kaç kez, kaç ayette ve surede geçtiği, İbn Fâris'e göre asıl anlamı, kalıplara göre sıralanmış ailesi ve her yerinin konkordansı.</td>
-    <td><b>Sözlük.</b> On klasik sözlükte 13.076 kök: Halîl'in <i>Kitâbü'l-ʿAyn</i>'ından <i>Lisânü'l-ʿArab</i>'a, <i>Tâcü'l-ʿArûs</i>'a ve Lane'in <i>Lexicon</i>'una kadar; her madde müellifinin yazdığı gibi.</td>
+    <td valign="top"><b>Kök sayfaları.</b> Kökün kaç kez, kaç ayette ve surede geçtiği, İbn Fâris'e göre asıl anlamı, kalıplara göre sıralanmış ailesi ve her yerinin konkordansı.</td>
+    <td valign="top"><b>Sözlük.</b> On klasik sözlükte 13.076 kök: Halîl'in <i>Kitâbü'l-ʿAyn</i>'ından <i>Lisânü'l-ʿArab</i>'a, <i>Tâcü'l-ʿArûs</i>'a ve Lane'in <i>Lexicon</i>'una kadar; her madde müellifinin yazdığı gibi.</td>
   </tr>
 </table>
 
@@ -60,12 +60,12 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-editor.webp" alt="Kök, kalıp, kelime ve ayet kartlarıyla harita düzenleyicisi"></td>
-    <td width="50%"><img src="../assets/screens/en-mindmap.webp" alt="r-ḥ-m kökünün dairesel zihin haritası"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-editor.webp" alt="Kök, kalıp, kelime ve ayet kartlarıyla harita düzenleyicisi"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-mindmap.webp" alt="r-ḥ-m kökünün dairesel zihin haritası"></td>
   </tr>
   <tr>
-    <td><b>Harita düzenleyicisi.</b> Kök, kalıp, kelime, ayet ve not kartlarından oluşan açık bir tuval. Köke, konuya ya da anlama göre haritalar kurun (klasik "fark" notlarıyla yakın anlamlılar, zıtlar, anlam alanları). Kaydedin, yorum için paylaşın, yayımlayın, çatallayın, sürümüyle atıf yapın ve görsel ya da JSON olarak dışa aktarın.</td>
-    <td><b>Zihin haritaları.</b> Herhangi bir kelime ya da kök dairesel bir haritada: merkezde kök, çevresinde kalıpları, her kalıbın altında en sık geçen kelimeleri, ardından konular ve ilgili kelimeler.</td>
+    <td valign="top"><b>Harita düzenleyicisi.</b> Kök, kalıp, kelime, ayet ve not kartlarından oluşan açık bir tuval. Köke, konuya ya da anlama göre haritalar kurun (klasik "fark" notlarıyla yakın anlamlılar, zıtlar, anlam alanları). Kaydedin, yorum için paylaşın, yayımlayın, çatallayın, sürümüyle atıf yapın ve görsel ya da JSON olarak dışa aktarın.</td>
+    <td valign="top"><b>Zihin haritaları.</b> Herhangi bir kelime ya da kök dairesel bir haritada: merkezde kök, çevresinde kalıpları, her kalıbın altında en sık geçen kelimeleri, ardından konular ve ilgili kelimeler.</td>
   </tr>
 </table>
 
@@ -73,20 +73,20 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 
 <table>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-search.webp" alt="'patience' araması: kelimeye, anlama ve kaynağa göre sonuçlar"></td>
-    <td width="50%"><img src="../assets/screens/en-ask.webp" alt="Kur'an'a sorun: rahmet kaç kez geçiyor? Cevap: 114"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-search.webp" alt="'patience' araması: kelimeye, anlama ve kaynağa göre sonuçlar"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-ask.webp" alt="Kur'an'a sorun: rahmet kaç kez geçiyor? Cevap: 114"></td>
   </tr>
   <tr>
-    <td><b>Kelime, kök ya da anlamla arama.</b> Arapça ya da İngilizce, harekeli ya da harekesiz, kök harfleriyle ya da anlamla: kendi sunucumuzda çalışan açık bir model anlamca yakın ayetleri bulur. Kur'an, tefsir, sözlükler, hadis, kitaplar ya da kendi metinlerinize göre süzün.</td>
-    <td><b>Kur'an'a sorun.</b> Arapça ya da İngilizce sorular: kaç kez, nerede, ne anlama gelir, iki kelime arasındaki fark, bir konudaki ayetler. Cevaplar yalnızca verilerden ve kaynaklardan gelir ve sorunun nasıl anlaşıldığını gösterir; böylece düzeltebilirsiniz.</td>
+    <td valign="top"><b>Kelime, kök ya da anlamla arama.</b> Arapça ya da İngilizce, harekeli ya da harekesiz, kök harfleriyle ya da anlamla: kendi sunucumuzda çalışan açık bir model anlamca yakın ayetleri bulur. Kur'an, tefsir, sözlükler, hadis, kitaplar ya da kendi metinlerinize göre süzün.</td>
+    <td valign="top"><b>Kur'an'a sorun.</b> Arapça ya da İngilizce sorular: kaç kez, nerede, ne anlama gelir, iki kelime arasındaki fark, bir konudaki ayetler. Cevaplar yalnızca verilerden ve kaynaklardan gelir ve sorunun nasıl anlaşıldığını gösterir; böylece düzeltebilirsiniz.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="../assets/screens/en-stats.webp" alt="Rakamlarla Kur'an: 77.429 kelime, 6.236 ayet, 1.642 kök"></td>
-    <td width="50%"><img src="../assets/screens/en-hadith.webp" alt="Sahîh-i Buhârî, 1. hadis ve râvi zinciri"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-stats.webp" alt="Rakamlarla Kur'an: 77.429 kelime, 6.236 ayet, 1.642 kök"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-hadith.webp" alt="Sahîh-i Buhârî, 1. hadis ve râvi zinciri"></td>
   </tr>
   <tr>
-    <td><b>Rakamlarla Kur'an.</b> Sayımlar ve dağılımlar, Mekkî ve Medenî, kalıplar ve ilişkiler, ısı haritaları, ağlar ve benzerlik matrisleri; her biri tablosuyla. Yalnızca betimleyici: "sayısal mucize" yok.</td>
-    <td><b>Hadis ve klasik kitaplar.</b> Kütüb-i Sitte ve Muvatta râvileriyle birlikte, ayrıca 37 klasik kitap; her kelime köküne ve aynı sözlüğe açık.</td>
+    <td valign="top"><b>Rakamlarla Kur'an.</b> Sayımlar ve dağılımlar, Mekkî ve Medenî, kalıplar ve ilişkiler, ısı haritaları, ağlar ve benzerlik matrisleri; her biri tablosuyla. Yalnızca betimleyici: "sayısal mucize" yok.</td>
+    <td valign="top"><b>Hadis ve klasik kitaplar.</b> Kütüb-i Sitte ve Muvatta râvileriyle birlikte, ayrıca 37 klasik kitap; her kelime köküne ve aynı sözlüğe açık.</td>
   </tr>
 </table>
 
@@ -94,9 +94,9 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 
 <table>
   <tr>
-    <td width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Telefonda kelime paneli"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Telefonda koyu temada okuyucu"></td>
-    <td width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Telefonda bir kök sayfası"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-word.webp" alt="Telefonda kelime paneli"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-dark.webp" alt="Telefonda koyu temada okuyucu"></td>
+    <td valign="top" width="33%"><img src="../assets/screens/en-phone-root.webp" alt="Telefonda bir kök sayfası"></td>
   </tr>
 </table>
 
