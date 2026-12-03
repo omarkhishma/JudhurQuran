@@ -15,3 +15,13 @@ export function tokenText(w: Element): string {
   const tail = next instanceof HTMLElement && next.dataset.furniture === "sajda" ? (next.textContent ?? "") : "";
   return (w.textContent ?? "") + tail;
 }
+
+/**
+ * The verse's end — its number in the mushaf's own glyph — as the KFGQPC text writes it after the last word. The text
+ * joins the two with a no-break space (6,235 of 6,236 verses), so the cut is at the last whitespace of any kind: cut at
+ * the last plain space, the last word came back with the number and was drawn twice beside the verse's own tokens.
+ */
+export function verseEnd(textQpc: string): string {
+  const m = /\s(\S+)$/u.exec(textQpc);
+  return m ? m[1] : "";
+}

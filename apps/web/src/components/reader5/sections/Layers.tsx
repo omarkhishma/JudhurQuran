@@ -10,6 +10,7 @@ import { encodeSeed } from "@/lib/graph/seedCodec";
 import type { VerseTopic, VerseTopics } from "@/lib/graph/topics";
 import { cnt, cnt2, formatNumber, verseRef } from "@/lib/format";
 import { getJSON } from "@/lib/reader/api";
+import { verseEnd } from "@/lib/reader/verseText";
 import type { LayerId } from "@/lib/reader/layers";
 import { useReader } from "@/lib/reader/store";
 import type { DefinedLink, TcLayers, WordContext, WordPayload } from "@/lib/reader/types";
@@ -68,7 +69,7 @@ function ByLine({ by, reviewed }: { by: "administration" | "board"; reviewed: bo
 /** The verse as the mushaf writes it, word by word: this word marked, and its root's other words in the context. */
 function ContextVerse({ v, word, rooted }: { v: WordContext["verses"][number]; word: { verse_id: number; from: number; to: number } | null; rooted: Map<number, { from: number; to: number }[]> }) {
   const locale = useLocale();
-  const end = v.text_qpc.slice(v.text_qpc.lastIndexOf(" ") + 1);
+  const end = verseEnd(v.text_qpc);
   const marks = rooted.get(v.id) ?? [];
   return (
     <li className="ctx-verse">

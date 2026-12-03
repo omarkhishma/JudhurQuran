@@ -153,6 +153,10 @@ test("what the administration sets reaches the panel at once: the word's context
     await expect(ctx).toContainText("حدّدته إدارة جذر");
     await expect(ctx).toContainText("نص للاختبار فقط");
     await expect(ctx.locator(".ctx-verse")).toHaveCount(3);
+    // 2:255 drawn word by word ends on its last word once, then its number: the mushaf's text puts a no-break space
+    // before the number, and a cut at the last plain space drew «ٱلۡعَظِيمُ» twice in 6,235 verses
+    const drawn = ((await ctx.locator(".ctx-verse p").first().textContent()) ?? "").normalize("NFC");
+    expect(drawn.split("ٱلۡعَظِيمُ".normalize("NFC")).length - 1).toBe(1);
     await expect(p.locator(".data-card")).toContainText("من ٢:٢٥٥ إلى ٢:٢٥٧");
     const sem = p.locator("#layer-semantic");
     await expect(sem).toContainText("كلمات قريبة المعنى");

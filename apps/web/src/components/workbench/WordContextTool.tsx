@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import type { ContextInForce, EntryPage, Grouping } from "@/lib/editorial";
 import { cnt, formatNumber, verseRef } from "@/lib/format";
 import { getJSON } from "@/lib/reader/api";
+import { verseEnd } from "@/lib/reader/verseText";
 import { DirectBar, ForceLine, useDirect } from "./Direct";
 import { SourcesForm } from "./EntryView";
 
@@ -189,7 +190,7 @@ export function WordContextTool({ location, role, onBack, back }: { location: st
                           </span>
                         )),
                         // the verse's end, as the mushaf's text writes it after its last word
-                        pv.text_qpc.slice(pv.text_qpc.lastIndexOf(" ") + 1),
+                        verseEnd(pv.text_qpc),
                       ]
                     : pv.text_qpc}
                 </p>
