@@ -1,0 +1,23 @@
+name: Feature idea · فكرة
+description: Something that would help you read, study or teach. · شيء يعينك على القراءة أو الدراسة أو التدريس.
+title: "[Idea] "
+labels: ["idea"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you are trying to do · ما الذي تحاول فعله
+      description: Describe the situation, not only the solution. · صِف الموقف، لا الحل وحده.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea · فكرتك
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources it would rely on · المصادر التي تعتمد عليها
+      description: Content on Jadhr comes only from cited sources. If your idea needs new content, which source would it come from? · محتوى جذر من مصادر موثقة فقط؛ إن احتاجت فكرتك محتوى جديدًا فمن أي مصدر؟

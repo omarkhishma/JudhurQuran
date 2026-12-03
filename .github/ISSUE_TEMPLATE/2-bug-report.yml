@@ -1,0 +1,46 @@
+name: Bug report · خلل
+description: Something in the site or the API does not work as it should. · شيء في الموقع أو الواجهة البرمجية لا يعمل كما ينبغي.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · ما الذي حدث
+      description: And what you expected instead. · وما الذي توقعته.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · خطوات إعادة الخلل
+      placeholder: |
+        1. Open /quran/2
+        2. Tap the word …
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page address · عنوان الصفحة
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language · لغة الواجهة
+      options: [Arabic · العربية, English · الإنجليزية]
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme · المظهر
+      options: [Light · فاتح, Dark · داكن, Higher contrast · تباين أعلى]
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser · الجهاز والمتصفح
+      placeholder: iPhone 15, Safari 18 / Windows 11, Chrome 131
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screenshots or recording · لقطات أو تسجيل
+      description: Drag images here. · اسحب الصور إلى هنا.

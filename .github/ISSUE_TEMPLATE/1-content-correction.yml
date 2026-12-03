@@ -1,0 +1,49 @@
+name: Content correction · تصويب محتوى
+description: A wrong root, pattern, meaning, count, translation or reference. · جذر أو وزن أو معنى أو عدد أو ترجمة أو إحالة خاطئة.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Every correction is checked against the sources before it changes anything readers see.
+        شكرًا لك. كل تصويب يُراجَع على المصادر قبل أن يتغير شيء مما يراه القرّاء.
+  - type: input
+    id: where
+    attributes:
+      label: Where · الموضع
+      description: The verse and word (e.g. 2:255:23), a root (e.g. ر ح م), or the page address. · الآية والكلمة، أو الجذر، أو عنوان الصفحة.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong · نوع الخطأ
+      options:
+        - Root · الجذر
+        - Pattern (wazn) · الوزن
+        - Meaning or gloss · المعنى
+        - Count or statistic · العدد أو الإحصاء
+        - Tafsir or translation text · نص تفسير أو ترجمة
+        - Hadith, narrator or book text · نص حديث أو راوٍ أو كتاب
+        - Topic or related words · الموضوع أو الكلمات القريبة
+        - Other · غير ذلك
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the site shows · ما يعرضه الموقع
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should be, and your source · الصواب ومصدرك
+      description: Name the book, edition and page (or a link) so it can be checked. · اذكر الكتاب والطبعة والصفحة، أو رابطًا، ليُتحقَّق منه.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else · ملاحظات
