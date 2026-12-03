@@ -30,3 +30,12 @@ test("a root's page on a phone keeps its four figures in one row, its meaning in
   await expect(page.getByRole("heading", { name: "أصل المعنى" })).toBeInViewport();
   await expect(page.getByRole("link", { name: "كم مرة ذُكر؟ وكيف عددنا" })).toBeHidden();
 });
+
+test("the sources page leads with the Quran's text and gives hadith and recitations their own sections (Q15)", async ({ page }) => {
+  await page.goto("/sources");
+  const first = page.locator("main h2").first();
+  await expect(first).toHaveText("النص والتحليل الصرفي");
+  const firstCard = page.locator("main h2 + *").first();
+  await expect(firstCard).toContainText("مجمع الملك فهد");
+  await expect(page.locator("main h2", { hasText: "الحديث وكتب التراث" })).toHaveCount(1);
+});

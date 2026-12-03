@@ -24,6 +24,17 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
   // an API older than this page answers without layers: show what there is rather than fail
   const L: Layers = all.layers ?? { knowledge: [], relations: [], patterns: [], particles: [], gharib: [], recitations: { reciters: [], credit: { ar: "", en: "", sources: [] } } };
   const who = (x: Person) => `${ar ? x.title_ar : x.title_en} — ${(ar ? x.author_ar : x.author_en).split(ar ? "،" : ",")[0]}`;
+  // the registry's sources, each kind in its section and in the order a reader of the provenance looks for them
+  const SECTION: Record<string, ["text" | "hadith" | "audio", number]> = {
+    "quran-text": ["text", 0], font: ["text", 1], morphology: ["text", 2], glosses: ["text", 3],
+    hadith: ["hadith", 0], "hadith-explanations": ["hadith", 1], "hadith-titles": ["hadith", 2], narrators: ["hadith", 3], books: ["hadith", 4], catalogue: ["hadith", 5],
+    audio: ["audio", 0], "audio-timing": ["audio", 1],
+  };
+  const bySection = (sec: "text" | "hadith" | "audio") =>
+    meta.sources
+      .filter((s) => s.kind !== "tafsir-translation" && s.kind !== "tafsir" && (SECTION[s.kind]?.[0] ?? "text") === sec)
+      // the KFGQPC text the site shows leads its kind
+      .sort((a, b) => (SECTION[a.kind]?.[1] ?? 9) - (SECTION[b.kind]?.[1] ?? 9) || Number(b.id === "qpc-hafs") - Number(a.id === "qpc-hafs"));
   return (
     <Prose>
       <h1>{ar ? "المصادر والتراخيص" : "Sources and licenses"}</h1>
@@ -37,8 +48,10 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
         {ar ? "بصمة النص القرآني" : "Quran text fingerprint"}: <span className="mono break-all" dir="ltr">{meta.dataset.text_sha256}</span>
       </p>
 
+      {/* each source in its own section, the Quran's text first — recitations, hadith and the books' shelf had sat under
+          «text and morphology», and the text's own source came fourteenth (research 28 Q15) */}
       <h2>{ar ? "النص والتحليل الصرفي" : "Text and morphology"}</h2>
-      {meta.sources.filter((s) => s.kind !== "tafsir-translation" && s.kind !== "tafsir").map((s) => (
+      {bySection("text").map((s) => (
         <SourceCard
           key={s.id}
           title={ar ? s.title_ar : s.title_en}
@@ -119,7 +132,31 @@ export default async function SourcesPage({ params }: PageProps<"/[locale]/sourc
         />
       ))}
 
+      {bySection("hadith").length > 0 && <h2>{ar ? "الحديث وكتب التراث" : "Hadith and the classical books"}</h2>}
+      {bySection("hadith").map((s) => (
+        <SourceCard
+          key={s.id}
+          title={ar ? s.title_ar : s.title_en}
+          role={ar && s.role_ar ? s.role_ar : s.role}
+          license={ar && s.license_ar ? s.license_ar : s.license}
+          attribution={ar ? s.attribution_ar : s.attribution_en}
+          url={s.url}
+          version={s.version}
+        />
+      ))}
+
       <h2>{ar ? "التلاوات" : "Recitations"}</h2>
+      {bySection("audio").map((s) => (
+        <SourceCard
+          key={s.id}
+          title={ar ? s.title_ar : s.title_en}
+          role={ar && s.role_ar ? s.role_ar : s.role}
+          license={ar && s.license_ar ? s.license_ar : s.license}
+          attribution={ar ? s.attribution_ar : s.attribution_en}
+          url={s.url}
+          version={s.version}
+        />
+      ))}
       <p>{ar ? L.recitations.credit.ar : L.recitations.credit.en}</p>
       {L.recitations.credit.sources.map((c) => (
         <SourceCard key={c.id} title={c.name} role={c.modified ? (ar ? "معدّل" : "Modified") : ""} license={c.license} licenseUrl={c.license_url} attribution={c.name} url={c.url} />
