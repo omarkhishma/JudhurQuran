@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { api } from "./helpers";
 
 /**
- * Word by word (B2): under each word its meaning at its place (al-Muyassar fī Gharīb al-Qurʾān's, verbatim, in
- * Arabic; the corpus's gloss in English), its root and its pattern — the source named above the text; off, nothing
+ * Word by word (B2): under each word its meaning at its place (the Tafsir Center's, verbatim, for every word, in
+ * Arabic — research 28 Q08; the corpus's gloss in English), its root and its pattern — the source named above the text; off, nothing
  * left on the words. Every line read from the API.
  */
 
@@ -25,9 +25,9 @@ for (const locale of ["ar", "en"] as const)
     // drawn under the word, not over it
     const shown = await word.evaluate((e) => getComputedStyle(e, "::after").content);
     expect(shown).not.toBe("none");
-    await expect(page.locator(".interlinear-credit")).toContainText(locale === "ar" ? "الميسر في غريب القرآن الكريم" : "Quranic Arabic Corpus");
-    // a word of a phrase the gharīb explains under its first word: the root and pattern only
-    if (locale === "ar") await expect(page.locator('.w[data-w="1:1:2"]')).toHaveAttribute("data-il", [il.words["1:1:2"][2], il.words["1:1:2"][3]].filter(Boolean).join("\n"));
+    await expect(page.locator(".interlinear-credit")).toContainText(locale === "ar" ? "مركز تفسير للدراسات القرآنية" : "Quranic Arabic Corpus");
+    // every word carries its meaning in Arabic, not one in four
+    if (locale === "ar") for (const at of ["1:1:1", "1:1:2", "1:1:4"]) await expect(page.locator(`.w[data-w="${at}"]`)).toHaveAttribute("data-il", new RegExp(`^${il.words[at][0]!.slice(0, 8)}`));
     // off: nothing left on the words
     await page.evaluate(() => {
       const s = JSON.parse(localStorage.getItem("jadhr-prefs") ?? "{}");

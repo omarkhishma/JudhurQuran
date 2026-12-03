@@ -10,8 +10,8 @@ type Words = Record<string, [string | null, string | null, string | null, string
 type Payload = { words: Words; meanings_from: { title_ar: string; title_en: string; publisher_ar: string; publisher_en: string } | null };
 
 /**
- * Word by word (B2): under each word of the mushaf its meaning at its place — al-Muyassar fī Gharīb al-Qurʾān's in
- * Arabic, verbatim, under the first word of the phrase it explains; the corpus's English gloss in English — then its
+ * Word by word (B2): under each word of the mushaf its meaning at its place — the Tafsir Center's in Arabic, verbatim,
+ * for every word (al-Muyassar's gharīb where it is silent; research 28 Q08); the corpus's English gloss in English — then its
  * root's letters and its lemma's pattern. The lines are set on the words already on the page and drawn by the
  * stylesheet, so al-Baqara's six thousand words stay light; off, nothing is left behind.
  */

@@ -172,39 +172,55 @@ def surahs(conn: Connection) -> list[dict[str, Any]]:
 
 
 def surah_interlinear(conn: Connection, number: int) -> dict[str, Any]:
-    """Under each word of a sūra (B2): its meaning at its place in al-Muyassar fī Gharīb al-Qurʾān — verbatim, under
-    the first word of the phrase it explains — the corpus's English gloss, its root's letters and its lemma's pattern.
-    Each word as [meaning or null, gloss or null, root or null, pattern or null], by its place."""
+    """Under each word of a sūra (B2): its meaning at its place from the Tafsir Center's word layer — every word of the
+    Quran has one (77,429 of 77,429), verbatim; a word that shares its mushaf token with the next carries it alone — the
+    corpus's English gloss, its root's letters and its lemma's pattern. Al-Muyassar fī Gharīb al-Qurʾān, which the view
+    drew before the Tafsir Center's layers came (P13) and which explains one word in four, stands in only where the
+    Tafsir Center is silent (research 28 Q08). Each word as [meaning or null, gloss or null, root or null, pattern or
+    null], by its place."""
     words = rows(
         conn,
-        """select w.location, w.gloss_en, r.spaced as root, l.pattern
+        """select w.location, w.gloss_en, r.spaced as root, l.pattern,
+                  (select wl.text from content.tokens t join content.word_layers wl on wl.token_id = t.id
+                    where t.verse_id = w.verse_id and t.position = w.token_from and wl.kind = 'meaning'
+                    order by wl.part limit 1) as meaning,
+                  w.token_from, w.verse_id
              from content.words w
              left join content.roots r on r.id = w.root_id
              left join content.lemmas l on l.id = w.lemma_id
             where w.surah = :s order by w.id""",
         {"s": number},
     )
-    meanings = rows(
+    gharib = rows(
         conn,
         """select word_locations[1] as at, meaning_ar from content.gharib_meanings
             where surah = :s and cardinality(word_locations) > 0 order by seq""",
         {"s": number},
     )
-    first = {}
-    for m in meanings:
-        first.setdefault(m["at"], m["meaning_ar"])
-    work = one(
-        conn,
-        """select id, title_ar, title_en, publisher_ar, publisher_en, attribution_ar, attribution_en, licence_url
-             from content.gharib_works order by sort_order limit 1""",
-    )
-    return {
-        "surah": number,
-        "words": {
-            w["location"]: [first.get(w["location"]), w["gloss_en"], w["root"], w["pattern"]] for w in words
-        },
-        "meanings_from": work,
-    }
+    fallback: dict[str, str] = {}
+    for m in gharib:
+        fallback.setdefault(m["at"], m["meaning_ar"])
+    out: dict[str, list[Any]] = {}
+    seen: set[tuple[int, int]] = set()
+    for w in words:
+        tok = (w["verse_id"], w["token_from"])
+        meaning = w["meaning"] if tok not in seen else None
+        seen.add(tok)
+        out[w["location"]] = [meaning or fallback.get(w["location"]), w["gloss_en"], w["root"], w["pattern"]]
+    src = one(conn, "select title_ar, title_en from content.knowledge_sources where id = 'tafsircenter-quran-db'")
+    work = None
+    if src:
+        # «قاعدة بيانات القرآن الكريم — مركز تفسير للدراسات القرآنية (…)»: the work, then who publishes it; the English
+        # title names them the other way round («Tafsir Center for Quranic Studies — Quranic database (…)»)
+        ar = src["title_ar"].split(" — ", 1)
+        en = src["title_en"].split(" — ", 1)
+        work = {
+            "title_ar": ar[0],
+            "title_en": (en[1] if len(en) > 1 else en[0]).split(" (")[0],
+            "publisher_ar": (ar[1] if len(ar) > 1 else "").split(" (")[0],
+            "publisher_en": en[0] if len(en) > 1 else "",
+        }
+    return {"surah": number, "words": out, "meanings_from": work}
 
 
 def surah(conn: Connection, number: int) -> dict[str, Any] | None:
