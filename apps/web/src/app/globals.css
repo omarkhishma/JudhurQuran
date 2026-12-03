@@ -4292,9 +4292,8 @@ a.wotd-pill:hover {
 }
 /* an outline in the word's colour: fourteen solid buttons down a set outshouted the words (research 28 Q29) */
 .keep-btn:not(.is-learning):not(.is-known) {
-  background: var(--t1);
-  border-color: var(--t1);
-  color: var(--card);
+  border-color: color-mix(in oklab, var(--c-word) 55%, var(--line));
+  color: var(--c-word);
 }
 .keep-btn.is-learning {
   border-color: var(--amber);
@@ -8074,13 +8073,6 @@ a.wotd-pill:hover {
   max-width: 6.5em;
   font-size: calc(11px * var(--size, 1));
 }
-.interlinear-credit {
-  margin: 0 auto 0.5rem;
-  max-width: 760px;
-  padding-inline: 1rem;
-}
-
-/* a set made by a rule (B29): the patterns to choose from, a short list that scrolls */
 /* the learner's view (research 28 Q11): one switch, set apart at the head of the reading preferences */
 .prefs-learner {
   margin: 0 0 6px;
@@ -8088,6 +8080,13 @@ a.wotd-pill:hover {
   border-radius: 10px;
   background: color-mix(in oklab, var(--c-word) 8%, transparent);
 }
+.interlinear-credit {
+  margin: 0 auto 0.5rem;
+  max-width: 760px;
+  padding-inline: 1rem;
+}
+
+/* a set made by a rule (B29): the patterns to choose from, a short list that scrolls */
 .set-builder-patterns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
