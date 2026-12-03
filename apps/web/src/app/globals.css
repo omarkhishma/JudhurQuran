@@ -1071,6 +1071,13 @@ button:disabled {
 .passage-tools::-webkit-scrollbar {
   display: none;
 }
+/* a row that runs past its edge fades there, so it reads as one that scrolls, not one cut mid-word (research 28 Q17) */
+[dir="rtl"] .passage-tools {
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+}
+[dir="ltr"] .passage-tools {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
 .ptool {
   display: inline-flex;
   align-items: center;
