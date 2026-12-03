@@ -1,6 +1,6 @@
 # Contributing to Jadhr
 
-Thank you for helping. Jadhr is a platform for reading the Quran through the roots of its words, and every contribution, from a corrected root to a translated label, reaches readers directly. You can write to us in Arabic or English.
+Thank you for helping. Jadhr is a platform for reading the Quran through the roots of its words, and every contribution, from a corrected root to a translated label, reaches readers directly. You can write to us in Arabic or English, and everyone here follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Ways to help
 
