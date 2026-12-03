@@ -122,3 +122,18 @@ test("the loanword set lists al-Suyūṭī's whole-word claims with its source, 
   await page.goto("/explore?set=nothing-here");
   await expect(page.getByRole("alert").filter({ hasText: "لم نجد" })).toHaveText("لم نجد هذه المجموعة.");
 });
+
+test("a set's words carry their meaning, on the list and on the card's back, credited (research 28 Q07)", async ({ page }) => {
+  await page.addInitScript((s) => localStorage.setItem("jadhr-personal", JSON.stringify(s)), seed({}));
+  type S = { items: { slug: string; meaning_ar: string | null; first: { verse_key: string } | null }[] };
+  const s = await api<S>(page, "/collections/ilm");
+  await page.goto("/explore?set=ilm");
+  await expect(page.locator(".set-items")).toContainText(s.items[0].meaning_ar!.slice(0, 20));
+  await expect(page.locator("main")).toContainText("المعاني من مركز تفسير");
+  await page.getByRole("button", { name: "ادرسها بالبطاقات" }).click();
+  const card = page.locator(".deck-card");
+  await card.click();
+  await expect(card).toContainText(s.items[0].meaning_ar!.slice(0, 20));
+  // the place in the interface's digits, not the mushaf's verse-end glyphs
+  await expect(card.locator(".mono")).toContainText("٢:١٣");
+});

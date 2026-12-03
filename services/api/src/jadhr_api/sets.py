@@ -146,7 +146,7 @@ def evaluate(conn: Connection, rule: dict[str, Any]) -> dict[str, Any]:
              limit :limit""",
         params,
     )
-    items = [collections.item_out(x) | ({"in_surah": x["counted"]} if surah else {}) for x in found]
+    items = collections.attach_meanings(conn, [collections.item_out(x) | ({"in_surah": x["counted"]} if surah else {}) for x in found])
     scope = int(
         scalar(
             conn, f"select count(*) from content.words {'where surah = :s' if surah else ''}", {"s": surah}

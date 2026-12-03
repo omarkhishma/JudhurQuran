@@ -138,11 +138,18 @@ export function StudyDeck({ title, items, onClose }: { title: string; items: Set
                     {x.root ? <span className="ar-classical text-[17px] text-root" lang="ar">{x.root.spaced}</span> : t("noRoot")}
                     {x.pattern && <span className="ar-classical ms-2 text-[16px] text-form" lang="ar">{x.pattern.ar.full}</span>}
                   </span>
+                  {/* what the word means where it first comes — what the card is studied for (research 28 Q07) */}
+                  {locale === "ar" && x.meaning_ar && (
+                    <span className="max-w-[34ch] text-[15px] leading-relaxed text-t1" lang="ar" dir="rtl">
+                      {x.meaning_ar} <span className="text-[11px] text-t3">— {t("meaningCredit")}</span>
+                    </span>
+                  )}
                   <span className="text-[12px] text-t3">{t("inQuran", cnt(x.occurrences, locale))}</span>
                   {occ && (
-                    <span className="quran line-clamp-3 text-[17px] leading-[2]" lang="ar" dir="rtl">
-                      {occ.verse_key ? `${verseRef(occ.verse_key, locale)} • ` : ""}
-                      {occ.surface.full}
+                    <span className="line-clamp-3" lang="ar" dir="rtl">
+                      {/* the reference in the interface's digits: the mushaf's face draws digits as verse-end marks («⑬:②») */}
+                      {occ.verse_key && <span className="mono text-[12px] text-t3">{`${verseRef(occ.verse_key, locale)} • `}</span>}
+                      <span className="quran text-[17px] leading-[2]">{occ.surface.full}</span>
                     </span>
                   )}
                 </span>

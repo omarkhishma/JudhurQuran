@@ -171,6 +171,24 @@ def surahs(conn: Connection) -> list[dict[str, Any]]:
     )
 
 
+def meanings_at(conn: Connection, locations: list[str]) -> dict[str, str]:
+    """The Tafsir Center's meaning of each word at a place (its first part, as it stands) — the meaning a learning
+    surface shows beside a word, said where it is from and where it was read (research 28 Q07)."""
+    if not locations:
+        return {}
+    return {
+        r["location"]: r["text"]
+        for r in rows(
+            conn,
+            """select distinct on (w.location) w.location, wl.text
+                 from content.words w join content.tokens t on t.verse_id = w.verse_id and t.position = w.token_from
+                 join content.word_layers wl on wl.token_id = t.id and wl.kind = 'meaning'
+                where w.location = any(:ls) order by w.location, wl.part""",
+            {"ls": sorted(set(locations))},
+        )
+    }
+
+
 def surah_interlinear(conn: Connection, number: int) -> dict[str, Any]:
     """Under each word of a sūra (B2): its meaning at its place from the Tafsir Center's word layer — every word of the
     Quran has one (77,429 of 77,429), verbatim; a word that shares its mushaf token with the next carries it alone — the

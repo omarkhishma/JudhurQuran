@@ -93,6 +93,8 @@ def word_of_the_day(conn: Connection, day: date) -> dict[str, Any]:
     )
     lemma = lexicon._lemma_out(lem)
     lemma["gloss_en"] = lemma["gloss_en"] or first["gloss_en"]
+    # the word's own meaning at its first place, from the Tafsir Center — the root's gist is not the word's (research 28 Q07)
+    lemma["meaning_ar"] = content.meanings_at(conn, [first["location"]]).get(first["location"])
     return {
         "date": day.isoformat(),
         "timezone": "Asia/Riyadh",

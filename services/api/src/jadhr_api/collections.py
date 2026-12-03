@@ -64,12 +64,21 @@ def collection(conn: Connection, set_id: str) -> dict[str, Any] | None:
             where ci.collection_id = :id order by ci.ordinal""",
         {"id": set_id},
     )
-    out = [item_out(x) for x in items]
+    out = attach_meanings(conn, [item_out(x) for x in items])
     roots: dict[str, dict[str, Any]] = {}
     for it in out:
         if it["root"] and it["root"]["key"] not in roots:
             roots[it["root"]["key"]] = it["root"]
     return {**s, "items": out, "roots": list(roots.values())}
+
+
+def attach_meanings(conn: Connection, items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each word's meaning where the set meets it first, from the Tafsir Center — what a learner studies a word for
+    (research 28 Q07): the set's rows, its cards' backs and the path's lessons show it."""
+    meant = content.meanings_at(conn, [x["first"]["location"] for x in items if x.get("first")])
+    for it in items:
+        it["meaning_ar"] = meant.get(it["first"]["location"]) if it.get("first") else None
+    return items
 
 
 def item_out(x: dict[str, Any]) -> dict[str, Any]:

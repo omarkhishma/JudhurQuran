@@ -15,6 +15,8 @@ export type SetItem = {
   root: { key: string; spaced: string; translit: string } | null;
   pattern: { slug: string; ar: Ar } | null;
   first: { location: string; verse_key: string } | null;
+  /** the Tafsir Center's meaning of the word at its first place (research 28 Q07) */
+  meaning_ar?: string | null;
   /** in a set made within one sūra (B29): how often the word stands in it */
   in_surah?: number;
 };

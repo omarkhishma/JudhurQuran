@@ -19,7 +19,7 @@ import type { ChapterInfo } from "./ReaderShell";
 
 type RootRef = { key: string; spaced: string };
 type Pos = { tag: string; ar: string | null; en: string | null };
-type Member = { slug: string; ar: Ar; pos: Pos; gloss_en: string | null; occurrences: number; pattern: { slug: string; ar: Ar } | null };
+type Member = { slug: string; ar: Ar; pos: Pos; gloss_en: string | null; occurrences: number; pattern: { slug: string; ar: Ar } | null; meaning_ar?: string | null };
 /** A blank: the mushaf's word and its everyday spelling, the hint before checking, what is revealed after. */
 type Blank = { location: string; token_from: number; token_to: number; surface: string; imlaei: string; translit: string | null; gloss_en: string | null; slug: string; lemma: Omit<Member, "pattern">; pattern: { slug: string; ar: Ar } | null };
 type RootReview = {
@@ -210,7 +210,11 @@ function RootCard({ d, onGrade, onLeave }: { d: RootReview; onGrade: (g: Grade) 
                 <>
                   <span className="ar-classical min-w-[90px] text-[22px] text-word" lang="ar">{m.ar.full}</span>
                   {translit && <span className="mono text-[11.5px] text-t3" dir="ltr">{m.ar.translit}</span>}
-                  <span className="flex-1 truncate text-[12.5px] text-t2">{ar ? pos : (m.gloss_en ?? pos)}</span>
+                  {/* revealed with its meaning where it first comes, from the Tafsir Center (research 28 Q07) */}
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate text-[12.5px] text-t2">{ar ? pos : (m.gloss_en ?? pos)}</span>
+                    {ar && m.meaning_ar && <span className="line-clamp-2 text-[13px] leading-relaxed text-t1" title={m.meaning_ar}>{m.meaning_ar}</span>}
+                  </span>
                   <Link href={`/read?w=${encodeURIComponent(m.slug)}`} className="btn" title={t("entryTitle")} onClick={onLeave}>{t("entry")}</Link>
                 </>
               ) : (
@@ -224,6 +228,7 @@ function RootCard({ d, onGrade, onLeave }: { d: RootReview; onGrade: (g: Grade) 
           );
         })}
       </ul>
+      {ar && d.family.some((m) => shown.has(m.slug) && m.meaning_ar) && <p className="text-[11px] text-t3">{t("meaningsCredit")}</p>}
       {!all && (
         <button type="button" className="btn self-start" onClick={revealAll} aria-keyshortcuts="Space">
           {t("revealAll")}

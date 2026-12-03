@@ -121,6 +121,12 @@ function WordOfTheDayCard({ w, label }: { w: WordOfTheDay | null; label: string 
           </span>
         )}
       </div>
+      {/* the word's own meaning at its first place, before the root's (research 28 Q07) */}
+      {locale === "ar" && w.lemma.meaning_ar && (
+        <p className="text-[17px] leading-relaxed text-t1" lang="ar" dir="rtl">
+          {w.lemma.meaning_ar} <span className="text-[11.5px] text-t3">— {t("meaningCredit")}</span>
+        </p>
+      )}
       <div className="flex flex-wrap gap-1.5">
         <Link href={`/roots/${encodeURIComponent(w.root.key)}`} className="wotd-pill">
           {t("wotdRoot", { root: w.root.ar_spaced })}
@@ -343,6 +349,7 @@ function SetView({ id, initial, loading = false, custom }: { id: string; initial
             </li>
           ))}
         </ol>
+        {ar && s.items.some((x) => x.meaning_ar) && <p className="text-[11.5px] text-t3">{t("meaningsCredit")}</p>}
       </div>
       <aside className="set-side" aria-label={lesson && !custom ? t("pathWhyTitle") : t("why")}>
         <p className="label-caps">{lesson && !custom ? t("pathWhyTitle") : t("why")}</p>
@@ -395,6 +402,12 @@ function SetItemRow({ x }: { x: SetItem }) {
       <Link href={`/read?w=${encodeURIComponent(x.slug)}`} className="ar-classical min-w-[110px] text-[28px] leading-tight text-word" lang="ar" dir="rtl">{x.ar.full}</Link>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-[13.5px] text-t1">{locale === "ar" ? (x.pos.ar ?? "") : (x.gloss_en ?? x.pos.en ?? "")}</span>
+        {/* the word's meaning where the set meets it first, from the Tafsir Center (research 28 Q07) */}
+        {locale === "ar" && x.meaning_ar && (
+          <span className="line-clamp-2 text-[13.5px] leading-relaxed text-t2" lang="ar" dir="rtl" title={x.meaning_ar}>
+            {x.meaning_ar}
+          </span>
+        )}
         <span className="text-[12px] text-t3">
           {translit && (
             <>

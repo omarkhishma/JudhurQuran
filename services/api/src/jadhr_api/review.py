@@ -53,15 +53,20 @@ def root_review(conn: Connection, raw: str, pick: int = 0) -> dict[str, Any] | N
     family = rows(
         conn,
         f"""select {lexicon._LEMMA_COLS}, p.slug as pattern_slug, p.ar as pattern_ar, p.translit as pattern_translit,
-                   (select w.gloss_en from content.words w where w.lemma_id = l.id order by w.id limit 1) as first_gloss
+                   (select w.gloss_en from content.words w where w.lemma_id = l.id order by w.id limit 1) as first_gloss,
+                   (select w.location from content.words w where w.lemma_id = l.id order by w.id limit 1) as first_location
             from content.lemmas l left join content.patterns p on p.id = l.pattern_id
             where l.root_id = :r order by l.occurrences desc, l.id""",
         {"r": root["id"]},
     )
+    # what each word means where it first comes, from the Tafsir Center, revealed with the word (research 28 Q07)
+    meant = content.meanings_at(conn, [x["first_location"] for x in family if x["first_location"]])
     members = []
     for x in family:
         lem = lexicon._lemma_out(x)
         lem["gloss_en"] = lem["gloss_en"] or x["first_gloss"]
+        lem["meaning_ar"] = meant.get(x["first_location"])
+        lem["meaning_at"] = x["first_location"]
         lem["pattern"] = (
             {"slug": x["pattern_slug"], "ar": lexicon.ar(x["pattern_ar"], x["pattern_translit"])}
             if x["pattern_slug"]

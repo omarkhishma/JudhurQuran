@@ -5,7 +5,7 @@ import type { Ar } from "@/lib/reader/types";
 export type WordOfTheDay = {
   date: string;
   timezone: "Asia/Riyadh";
-  lemma: { slug: string; ar: Ar; pos: { tag: string; ar: string | null; en: string | null }; gloss_en: string | null; occurrences: number; verse_count: number | null };
+  lemma: { slug: string; ar: Ar; pos: { tag: string; ar: string | null; en: string | null }; gloss_en: string | null; occurrences: number; verse_count: number | null; meaning_ar?: string | null };
   pattern: { slug: string; ar: Ar; function_ar: string | null; function_en: string | null } | null;
   root: { key: string; letters: string[]; ar_spaced: string; translit: string; occurrences: number; lemma_count: number; gist_ar: string | null };
   gist: { text_ar: string; page_ref: string | null; work: { id: string; title_ar: string; title_en: string; author_ar: string; author_en: string; death_hijri: number | null; death_ce: number | null } } | null;

@@ -304,7 +304,7 @@
     "flip": "Flip the card",
     "flipHint": "Tap the card or press Space to see its back",
     "skip": "Skip",
-    "keepCard": "Keep",
+    "keepCard": "Keep to study",
     "deckDone": "That's every card",
     "deckSummary": "You kept {kept} and skipped {skipped}. What you kept is on your study list, and its root families join the review.",
     "deckReview": "Go to review",
@@ -408,7 +408,9 @@
     "myRootsMap": "My roots",
     "myRootsKept": "Kept in this browser, and with your account when the journal syncs.",
     "metNoneLead": "Turn on study mode in the reader and the words you meet and know are counted here, with how much of the Quran's text they cover.",
-    "metNoneGo": "Open the reader"
+    "metNoneGo": "Open the reader",
+    "meaningCredit": "Tafsir Center, at its first place",
+    "meaningsCredit": "Meanings from the Tafsir Center for Quranic Studies, at each word's first place."
   },
   "review": {
     "title": "Root review",
@@ -460,7 +462,8 @@
     "keys": "Space reveals the whole family; 1 to 4 grade it.",
     "revealedMeta": "{pos} • from {lemma} • {count, plural, one {once} other {{n} times}} in the Quran",
     "hearHint": "Hear it as a hint",
-    "hearHintTitle": "The verse recited: you hear the hidden words in it"
+    "hearHintTitle": "The verse recited: you hear the hidden words in it",
+    "meaningsCredit": "Meanings from the Tafsir Center for Quranic Studies, at each word's first place."
   },
   "notebook": {
     "title": "Notebook",

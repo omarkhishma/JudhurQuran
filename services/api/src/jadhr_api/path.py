@@ -12,7 +12,7 @@ from typing import Any
 from sqlalchemy import Connection
 
 from . import lexicon
-from .collections import item_out
+from .collections import attach_meanings, item_out
 from .db import rows, scalar
 
 LESSON = 10  # roots per lesson
@@ -72,7 +72,7 @@ def lesson(conn: Connection, n: int) -> dict[str, Any] | None:
         {"ids": list(rank), "per": PER_ROOT},
     )
     found.sort(key=lambda x: (rank[x["root_id"]], x["k"]))
-    items = [item_out({**x, "ordinal": i + 1}) for i, x in enumerate(found)]
+    items = attach_meanings(conn, [item_out({**x, "ordinal": i + 1}) for i, x in enumerate(found)])
     occ = sum(r["occurrences"] for r in chunk)
     return {
         "n": n,
