@@ -45,3 +45,9 @@ test("the profile opens at its top on a phone (Q18)", async ({ page }) => {
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("the classroom's tab title and heading say the same word (Q25)", async ({ page }) => {
+  await page.goto("/classroom");
+  await expect(page).toHaveTitle(/^الصف/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("الصف");
+});
