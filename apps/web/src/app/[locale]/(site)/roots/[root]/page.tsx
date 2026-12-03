@@ -119,7 +119,8 @@ export default async function RootPage({ params }: PageProps<"/[locale]/roots/[r
         </div>
       </header>
 
-      <dl className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* one row of four on a phone too: four quarter-screen cards pushed the root's meaning below the fold (research 28 Q13) */}
+      <dl className="mt-6 grid grid-cols-4 gap-2 md:mt-8 md:gap-3">
         {(
           [
             ["statOccurrences", r.occurrences],
@@ -128,10 +129,10 @@ export default async function RootPage({ params }: PageProps<"/[locale]/roots/[r
             ["statLemmas", r.lemma_count],
           ] as const
         ).map(([k, n]) => (
-          <div key={k} className="card p-4">
-            <dd className="text-[28px] font-semibold text-t1">{formatNumber(n, locale)}</dd>
+          <div key={k} className="card p-2.5 md:p-4">
+            <dd className="text-[20px] font-semibold text-t1 md:text-[28px]">{formatNumber(n, locale)}</dd>
             {/* the label agrees with the number above it: ١٠٣ مواضع، ٨ صيغ (audit 27 F04) */}
-            <dt className="text-[13px] text-t2">{k === "statOccurrences" ? <Term id="occurrences">{t(k, { count: n })}</Term> : k === "statLemmas" ? <Term id="lemma">{t(k, { count: n })}</Term> : t(k, { count: n })}</dt>
+            <dt className="text-[11.5px] text-t2 md:text-[13px]">{k === "statOccurrences" ? <Term id="occurrences">{t(k, { count: n })}</Term> : k === "statLemmas" ? <Term id="lemma">{t(k, { count: n })}</Term> : t(k, { count: n })}</dt>
           </div>
         ))}
       </dl>
@@ -139,11 +140,11 @@ export default async function RootPage({ params }: PageProps<"/[locale]/roots/[r
       <details className="mt-3 text-[13px] text-t2" id="counting">
         <summary className="cursor-pointer text-word">{t("howWeCount")}</summary>
         <p className="mt-2 max-w-[80ch] leading-relaxed">{t("howWeCountBody")}</p>
+        {/* the count answered, and why the web gives others (B8a) — one door about counting, not two side by side */}
+        <p className="mt-2">
+          <Link href={`/roots/${encodeURIComponent(r.key)}/count`} className="text-word underline underline-offset-2">{t("countLink")}</Link>
+        </p>
       </details>
-      {/* the count answered, and why the web gives others (B8a) */}
-      <p className="mt-2 text-[13px]">
-        <Link href={`/roots/${encodeURIComponent(r.key)}/count`} className="text-word underline underline-offset-2">{t("countLink")}</Link>
-      </p>
 
       {r.lexicon.core_meaning && (
         <section className="mt-10" aria-labelledby="core-meaning">

@@ -19,3 +19,14 @@ test("the learner's view is one switch at the head of the reading preferences, a
   for (const name of [/^كلمة كلمة/, /^شريط الإعراب/, /^وضع الدراسة/, /^شرح المصطلحات/]) await expect(page.getByRole("switch", { name }).first()).toHaveAttribute("aria-checked", "true");
   await expect(page.locator(".reading")).toHaveAttribute("data-interlinear", "on");
 });
+
+test("a root's page on a phone keeps its four figures in one row, its meaning in the first screen, and one door about counting (Q13)", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "the phone's layout");
+  await page.goto(`/roots/${encodeURIComponent("صمد")}`);
+  const cards = page.locator("dl > div");
+  await expect(cards).toHaveCount(4);
+  const ys = await cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(ys).size).toBe(1);
+  await expect(page.getByRole("heading", { name: "أصل المعنى" })).toBeInViewport();
+  await expect(page.getByRole("link", { name: "كم مرة ذُكر؟ وكيف عددنا" })).toBeHidden();
+});

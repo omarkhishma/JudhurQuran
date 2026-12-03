@@ -13,6 +13,8 @@ test("a root's count answered, with what was counted and the other ways of count
   const version = (await api<{ dataset: { version: string } }>(page, "/meta")).dataset.version;
   // from the root's page
   await page.goto(`/roots/${encodeURIComponent(r.key)}`);
+  // inside «how we count», one door about counting (research 28 Q13)
+  await page.locator("#counting summary").click();
   await page.getByRole("link", { name: "كم مرة ذُكر؟ وكيف عددنا" }).click();
   await expect(page).toHaveURL(/\/roots\/[^/]+\/count$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(`كم مرة ذُكر الجذر (${r.spaced}) في القرآن الكريم؟`);
