@@ -1,7 +1,7 @@
 # Licence register — what every source the product uses says about its terms today, quoted verbatim,
-# set against what the product does with it. Re-checked before every release (PLAN P1.8): re-fetch every
+# set against what the product does with it. Re-checked before every release: re-fetch every
 # URL in urls_checked, compare page_sha256, re-read the clauses, update `fetched`, and put any change in
-# front of the owner. The summary and the owner's decisions are in docs/research/07-licence-register.md.
+# front of the maintainers (python -m jadhr_pipeline.licence_check does the re-fetch and the comparison).
 #
 # One entry per id in data/sources.yaml, data/lexica.yaml, data/gharib.yaml, data/works.yaml,
 # data/recitations.yaml (its reciter ids), data/patterns.yaml, data/particles.yaml, data/loanwords.yaml,

@@ -2,7 +2,7 @@
 
     uv run python -m jadhr_api.maintenance reapply-deletions
 
-After a backup of the account schema is restored (docs/DEPLOY.md), the accounts deleted since that backup are
+After a backup of the account schema is restored (.github/SELF-HOSTING.md), the accounts deleted since that backup are
 deleted again: their ids alone are kept fifteen days for this (P6.5, audit 11 F4), one day longer than any backup.
 """
 

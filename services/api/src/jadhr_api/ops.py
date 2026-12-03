@@ -36,7 +36,7 @@ from .accounts import q, tx
 KEEP_DAYS = 30
 ROWS_A_DAY = 500  # kinds of error one source keeps a day; past it, one row counts the rest
 OVERFLOW = ("overflow", "more kinds of error than are kept a day", "*")
-# the pages a deploy's smoke check asks for (docs/DEPLOY.md): every one must answer 200
+# the pages a deploy's smoke check asks for (.github/SELF-HOSTING.md): every one must answer 200
 SMOKE = [
     "/",
     "/about",

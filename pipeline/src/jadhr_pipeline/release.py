@@ -353,7 +353,7 @@ def build_release(version: str, out: Path | None = None, force: bool = False) ->
         ("verses", verse_rows, list(verse_rows[0]), f"{TEXT_NOTICE} {TANZIL_META_NOTICE}"),
         ("words", word_rows, list(word_rows[0]), f"{TANZIL_CORPUS_TEXT_NOTICE} {QAC_NOTICE}"),
         ("segments", segment_rows, list(segment_rows[0]), f"{TANZIL_CORPUS_TEXT_NOTICE} {QAC_NOTICE}"),
-        ("lemmas", lemma_rows, list(lemma_rows[0]), f"{QAC_NOTICE} Patterns (wazn): derived by this project, see docs/DECISIONS.md."),
+        ("lemmas", lemma_rows, list(lemma_rows[0]), f"{QAC_NOTICE} Patterns (wazn): derived by this project (CC BY-SA 4.0); the method is pipeline/src/jadhr_pipeline/wazn.py in the source repository."),
         ("roots", root_rows, list(root_rows[0]), QAC_NOTICE),
         (lexicon_xml.LANE, lane_rows, list(lane_rows[0]), lane_notice),
     ]  # fmt: skip

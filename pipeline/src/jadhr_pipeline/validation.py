@@ -424,6 +424,7 @@ def main(argv: list[str] | None = None) -> int:
     result = run(*args[:1])
     out = REPO / "data/build" / result["version"] / "validation.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
+    (REPO / "docs").mkdir(exist_ok=True)  # docs/ is local working material, not in the public repository
     (REPO / "docs/DATA-VALIDATION.md").write_text(render_markdown(result), encoding="utf-8")
     print(json.dumps({"validation": str(out), "doc": "docs/DATA-VALIDATION.md"}))
     return 0

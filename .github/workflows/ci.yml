@@ -1,6 +1,6 @@
 # Continuous integration. The licensed raw sources and the loaded database are not in the repository,
 # so CI runs the unit tests (data-dependent tests skip with that reason) plus lint, types, the
-# production web build and both container images. The full suite runs locally: see docs/DEPLOY.md.
+# production web build and both container images. The full suite runs locally: see .github/CONTRIBUTING.md.
 name: CI
 
 on:

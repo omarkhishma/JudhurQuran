@@ -1,5 +1,5 @@
 # Relation seed registry — classical works parsed into relation candidates (PLAN P8.4) and wujūh senses
-# (P3.1), shown to readers in the Meanings section as extracted and not yet reviewed, with full credit. Research and licensing: docs/research/06-knowledge-sources.md Part 1 and Part 8.
+# (P3.1), shown to readers in the Meanings section as extracted and not yet reviewed, with full credit. Each work's licence is quoted from its own page in data/licences.yaml.
 #
 # Every row the pipeline emits is status `extracted`: a mechanical reading of the named work, never a
 # reviewed relation; the reader is told so. Editors review in the workbench (L2: no generated religious or linguistic content —

@@ -1,5 +1,5 @@
 # Lexicon registry — classical dictionaries and Quran-gharib works served per root / per verse.
-# Research and licensing: docs/research/02-arabic-lexica.md.
+# Each work's licence is quoted from its own page in data/licences.yaml.
 # Every file is sha256-pinned; the pipeline refuses to build from a file that differs.
 # Paths are relative to data/raw/.
 # Texts are imported verbatim. The ONLY transformations allowed are the cleaning rules listed

@@ -2,7 +2,7 @@
 #   docker compose -f infra/compose.prod.yml --env-file .env.production up -d --build
 # Load or update a dataset release (migrations + atomic load + web cache expiry):
 #   docker compose -f infra/compose.prod.yml --env-file .env.production run --rm loader
-# See docs/DEPLOY.md. Nothing here runs against production without the owner's go.
+# How to run it: .github/SELF-HOSTING.md.
 name: jadhr-quran
 
 # every container's own log rotates; nothing here keeps a request log (Caddy's access log is filtered and kept 7 days)
@@ -104,7 +104,7 @@ services:
       JADHR_CORS_ORIGINS: '["${PUBLIC_URL}"]'
       JADHR_INTERNAL_TOKEN: ${INTERNAL_TOKEN:?set INTERNAL_TOKEN}
       WEB_CONCURRENCY: ${API_WORKERS:-2}
-      # Accounts (P6, docs/DEPLOY.md). Synced records are encrypted with DATA_KEY: required, and losing it loses
+      # Accounts (P6, .github/SELF-HOSTING.md). Synced records are encrypted with DATA_KEY: required, and losing it loses
       # every synced record. Sign-in by e-mail stays off until MAIL_BACKEND=smtp with an SMTP host; Google and
       # Apple only when their credentials are set.
       JADHR_PUBLIC_WEB_URL: ${PUBLIC_URL}
@@ -122,7 +122,7 @@ services:
       JADHR_APPLE_KEY_ID: ${APPLE_KEY_ID:-}
       JADHR_APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
       # Dataset releases (P10.1): served from the folder the release was built into, read-only; a file is served only
-      # when its release is recorded and published and its bytes are those the manifest names (docs/DEPLOY.md)
+      # when its release is recorded and published and its bytes are those the manifest names (.github/SELF-HOSTING.md)
       JADHR_RELEASE_DIR: /data/release
     volumes:
       - ../data/release:/data/release:ro
@@ -172,7 +172,7 @@ services:
 
   # The account and contribution schemas, dumped daily and kept fourteen days exactly (what the privacy page states: a dump is
   # removed once it is 13 days and 23 hours old, before the next one is made). The content schema needs no backup:
-  # it is rebuilt from data/build/<version>. Off-server copies keep the same fourteen days (docs/DEPLOY.md).
+  # it is rebuilt from data/build/<version>. Off-server copies keep the same fourteen days (.github/SELF-HOSTING.md).
   backup:
     networks: [back]
     image: postgres:17-alpine
@@ -198,7 +198,7 @@ services:
         sleep 86400;
         done
 
-  # The site watched from outside (P12): every five minutes the smoke check of docs/DEPLOY.md against the public
+  # The site watched from outside (P12): every five minutes the smoke check of .github/SELF-HOSTING.md against the public
   # address; what failed is counted in ops.errors (source "monitor", nothing about anyone) and, when ALERT_WEBHOOK
   # is set, posted to it. `python -m jadhr_api.ops errors` lists what went wrong.
   monitor:
