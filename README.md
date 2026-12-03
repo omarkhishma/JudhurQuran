@@ -180,6 +180,12 @@ The raw sources are licensed downloads and are not stored in this repository; [d
 - **A security problem:** report it privately, as [SECURITY.md](.github/SECURITY.md) explains.
 - **Code, data and translations:** read [CONTRIBUTING.md](.github/CONTRIBUTING.md). Scholars of Arabic, tafsir and hadith are especially welcome to review what the platform shows.
 
+## Licence
+
+The code is free software under the [GNU Affero General Public License v3.0](LICENSE): you may use, study, change and share it, and if you run a changed version as a public service, you offer its source to the people who use it.
+
+The data is not covered by that licence. Each source keeps its own terms, quoted from its own page in [data/licences.yaml](data/licences.yaml) and listed on the site's Sources page; the patterns (awzān) this project derives are CC BY-SA 4.0. The Quranic text and the Uthmanic Hafs font belong to the King Fahd Complex and are used under its terms.
+
 If Jadhr helps you, a ⭐ helps others find it.
 
 <p align="center"><sub>«الجيم والذال والراء أصلٌ واحدٌ، وهو الأصل من كلِّ شئ» — Ibn Fāris, <i>Maqāyīs al-Lugha</i> 1:436</sub></p>

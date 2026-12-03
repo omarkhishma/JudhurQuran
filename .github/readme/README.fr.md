@@ -150,4 +150,10 @@ Les commandes, prérequis et étapes sont dans le [README anglais](../../README.
 - **Un problème de sécurité :** signalez-le en privé, comme l'explique [SECURITY.md](../SECURITY.md).
 - **Code, données et traductions :** lisez [CONTRIBUTING.md](../CONTRIBUTING.md). Les spécialistes de l'arabe, du tafsir et du hadith sont particulièrement bienvenus pour relire ce que la plateforme affiche.
 
+## Licence
+
+Le code est un logiciel libre sous [GNU Affero General Public License v3.0](../../LICENSE) : vous pouvez l'utiliser, l'étudier, le modifier et le partager ; si vous faites tourner une version modifiée comme service public, vous en proposez le code source à ses utilisateurs.
+
+Les données ne relèvent pas de cette licence. Chaque source garde ses propres conditions, citées depuis sa page dans [data/licences.yaml](../../data/licences.yaml) et sur la page *Sources* du site ; les schèmes (awzān) dérivés par le projet sont sous CC BY-SA 4.0. Le texte coranique et la police uthmanie Hafs appartiennent au Complexe du Roi Fahd et sont utilisés selon ses conditions.
+
 Si Jadhr vous est utile, une ⭐ aide d'autres personnes à le trouver.

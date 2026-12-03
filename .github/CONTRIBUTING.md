@@ -112,7 +112,7 @@ Never set `JADHR_INTAKE_ALLOW_PRIVATE` in production.
 3. Fill in the pull request template: what changed, how you checked it, and screenshots for UI.
 4. A maintainer reviews it. Content changes may also wait for a scholar's review.
 
-Data keeps the licence of its source.
+Code you contribute is published under the project's licence, the [GNU AGPL v3.0](../LICENSE). Data keeps the licence of its source.
 
 ## Getting help
 

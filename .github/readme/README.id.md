@@ -150,4 +150,10 @@ Perintah, prasyarat, dan langkah-langkahnya ada di [README bahasa Inggris](../..
 - **Masalah keamanan:** laporkan secara pribadi seperti dijelaskan di [SECURITY.md](../SECURITY.md).
 - **Kode, data, dan terjemahan:** baca [CONTRIBUTING.md](../CONTRIBUTING.md). Para ahli bahasa Arab, tafsir, dan hadis sangat kami sambut untuk meninjau apa yang ditampilkan platform ini.
 
+## Lisensi
+
+Kodenya adalah perangkat lunak bebas di bawah [GNU Affero General Public License v3.0](../../LICENSE): Anda boleh menggunakan, mempelajari, mengubah, dan membagikannya; jika Anda menjalankan versi yang diubah sebagai layanan publik, Anda menyediakan kode sumbernya bagi para penggunanya.
+
+Data tidak termasuk dalam lisensi itu. Setiap sumber tetap dengan ketentuannya sendiri, yang dikutip dari halamannya di [data/licences.yaml](../../data/licences.yaml) dan tercantum di halaman *Sumber* situs; pola (wazan) yang diturunkan proyek ini berlisensi CC BY-SA 4.0. Teks Al-Qur'an dan fon Utsmani Hafs milik Kompleks Raja Fahd dan digunakan sesuai ketentuannya.
+
 Jika Jadhr bermanfaat bagi Anda, sebuah ⭐ membantu orang lain menemukannya.

@@ -150,4 +150,10 @@ Komutlar, gereksinimler ve adımlar [İngilizce README](../../README.md#run-it-y
 - **Bir güvenlik sorunu:** [SECURITY.md](../SECURITY.md)'de anlatıldığı gibi gizlice bildirin.
 - **Kod, veri ve çeviri:** [CONTRIBUTING.md](../CONTRIBUTING.md)'yi okuyun. Arapça, tefsir ve hadis alanındaki âlimlerin platformun gösterdiklerini gözden geçirmesini özellikle memnuniyetle karşılarız.
 
+## Lisans
+
+Kod, [GNU Affero Genel Kamu Lisansı v3.0](../../LICENSE) altında özgür yazılımdır: kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsiniz; değiştirilmiş bir sürümü herkese açık bir hizmet olarak çalıştırırsanız kaynak kodunu kullanıcılarına sunarsınız.
+
+Veriler bu lisansın kapsamında değildir. Her kaynak kendi koşullarını korur; bu koşullar kendi sayfalarından alıntılanarak [data/licences.yaml](../../data/licences.yaml) dosyasında ve sitenin *Kaynaklar* sayfasında yer alır. Projenin türettiği kalıplar (vezinler) CC BY-SA 4.0'dır. Kur'an metni ve Osmanî Hafs yazı tipi Kral Fahd Kompleksi'ne aittir ve onun koşullarıyla kullanılır.
+
 Jadhr size yararlı olduysa, bir ⭐ başkalarının onu bulmasına yardım eder.
