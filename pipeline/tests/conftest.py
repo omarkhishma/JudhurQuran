@@ -26,6 +26,7 @@ NEEDS_DATA = {
     "test_catalogue.py",
     "test_no_word_of_the_authors_is_lost_on_the_shelf",
     "test_a_books_paragraphs_carry_the_printed_pages_they_stand_on",
+    "test_a_page_turns_inside_a_paragraph_where_the_print_turns_it",
     "test_every_built_article_has_one_identifier_of_its_own_work",
     "test_the_built_books_cover_the_quran_by_their_own_headings",
     "test_every_book_holds_only_the_authors_text_with_the_editors_apparatus_counted",

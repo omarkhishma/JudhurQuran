@@ -5,6 +5,7 @@ the earned reviewer role, and what deleting an account leaves."""
 
 from __future__ import annotations
 
+import os
 import uuid
 from collections.abc import Iterator
 
@@ -75,11 +76,19 @@ def _place(slug: str) -> str:
     return w["location"]
 
 
+try:
+    _ILM = _place("ilm")
+except Exception:
+    if os.environ.get("JADHR_REQUIRE_DATA") == "1":
+        raise
+    pytest.skip("no loaded dataset reachable: unit tests only", allow_module_level=True)
+
+
 # a gloss at a word's place: the corpus gloss there is the current text
 GLOSS = {
     "kind": "gloss",
     "lemma": "ilm",
-    "location": _place("ilm"),
+    "location": _ILM,
     "text": "knowledge (of a thing as it is)",
     "why": "al-Rāghib, Mufradāt s.v. ع ل م",
     "sources": [{"work": "mufradat", "ref": "ع ل م"}],

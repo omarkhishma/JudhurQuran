@@ -5,8 +5,10 @@ registry, never typed in."""
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
+import pytest
 import yaml
 from fastapi.testclient import TestClient
 from jadhr_api.main import app
@@ -14,6 +16,8 @@ from jadhr_arabic import normalize
 
 client = TestClient(app)
 REPO = Path(__file__).resolve().parents[3]
+if not (REPO / "data/build/2026.10.0/report.json").exists() and os.environ.get("JADHR_REQUIRE_DATA") != "1":
+    pytest.skip("no dataset build: unit tests only", allow_module_level=True)
 REPORT = json.loads((REPO / "data/build/2026.10.0/report.json").read_text(encoding="utf-8"))["catalogue"]
 BOOKS = yaml.safe_load((REPO / "data/books.yaml").read_text(encoding="utf-8"))["books"]
 
