@@ -4,6 +4,8 @@ Every expectation is recomputed from other endpoints or the build, never typed i
 
 from __future__ import annotations
 
+import re
+
 from fastapi.testclient import TestClient
 from jadhr_api.main import app
 from jadhr_arabic import normalize
@@ -75,7 +77,7 @@ def test_csv_has_a_bom_an_ascii_name_and_every_line() -> None:
     r = client.get("/api/v1/concordance.csv", params={"root": "علم"})
     assert r.status_code == 200
     assert r.content.startswith(b"\xef\xbb\xbf")
-    assert 'filename="concordance-3-l-m.csv"' in r.headers["content-disposition"]
+    assert re.search(r'filename="concordance-3-l-m-\d{4}\.\d+\.\d+\.csv"', r.headers["content-disposition"])
     lines = r.content.decode("utf-8-sig").strip().split("\r\n")
     assert len(lines) == 1 + get("/api/v1/roots/علم")["occurrences"]
     assert client.get("/api/v1/concordance", params={"root": "zzz"}).status_code == 404

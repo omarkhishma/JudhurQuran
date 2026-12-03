@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 import unicodedata
 from typing import Any
 
@@ -17,7 +18,7 @@ from jadhr_arabic import normalize
 from sqlalchemy import Connection
 
 from .content import clean_passage, lemma_display, resolve_root, works
-from .db import rows
+from .db import one, rows
 
 SORTS = ("mushaf", "following", "preceding")
 # Collocates leave out particles and pronouns by their tag (CON-Q05), not by word length.
@@ -319,6 +320,11 @@ def _feature(features: dict[str, Any], name: str) -> str:
     return v.get("en", "") if isinstance(v, dict) else ""
 
 
+def _release(conn: Connection) -> str:
+    v = one(conn, "select version from content.dataset limit 1")
+    return re.sub(r"[^0-9A-Za-z.\-]", "", str(v["version"])) if v else "unknown"
+
+
 def concordance_csv(conn: Connection, root_raw: str, **filters: Any) -> tuple[str, str] | None:
     """Every line under the current filters and sort as CSV with a UTF-8 BOM, so spreadsheet programs
     read the Arabic (CON-26/27, CON-Q08); the filename is the root key in ASCII."""
@@ -358,6 +364,7 @@ def concordance_csv(conn: Connection, root_raw: str, **filters: Any) -> tuple[st
     name = (
         "concordance-"
         + ("".join(ch for ch in ascii_tr if ch.isascii() and (ch.isalnum() or ch == "-")) or "root")
-        + ".csv"
+        # the data release it was cut from travels in its name, so a saved file can be cited (research 28 Q22)
+        + f"-{_release(conn)}.csv"
     )
     return "﻿" + buf.getvalue(), name
