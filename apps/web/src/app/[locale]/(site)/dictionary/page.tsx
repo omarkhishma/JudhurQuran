@@ -30,7 +30,7 @@ export default async function DictionaryPage({ params }: PageProps<"/[locale]/di
   setRequestLocale(locale);
   const t = await getTranslations("dictionary");
   const [c, works] = await Promise.all([counts(), api<{ data: (LexiconWork & { kind: string })[] }>("/lexicon/works")]);
-  // the nine lexica (the gharīb works gloss the Quran's words, not roots)
+  // the lexica (the gharīb works gloss the Quran's words, not roots)
   const lexica = works.data.filter((w) => w.kind !== "gharib");
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-10">

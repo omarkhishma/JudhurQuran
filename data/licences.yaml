@@ -733,6 +733,43 @@ licences:
   - A public website and a public per-article API go beyond 'research and personal use'; Shamela's terms (unchanged, 19 Sept 2026) grant no reuse right at all. The author's text is public domain; the typing and the edition are not ours.
   - Our lexica.yaml licence line records only the MIT packaging and Shamela's silence; it should quote the card's 'Research and personal use' sentence too (research 06 and DECISIONS already do).
   - 'Edition: ed. Ahmad Abd al-Ghafur Attar (Dar al-Ilm lil-Malayin, 4th ed. 1407 AH / 1987); rights in the tahqiq stay with its holders. This is D22: display-only with apparatus stripped, legal advice before launch, ask Shamela (D19), rebase on public-domain printings over time.'
+- id: ubab
+  registry: data/lexica.yaml
+  urls_checked:
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md
+  - https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB
+  - https://shamela.ws/page/terms
+  - https://shamela.ws/book/761
+  fetched: '2026-12-15'
+  page_sha256:
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB: 8888a2b728abd9760f2dcba1330034c4a1c278ba1e947f4af51e4e6f9fa3c691
+    https://shamela.ws/page/terms: 727bd42efcf4de341fef8446c889c2470b5497b9ca23951f88e867b2cc26d91b
+    https://shamela.ws/book/761: f1667ba2b91543d496f9861cb80a8b8c90f8f74632bc2dbb06476fcee76f9a0b
+  clauses:
+  - topic: other
+    quote: 'license: mit'
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: other
+    quote: The original texts are in the public domain. The compilation and digitization rights belong to their respective owners.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: display
+    quote: Research and personal use. Respect the intellectual property rights of muhaqqiqīn (editors) and publishers for critical editions.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: redistribution
+    quote: تبقى الحقوق في الكتب والطبعات والمواد لأصحابها حسب ما ينطبق. لا تمنحك هذه الشروط حقًا في إعادة استخدام المحتوى خارج ما يسمح به النظام أو إذن صاحب الحق.
+    url: https://shamela.ws/page/terms
+  - topic: other
+    quote: مرقم آليا غير موافق للمطبوع
+    url: https://shamela.ws/book/761
+  our_use: 'Display only: al-Saghani (d. 650 AH)''s articles, the chapters of hamza, sin, ta, ghayn and fa that the digital text holds (1,578), shown per root with the source cited and its pages as Shamela numbers them; served one article at a time by the public API (/lexicon/entries/{id}, labelled display-only); excluded from the bulk release.'
+  status: conflict
+  notes:
+  - 'Dataset unchanged since our pin (HEAD = 07554bee, last modified 2026-05-19, checked 2026-12-15).'
+  - A public website and a public per-article API go beyond 'research and personal use'; Shamela's terms grant no reuse right at all. The author's text is public domain; the typing is not ours.
+  - 'Edition: the card names no editor or printing, and says its numbering is automatic, not the printed one; the printed parts are Iraqi Academy editions of single letters. This is D22: display-only, legal advice before launch, ask Shamela (D19), rebase on public-domain printings over time.'
 - id: ayn
   registry: data/lexica.yaml
   urls_checked:

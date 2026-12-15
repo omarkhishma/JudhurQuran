@@ -113,7 +113,7 @@ works:
     manual_roots: {}
 
   - id: lisan
-    sort_order: 7        # display order = author's death date
+    sort_order: 8        # display order = author's death date
     id_block: 3           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -173,8 +173,39 @@ works:
         sha256: 79b3f4df43befa90e0f7efbc2d133fc7418f622965c00903f2fe09d4ce510e46
     manual_roots: {}
 
+  - id: ubab
+    sort_order: 7        # display order = author's death date
+    id_block: 11          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: العباب الزاخر واللباب الفاخر
+    title_en: al-ʿUbab al-Zakhir
+    author_ar: رضي الدين الحسن بن محمد الصغاني
+    author_en: Radi al-Din al-Saghani
+    death_hijri: 650
+    death_ce: 1252
+    edition_note: النص الرقمي من المكتبة الشاملة (الكتاب 761)، وبطاقته لا تسمي محققا ولا طبعة، و«الكتاب مرقم آليا غير موافق للمطبوع»، فالإحالة إلى صفحة الشاملة لا إلى المطبوع. يضم أبواب الهمزة والسين والطاء والغين والفاء وحدها (1,578 مادة)، والصغاني مات قبل أن يتمه. علامة الاستفهام داخل الكلمات من النص الرقمي كما هو.
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/732__العباب-الزاخر
+    license: Public-domain author text (d. 650 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and its card names no edition — D22). Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: العباب الزاخر واللباب الفاخر، رضي الدين الصغاني (ت 650هـ)، أبواب الهمزة والسين والطاء والغين والفاء. النص الرقمي: المكتبة الشاملة، الكتاب 761، مرقم آليا غير موافق للمطبوع."
+    attribution_en: "Source: Radi al-Din al-Saghani (d. 650 AH), al-ʿUbab al-Zakhir wa-l-Lubab al-Fakhir, the chapters of hamza, sin, ta, ghayn and fa. Digital text: al-Maktaba al-Shamila, book 761, numbered automatically, not as printed."
+    format: shamela-toc
+    shamela_id: 761
+    dir: lexica/hf-authenticilm-shamela4/732
+    footnote_marker: parens
+    article_rule: parent-letter       # roots filed in the TOC under their chapter's letter (the last radical)
+    files:
+      - path: lexica/hf-authenticilm-shamela4/732/pages.jsonl
+        sha256: 35afda959f83b1dc474d56d1c54b1baeeb79ab6d8a0d066e254c4507a18df300
+      - path: lexica/hf-authenticilm-shamela4/732/toc.jsonl
+        sha256: ca96aaf225ee2bd97241537c87f7124c7843adc2a6219b245a71cb981768912d
+      - path: lexica/hf-authenticilm-shamela4/732/book_metadata.json
+        sha256: a14d328ceb14c15ba0d6a8d1d3b6e4a5b6a2a84263ed279e7f89c74c9faff01f
+    manual_roots: {}
+
   - id: lane
-    sort_order: 10        # display order = author's death date
+    sort_order: 11        # display order = author's death date
     id_block: 5           # entry ids = id_block × 1,000,000 + position (stable)
     kind: english
     lang: en
@@ -235,7 +266,7 @@ works:
       اللهب: 111
 
   - id: taj
-    sort_order: 9        # display order = author's death date
+    sort_order: 10        # display order = author's death date
     id_block: 10          # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -267,7 +298,7 @@ works:
       ككب: {root: كوكب, note: "al-Zabidi, after al-Jawhari, files الكوكب under ككب, the و counted as an augment (vol. 4 p. 157); QAC root k-w-k-b"}
 
   - id: qamus
-    sort_order: 8        # display order = author's death date
+    sort_order: 9        # display order = author's death date
     id_block: 9           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar

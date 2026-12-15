@@ -60,6 +60,8 @@ EXPECTED = {
     "lisan": (9370, 1490, 180, 0, 1489, 1619),
     "sihah": (5648, 1490, 169, 0, 1470, 1599),
     "lane": (5304, 1466, 271, 0, 1388, 1613),
+    # al-Ṣaghānī left al-ʿUbāb unfinished; the digital text holds five chapters (ء س ط غ ف)
+    "ubab": (1578, 198, 64, 0, 197, 258),
 }
 
 
@@ -89,6 +91,7 @@ REVIEW_BY_WORK = {
     "qamus": 24,
     "ayn": 208,
     "tahdhib": 352,
+    "ubab": 64,
 }
 
 
@@ -342,7 +345,7 @@ def test_root_keys_are_canonical_and_rows_follow_the_contract(built: tuple, root
         assert (w["shamela_id"] is None) == (w["id"] == "lane")
 
 
-# Display order by death date (CE): the nine dictionaries of the design plus Ibn Qutaybah's gharib.
+# Display order by death date (CE): the dictionaries (the design's nine and al-ʿUbāb) plus Ibn Qutaybah's gharib.
 WORK_ORDER = [
     "ayn",
     "ibn-qutaybah-gharib",
@@ -350,6 +353,7 @@ WORK_ORDER = [
     "sihah",
     "maqayis",
     "mufradat",
+    "ubab",
     "lisan",
     "qamus",
     "taj",
@@ -367,6 +371,7 @@ def test_entry_ids_do_not_move_when_the_display_order_changes(built: tuple) -> N
         ("lane", "رحم", 5001538),
         ("ayn", "رحم", 7001316),
         ("tahdhib", "رحم", 8001685),
+        ("ubab", "قرأ", 11000169),
     ):
         (e,) = _entries(built, work, root)
         assert e["id"] == eid, (work, e["id"])
@@ -469,3 +474,18 @@ def test_usul_kind_reads_how_many_usul_ibn_faris_gives_and_whether_they_meet() -
         usul_kind("الخاء والفاء والياء أصلان متباينان متضادان. فالأول الستر، والثاني الإظهار.") == "unrelated"
     )
     assert usul_kind(None) is None
+
+
+def test_ubab_stray_toc_anchors_stay_inside_their_articles(built: tuple) -> None:
+    """al-ʿUbāb files each root under its last radical. Two TOC titles that do not end in their chapter's letter are
+    words of the text Shamela anchored by mistake — «فقال» inside a hadith under روغ, «قرعُ» ending a verse under سحط;
+    they are not articles, and the article they sit in runs on through them."""
+    heads = {_plain(e["headword"]) for e in built[1] if e["work_id"] == "ubab"}
+    assert "فقال" not in heads
+    (rawgh,) = _entries(built, "ubab", "روغ")
+    assert "أتُوْعِدُ أُسْرَتي" in rawgh["body"] and rawgh["body"].rstrip().endswith(
+        "والتركيب يدل على ميل وقِلّة استقرار."
+    )
+    sahat = [e for e in built[1] if e["work_id"] == "ubab" and _plain(e["headword"]) == "سحط"]
+    assert len(sahat) == 1 and "ذو أودٍ: القدحُ" in sahat[0]["body"]
+    assert built[3]["works"]["ubab"]["stats"]["toc-entry-not-a-heading"] == 2

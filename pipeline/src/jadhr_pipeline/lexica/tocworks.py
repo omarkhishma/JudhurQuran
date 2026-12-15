@@ -1,5 +1,5 @@
 """Article segmentation for Shamela works whose articles are listed in the TOC
-(al-Mufradat, Maqayis al-Lugha, al-Sihah).
+(al-Mufradat, Maqayis al-Lugha, al-Sihah, al-ʿUbab).
 
 The TOC gives the expected ordered list of article headwords. Shamela's own anchors for them
 are not reliable (some sit inside a word of the previous article), so an article boundary is
@@ -8,6 +8,9 @@ the printed heading LINE that matches the next expected TOC title:
 * ``parent-kitab``      (al-Mufradat) — the headword stands alone on its line ("رحم").
 * ``after-first-kitab`` (Maqayis)     — the headword stands alone on its line, as a TOC span.
 * ``bracketed``         (al-Sihah)    — the line opens with the bracketed headword "[رحم] …".
+* ``parent-letter``     (al-ʿUbab)    — the TOC files each root under the letter of its chapter
+  (the last radical); the root stands alone on its line. The letter's own anchor sits inside a
+  word of the text ("إب<ط>"), so it is never a heading and never closes an article.
 
 A standalone TOC heading that is a section (كتاب/باب/فصل…) closes the running article; the
 text under it up to the next article is section prose and is not imported. Expected titles
@@ -25,7 +28,7 @@ from jadhr_arabic import strip_marks
 
 from .maqayis_core import core_statement
 from .registry import WorkSpec
-from .shamela import Counters, Line, TocEntry, assemble, match_key, root_like_title
+from .shamela import Counters, Line, TocEntry, assemble, letters_only, match_key, root_like_title
 
 LOOKAHEAD = 4
 _NOT_HEADING_CHAR = re.compile("[^\u0621-\u0652\u0670\u0671\\s]")
@@ -52,10 +55,11 @@ class _Open:
     first_text: str | None = None
 
 
-def _expected(spec: WorkSpec, toc: dict[int, TocEntry]) -> tuple[list[TocEntry], set[int], int | None]:
+def _expected(spec: WorkSpec, toc: dict[int, TocEntry]) -> tuple[list[TocEntry], set[int], int | None, int]:
     rule = spec.cfg["article_rule"]
     entries = sorted(toc.values(), key=lambda e: e.order)
     articles: list[TocEntry] = []
+    stray: set[int] = set()
     end_id: int | None = None
     if rule == "parent-kitab":
         articles = [e for e in entries if (e.parent_title or "").startswith("كتاب")]
@@ -70,13 +74,28 @@ def _expected(spec: WorkSpec, toc: dict[int, TocEntry]) -> tuple[list[TocEntry],
                 break
             if started and root_like_title(e.title):
                 articles.append(e)
+    elif rule == "parent-letter":
+        for e in entries:
+            if (
+                e.parent_title is None
+                or len(letters_only(e.parent_title)) != 1
+                or not root_like_title(e.title)
+            ):
+                continue
+            # the work files a root under its last radical: a title that does not end in its chapter's letter is a
+            # word of the text Shamela anchored by mistake («فقال» in a hadith, «قرعُ» ending a verse) — neither an
+            # article nor a section, so the article it sits in runs on through it
+            if _radical(letters_only(e.title)[-1:]) == _radical(letters_only(e.parent_title)):
+                articles.append(e)
+            else:
+                stray.add(e.shamela_title_id)
     elif rule == "bracketed":
         articles = [e for e in entries if e.title.strip().startswith("[") and root_like_title(e.title)]
     else:
         raise ValueError(f"{spec.id}: unknown article_rule {rule}")
     ids = {e.shamela_title_id for e in articles}
-    sections = {e.shamela_title_id for e in entries if e.shamela_title_id not in ids}
-    return articles, sections, end_id
+    sections = {e.shamela_title_id for e in entries if e.shamela_title_id not in ids | stray}
+    return articles, sections, end_id, len(stray)
 
 
 _TRAILING_DIGITS = re.compile(r"\s*[\u0660-\u06690-9]+$")
@@ -96,6 +115,15 @@ _RADICAL_FOLD = str.maketrans(
         "\u0629": "\u0647",
     }
 )
+
+
+_HAMZA_SEATS = str.maketrans({"\u0623": "\u0621", "\u0625": "\u0621", "\u0622": "\u0621", "\u0627": "\u0621",
+                              "\u0624": "\u0621", "\u0626": "\u0621", "\u0649": "\u064a"})  # fmt: skip
+
+
+def _radical(letter: str) -> str:
+    """A chapter letter as a radical: every seat of the hamza, and the alif, is the hamza (باب الهمزة)."""
+    return letter.translate(_HAMZA_SEATS)
 
 
 @dataclass(frozen=True)
@@ -160,7 +188,8 @@ def segment_toc_work(
     spec: WorkSpec, lines: list[Line], toc: dict[int, TocEntry], counters: Counters
 ) -> tuple[list[RawArticle], dict[str, Any]]:
     rule = spec.cfg["article_rule"]
-    expected, sections, end_id = _expected(spec, toc)
+    expected, sections, end_id, stray = _expected(spec, toc)
+    counters.add("toc-entry-not-a-heading", stray)
     exp_keys = [match_key(e.title) for e in expected]
     sid = spec.cfg["shamela_id"]
     out: list[RawArticle] = []

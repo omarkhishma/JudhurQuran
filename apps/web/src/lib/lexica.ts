@@ -7,6 +7,7 @@ export const DICT_KIND: Record<string, { kind: "earliest" | "general" | "root" |
   maqayis: { kind: "root", tag: "rootSemantic" },
   mufradat: { kind: "interpretive", tag: "interpretive" },
   "ibn-qutaybah-gharib": { kind: "interpretive", tag: "gharib" },
+  ubab: { kind: "general", tag: "unfinished" },
   lisan: { kind: "general", tag: "comprehensive" },
   qamus: { kind: "general", tag: "concise" },
   taj: { kind: "general", tag: "encyclopedic" },
