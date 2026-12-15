@@ -19,8 +19,8 @@ jobs:
   web:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - run: corepack enable
@@ -36,10 +36,9 @@ jobs:
   python:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-        with:
-          python-version-file: .python-version
+      - uses: actions/checkout@v7
+      # uv reads the Python version from .python-version; setup-uv publishes no major tags since v8.
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --frozen --all-packages
       - run: uv run ruff check packages pipeline services
       - run: uv run ruff format --check packages pipeline services
@@ -48,6 +47,6 @@ jobs:
   images:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -f services/api/Dockerfile -t jadhr-api:ci .
       - run: docker build -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_SITE_URL=https://example.invalid -t jadhr-web:ci .
