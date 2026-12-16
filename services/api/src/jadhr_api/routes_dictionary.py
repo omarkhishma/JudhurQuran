@@ -68,3 +68,59 @@ def entry(request: Request, entry_id: Annotated[str, Path(max_length=80)]) -> Re
         if e is None:
             raise _missing("entry")
         return _cached(request, e)
+
+
+# The books of wujūh, furūq, aḍdād and fields read as books (P11.1f, relbooks.py)
+
+
+@router.get(
+    "/books", summary="The books of wujūh, furūq, aḍdād and fields, each with how many sections it has"
+)
+def relation_books(request: Request) -> Response:
+    from . import relbooks
+
+    with connect() as conn:
+        return _cached(request, {"data": relbooks.books(conn)})
+
+
+@router.get("/books/{book}", summary="A book of wujūh, furūq, aḍdād or fields and the index of its sections")
+def relation_book(
+    request: Request, book: Annotated[str, Path(max_length=40, pattern=r"^[a-z0-9-]+$")]
+) -> Response:
+    from . import relbooks
+
+    with connect() as conn:
+        b = relbooks.book(conn, book)
+        if b is None:
+            raise _missing("book")
+        return _cached(request, b)
+
+
+@router.get("/books/{book}/{seq}", summary="One section of such a book, whole, with the verses it cites")
+def relation_section(
+    request: Request,
+    book: Annotated[str, Path(max_length=40, pattern=r"^[a-z0-9-]+$")],
+    seq: Annotated[int, Path(ge=1, le=100_000)],
+) -> Response:
+    from . import relbooks
+
+    with connect() as conn:
+        s = relbooks.section(conn, book, seq)
+        if s is None:
+            raise _missing("section")
+        return _cached(request, s)
+
+
+@router.get(
+    "/book-sections/{root}",
+    summary="The sections of the books of wujūh, furūq and aḍdād that concern a Quranic root, book by book",
+)
+def root_book_sections(request: Request, root: Annotated[str, Path(max_length=12)]) -> Response:
+    from . import relbooks
+    from .content import resolve_root
+
+    with connect() as conn:
+        r = resolve_root(conn, root)
+        if r is None:
+            raise _missing("root")
+        return _cached(request, {"root": r["key"], "data": relbooks.of_root(conn, r["key"])})
