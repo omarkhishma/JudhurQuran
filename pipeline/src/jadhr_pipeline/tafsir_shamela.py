@@ -78,6 +78,23 @@ def page_text(page: dict[str, Any], counts: Counter[str]) -> str:
     return body
 
 
+# how a sentence, a quotation or a report ends: a page that ends otherwise runs on into the next
+_ENDS = re.compile(r"[.؟?!:»\"﴾\])،؛]\s*$|ﷺ\s*$")
+
+
+def join_pages(pages: list[dict[str, Any]], counts: Counter[str]) -> str:
+    """The book's text in reading order. A printed page ends wherever the print ran out, half the time inside a
+    sentence: there the next page runs on after a space; a page that ends a sentence, or a page that opens with a
+    heading, keeps its own line (the typing's lines inside a page are kept as they are)."""
+    parts: list[str] = []
+    for p in pages:
+        t = page_text(p, counts)
+        if parts:
+            parts.append("\n" if _ENDS.search(parts[-1][-40:]) or t.lstrip().startswith("<span") else " ")
+        parts.append(t)
+    return "".join(parts)
+
+
 def _clean(text: str) -> str:
     """The title markup lifted, its words kept; blank runs and trailing spaces of lines tidied."""
     text = _TITLE.sub(lambda m: m.group(1), text)
@@ -213,7 +230,7 @@ def verse_blocks(
     letters = {k: _letters(v) for k, v in verses.items()}
     counts_by_surah = {s["number"]: s["verse_count"] for s in surahs}
     counts: Counter[str] = Counter()
-    text = "\n".join(page_text(p, counts) for p in pages)
+    text = join_pages(pages, counts)
 
     # the sūras' sections, from the book's own headings («سورة البقرة», «تفسير سورة المسد»)
     sections: list[tuple[int, int]] = []  # (offset, sūra)
@@ -421,7 +438,7 @@ def cited_verses(
     for s, a in letters:
         by_surah.setdefault(s, []).append(a)
     counts: Counter[str] = Counter()
-    text = "\n".join(page_text(p, counts) for p in pages)
+    text = join_pages(pages, counts)
     heads = list(_TITLE.finditer(text))
     report: Counter[str] = Counter()
     corrected: list[str] = []
