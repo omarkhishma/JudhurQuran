@@ -47,7 +47,7 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
   </tr>
   <tr>
     <td valign="top"><b>Panel kata.</b> Akar, pola (wazan), jenis kata, berapa kali muncul, maknanya di tempat ini secara tepat, terjemahan kata per kata, dan enam lapis makna: kontekstual, leksikal, semantik, morfologis, gramatikal, serta qiraat dan rasm.</td>
-    <td valign="top"><b>Tafsir berdampingan.</b> Sembilan tafsir, dari ath-Thabari hingga al-Muyassar, hingga tiga dibandingkan sekaligus, beserta terjemahan dan bagian-bagian kitab tafsir klasik tentang ayat itu.</td>
+    <td valign="top"><b>Tafsir berdampingan.</b> Tiga belas tafsir, dari ath-Thabari hingga Ibnu Asyur dan al-Muyassar, hingga tiga dibandingkan sekaligus, beserta terjemahan dan bagian-bagian kitab tafsir klasik tentang ayat itu.</td>
   </tr>
 </table>
 

@@ -47,7 +47,7 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
   </tr>
   <tr>
     <td valign="top"><b>Kelime paneli.</b> Kök, kalıp (vezin), kelime türü, kaç kez geçtiği, tam bu yerdeki anlamı, kelime kelime meal ve altı anlam katmanı: bağlamsal, sözlük, semantik, morfolojik, gramatik, kıraat ve imla.</td>
-    <td valign="top"><b>Yan yana tefsirler.</b> Taberî'den el-Müyesser'e dokuz tefsir; aynı anda üçe kadar karşılaştırma, mealler ve klasik tefsir kitaplarının ayetle ilgili bölümleri.</td>
+    <td valign="top"><b>Yan yana tefsirler.</b> Taberî'den İbn Âşûr'a ve el-Müyesser'e on üç tefsir; aynı anda üçe kadar karşılaştırma, mealler ve klasik tefsir kitaplarının ayetle ilgili bölümleri.</td>
   </tr>
 </table>
 

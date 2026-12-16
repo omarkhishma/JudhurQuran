@@ -56,7 +56,7 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
   </tr>
   <tr>
     <td valign="top"><b>The word panel.</b> Root, pattern (wazn), part of speech, how often it occurs, its meaning at this exact place, the word-by-word gloss, and six layers of meaning: contextual, lexical, semantic, morphological, grammatical, and readings and spelling.</td>
-    <td valign="top"><b>Tafsir side by side.</b> Nine tafsirs, from al-Ṭabarī to al-Muyassar, with up to three compared at once, translations, and the passages of the classical tafsir books on the verse.</td>
+    <td valign="top"><b>Tafsir side by side.</b> Thirteen tafsirs, from al-Ṭabarī to Ibn ʿĀshūr and al-Muyassar, with up to three compared at once, translations, and the passages of the classical tafsir books on the verse.</td>
   </tr>
 </table>
 

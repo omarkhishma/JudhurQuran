@@ -47,7 +47,7 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
   </tr>
   <tr>
     <td valign="top"><b>Le panneau du mot.</b> Racine, schème (wazn), nature du mot, nombre d'occurrences, son sens à cet endroit précis, la glose mot à mot, et six couches de sens : contextuelle, lexicale, sémantique, morphologique, grammaticale, lectures et graphie.</td>
-    <td valign="top"><b>Les tafsirs côte à côte.</b> Neuf tafsirs, d'al-Ṭabarī à al-Muyassar, jusqu'à trois comparés à la fois, avec les traductions et les passages des livres de tafsir classiques sur le verset.</td>
+    <td valign="top"><b>Les tafsirs côte à côte.</b> Treize tafsirs, d'al-Ṭabarī à Ibn ʿĀshūr et al-Muyassar, jusqu'à trois comparés à la fois, avec les traductions et les passages des livres de tafsir classiques sur le verset.</td>
   </tr>
 </table>
 
