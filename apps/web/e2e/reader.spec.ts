@@ -576,6 +576,35 @@ test("tafsir side by side: up to three works at once (P2.10)", async ({ page }) 
   await expect(p.locator(".tafsir-cols.is-compare > article")).toHaveCount(3);
 });
 
+test("al-Saʿdī's rules stand under the verses they quote: each rule under its title, the citation marked and one tap away (D-TAF1)", async ({ page }) => {
+  await returning(page);
+  await atVerse(page, "2:228");
+  const p = panel(page);
+  // the tafsirs are named as readers call them, the full title on the credit
+  const chips = p.getByRole("group", { name: "اختر التفسير" });
+  await expect(chips.getByRole("button", { name: "الواحدي" })).toBeVisible();
+  await chips.getByRole("button", { name: "قواعد السعدي" }).click();
+  const work = p.locator('article[data-work="saadi-qawaid"]');
+  await expect(work.locator(".tafsir-scope")).toContainText("لا تفسير مرتب على الآيات");
+  await expect(work).toContainText("يستشهد بها في ٣ قواعد");
+  const rules = work.locator("details.tafsir-rule");
+  await expect(rules).toHaveCount(3);
+  await expect(rules.first()).toHaveAttribute("open", "");
+  await expect(rules.nth(1)).not.toHaveAttribute("open", "");
+  await expect(rules.first().locator(".tafsir-rule-head")).toContainText("القاعدة");
+  // the place it quotes 2:228: marked, and brought into view
+  const cite = rules.first().locator("mark.tafsir-cite").first();
+  await expect(cite).toContainText("[البقرة: ٢٢٨]");
+  await rules.first().getByRole("button", { name: "إلى موضع الاستشهاد بالآية" }).click();
+  await expect(cite).toBeInViewport();
+  await expect(work).toContainText("مكتبة الرشد");
+  // a verse the book does not quote says so
+  await atVerse(page, "1:1");
+  await panel(page).getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "قواعد السعدي" }).click();
+  await expect(panel(page).locator('article[data-work="saadi-qawaid"]')).toContainText("لم يستشهد المؤلف بهذه الآية في هذا الكتاب.");
+  await expectNoHorizontalScroll(page);
+});
+
 test("the word opened is marked where each tafsir names it, side by side, and a tafsir that does not says so (B3)", async ({ page }) => {
   await returning(page);
   await page.goto("/quran/1");

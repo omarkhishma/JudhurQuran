@@ -251,9 +251,19 @@ export type Work = {
   level: string | null;
   title_ar: string;
   title_en: string;
+  /** the name readers call it by («السعدي», «ابن كثير») */
+  short_ar: string | null;
+  short_en: string | null;
   author_ar: string;
   author_en: string;
   version: string;
+  /** the printed edition its digital text follows */
+  edition_ar: string | null;
+  edition_en: string | null;
+  /** a commentary in the Quran's order, or a book that quotes the verses it argues from (D-TAF1) */
+  keyed_by: "passage" | "citation";
+  scope_ar: string | null;
+  scope_en: string | null;
   default_for: string | null;
   verse_coverage: number;
   passage_count: number;
@@ -266,11 +276,25 @@ export type Work = {
   attribution_en: string;
 };
 
+export type CommentaryPassage = {
+  /** the passage's own title in the book (a rule's), where it has one */
+  heading?: string | null;
+  text: string;
+  footnotes: string | null;
+  /** where the passage cites the verse: [start, end] offsets in ``text`` */
+  marks?: number[][] | null;
+  verse_from: string;
+  verse_to: string;
+};
+
 export type Commentary = {
   verse: string;
   data: {
     work: Work;
-    passage: { text: string; footnotes: string | null; verse_from: string; verse_to: string } | null;
+    /** the first of ``passages`` */
+    passage: CommentaryPassage | null;
+    /** every passage of the work over the verse: one for a commentary, each rule that cites it for a book of rules */
+    passages?: CommentaryPassage[];
   }[];
 };
 

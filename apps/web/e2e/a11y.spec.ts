@@ -78,6 +78,15 @@ const STATES: { name: string; path: string; act?: (page: Page) => Promise<void>;
   },
   { name: "the review overlay", path: "/quran/1?mode=review", act: async (page) => void (await page.locator(".review-card").waitFor()) },
   { name: "the journal", path: "/notebook?tab=journal" },
+  {
+    name: "a verse's tafsir: al-Saʿdī's rules that quote it, one opened at its citation",
+    path: "/quran/2/228",
+    act: async (page) => {
+      if ((page.viewportSize()?.width ?? 1440) < 900) await page.locator('[data-verse-btn="2:228"]').click();
+      await page.getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "قواعد السعدي" }).click();
+      await page.locator(".tafsir-rule-jump").first().click();
+    },
+  },
   { name: "an open note", path: "/notebook?note=n1", act: async (page) => void (await page.locator(".notebook-editor").waitFor()) },
   { name: "the profile", path: "/me", act: async (page) => void (await page.locator(".profile-counts").waitFor()) },
   { name: "the profile's account tab, signed out", path: "/me?tab=account", act: async (page) => void (await page.getByLabel("بريدك الإلكتروني").waitFor()) },

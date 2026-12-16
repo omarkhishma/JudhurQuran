@@ -2435,6 +2435,74 @@ button.type-chip:hover {
 .tafsir-cols.is-compare {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+/* a book keyed by citation (D-TAF1): what it is, each rule under its own title, the citation marked */
+.tafsir-scope {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--t2);
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--c-sentence);
+  background: color-mix(in srgb, var(--c-sentence) 7%, transparent);
+  border-radius: 6px;
+}
+.tafsir-rule {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.tafsir-rule-head {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.6;
+  list-style: none;
+}
+.tafsir-rule-head::-webkit-details-marker {
+  display: none;
+}
+/* a folded rule says so: the chevron points along the line, open it points down */
+.tafsir-rule-head::before {
+  content: "";
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  /* physical sides: the rotations below turn this corner down (open), right (closed, LTR) or left (closed, RTL) */
+  border-right: 2px solid var(--t3);
+  border-bottom: 2px solid var(--t3);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease-out;
+}
+.tafsir-rule:not([open]) > .tafsir-rule-head::before {
+  transform: rotate(-45deg);
+}
+[dir="rtl"] .tafsir-rule:not([open]) > .tafsir-rule-head::before {
+  transform: rotate(135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tafsir-rule-head::before {
+    transition: none;
+  }
+}
+.tafsir-rule-jump {
+  margin-block: 4px 8px;
+  min-height: 36px;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+.tafsir-cite {
+  background: color-mix(in srgb, var(--c-sentence) 16%, transparent);
+  color: inherit;
+  border-radius: 4px;
+  padding: 0 0.1em;
+  outline: 1px solid color-mix(in srgb, var(--c-sentence) 45%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  scroll-margin-block: 80px;
+}
 .tafsir-cols.is-compare > article {
   padding: 10px 12px;
   border: 1px solid var(--line);
