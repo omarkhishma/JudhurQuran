@@ -304,7 +304,8 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
     """B12: a query finds the verses whose tafsir, gharīb meaning or translation holds it — every verse whose Arabic
     sources hold the word whole (counted in Postgres, marks aside) and more by its stems (والصبر, بالصبر); each verse
     once, counted once, paged to the end; up to three sources a verse, each credited to its work with the words marked;
-    English finds the translations alone; a verse reference asks nothing of them."""
+    English finds the translations alone; a verse reference asks nothing of them. A book keyed by citation (al-Saʿdī's
+    rules) is not among the sources: its words are about the rule, not the verse it quotes (D-TAF1)."""
     from jadhr_api.db import connect, rows, scalar
 
     marks = "[" + chr(0x064B) + "-" + chr(0x065F) + chr(0x0670) + chr(0x0640) + "]"
@@ -323,7 +324,7 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
                 conn,
                 """select v.key from content.work_passages p join content.works w on w.id = p.work_id
                      join content.verses v on v.id = p.verse_from
-                    where w.lang = 'ar' and regexp_replace(p.text, :m, '', 'g') ~ :w
+                    where w.lang = 'ar' and w.keyed_by = 'passage' and regexp_replace(p.text, :m, '', 'g') ~ :w
                    union select g.verse_keys[1] from content.gharib_meanings g
                     where regexp_replace(g.phrase_ar || ': ' || g.meaning_ar, :m, '', 'g') ~ :w""",
                 {"m": marks, "w": whole("الصبر")},
@@ -338,14 +339,16 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
             )
         }
         lang = {r["id"]: r["lang"] for r in rows(conn, "select id, lang from content.works")}
+        cited = {r["id"] for r in rows(conn, "select id from content.works where keyed_by = 'citation'")}
         gharib = {r["id"] for r in rows(conn, "select id from content.gharib_works")}
         docs = int(
             scalar(
                 conn,
-                "select (select count(*) from content.work_passages) + (select count(*) from content.gharib_meanings)",
+                """select (select count(*) from content.work_passages p join content.works w on w.id = p.work_id
+                           where w.keyed_by = 'passage') + (select count(*) from content.gharib_meanings)""",
             )
         )
-    assert len(held) > 50 and held_en
+    assert len(held) > 50 and held_en and cited == {"saadi-qawaid"}
     assert searchindex.status()["indices"]["meanings"]["documents"] == docs
 
     def every(q: str) -> list[dict]:
@@ -375,7 +378,9 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
         assert 1 <= len(m["sources"]) <= 3
         for s in m["sources"]:
             kinds.add(s["kind"])
-            assert s["kind"] in ("tafsir", "gharib") and s["work"]["title_ar"]
+            assert (
+                s["kind"] in ("tafsir", "gharib") and s["work"]["title_ar"] and s["work"]["id"] not in cited
+            )
             assert (s["work"]["id"] in gharib) if s["kind"] == "gharib" else lang[s["work"]["id"]] == "ar"
             assert "⁨" in s["excerpt"] and "⁩" in s["excerpt"]
     assert kinds == {"tafsir", "gharib"}

@@ -401,8 +401,11 @@ def _meanings(conn: Connection) -> Iterator[dict[str, Any]]:
     by_key = {k: i for i, k in keys.items()}
     for p in rows(
         conn,
+        # a book keyed by citation (al-Qawāʿid al-ḥisān) quotes a verse inside a rule about many: its words are not
+        # about that verse, so they do not find it
         """select p.id, p.work_id, p.verse_from, p.verse_to, p.text, w.kind, w.lang
-             from content.work_passages p join content.works w on w.id = p.work_id order by p.id""",
+             from content.work_passages p join content.works w on w.id = p.work_id
+             where w.keyed_by = 'passage' order by p.id""",
     ):
         yield {
             "_id": f"w:{p['id']}",
@@ -449,7 +452,8 @@ SOURCES = {
     ),
     "meanings": (
         _meanings,
-        "select (select count(*) from content.work_passages) + (select count(*) from content.gharib_meanings)",
+        """select (select count(*) from content.work_passages p join content.works w on w.id = p.work_id
+                   where w.keyed_by = 'passage') + (select count(*) from content.gharib_meanings)""",
     ),
 }
 

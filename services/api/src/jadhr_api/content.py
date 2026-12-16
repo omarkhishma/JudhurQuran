@@ -760,6 +760,7 @@ _LEADING_NUMBER = re.compile(r"^\(\d+\)\s*")
 
 _WORK_COLS = """w.id, w.kind, w.lang, w.level, w.title_ar, w.title_en, w.author_ar, w.author_en, w.version,
                 w.default_for, w.verse_coverage, w.passage_count, w.strip_leading_number,
+                w.edition_ar, w.edition_en, w.keyed_by, w.scope_ar, w.scope_en, w.short_ar, w.short_en,
                 s.id as source_id, s.title_ar as source_title_ar, s.title_en as source_title_en, s.url as source_url,
                 s.license as source_license, s.attribution_ar, s.attribution_en"""
 
@@ -779,6 +780,9 @@ def clean_passage(text: str, strip_number: bool) -> str:
 
 
 def verse_commentary(conn: Connection, verse_key: str, work_ids: list[str]) -> list[dict[str, Any]] | None:
+    """Each requested work's passages over the verse: one for a commentary in the Quran's order; for a work keyed by
+    citation (a book that quotes the verse), every section that cites it, in the book's order. ``passage`` is the
+    first, for readers of one passage."""
     vid = scalar(conn, "select id from content.verses where key = :k", {"k": verse_key})
     if vid is None:
         return None
@@ -788,19 +792,24 @@ def verse_commentary(conn: Connection, verse_key: str, work_ids: list[str]) -> l
         w = meta.get(wid)
         if w is None:
             continue
-        p = one(
+        found = rows(
             conn,
-            """select p.text, p.footnotes, vf.key as verse_from, vt.key as verse_to
+            """select p.heading, p.text, p.footnotes, p.marks, vf.key as verse_from, vt.key as verse_to
                from content.work_passages p
                join content.verses vf on vf.id = p.verse_from join content.verses vt on vt.id = p.verse_to
-               where p.work_id = :w and p.verse_from <= :v and p.verse_to >= :v""",
+               where p.work_id = :w and p.verse_from <= :v and p.verse_to >= :v
+               order by p.id""",
             {"w": wid, "v": vid},
         )
-        entry = {"work": {k: v for k, v in w.items() if k != "strip_leading_number"}, "passage": None}
-        if p:
+        for p in found:
             p["text"] = clean_passage(p["text"], w["strip_leading_number"])
-            entry["passage"] = p
-        out.append(entry)
+        out.append(
+            {
+                "work": {k: v for k, v in w.items() if k != "strip_leading_number"},
+                "passage": found[0] if found else None,
+                "passages": found,
+            }
+        )
     return out
 
 
@@ -835,7 +844,7 @@ def work_surah(conn: Connection, work_id: str, surah_no: int) -> dict[str, Any] 
     passages = rows(
         conn,
         """select vf.ayah as from_ayah, vt.ayah as to_ayah, vf.surah as from_surah, vt.surah as to_surah,
-                  p.text, p.footnotes
+                  p.heading, p.text, p.footnotes
            from content.work_passages p
            join content.verses vf on vf.id = p.verse_from join content.verses vt on vt.id = p.verse_to
            where p.work_id = :w and p.verse_to >= (select min(id) from content.verses where surah = :s)

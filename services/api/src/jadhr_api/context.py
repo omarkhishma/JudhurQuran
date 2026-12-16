@@ -25,7 +25,7 @@ RELS = ("near", "related", "opposite")
 # the tafsirs whose passages group verses (QuranEnc's two are verse by verse) and the commentaries whose headings
 # name their range themselves (B55's rule ``range``; al-Ṭabarī's references and al-Zamakhsharī's stretched
 # headings are left out — research P14: they run long or are our rule's, not the book's)
-TAFSIR_GROUPS = ("saadi", "baghawi", "ibn-kathir", "qurtubi", "tabari")
+TAFSIR_GROUPS = ("saadi", "wahidi-wasit", "baghawi", "ibn-kathir", "qurtubi", "tabari")
 BOOK_RANGES = ("hudhawwari-tafsir", "ibncatiyyaandalusi-muharrarwajiz", "ibnkathir-tafsirquran")
 PASSAGE_SHOWN = 30  # verses of a context shown in the panel; the rest are one tap away in the reader
 
