@@ -45,7 +45,7 @@ cleaning_rules:
 
 works:
   - id: mufradat
-    sort_order: 6        # display order = author's death date
+    sort_order: 9         # display order = author's death date
     id_block: 1           # entry ids = id_block × 1,000,000 + position (stable)
     kind: interpretive
     lang: ar
@@ -80,7 +80,7 @@ works:
       خنزير: {root: خنزر, note: "article الخنزير; QAC root ḫ-n-z-r"}
 
   - id: maqayis
-    sort_order: 5        # display order = author's death date
+    sort_order: 6         # display order = author's death date
     id_block: 2           # entry ids = id_block × 1,000,000 + position (stable)
     kind: root
     lang: ar
@@ -113,7 +113,7 @@ works:
     manual_roots: {}
 
   - id: lisan
-    sort_order: 8        # display order = author's death date
+    sort_order: 14        # display order = author's death date
     id_block: 3           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -143,7 +143,7 @@ works:
     manual_roots: {}
 
   - id: sihah
-    sort_order: 4        # display order = author's death date
+    sort_order: 5         # display order = author's death date
     id_block: 4           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -174,7 +174,7 @@ works:
     manual_roots: {}
 
   - id: ubab
-    sort_order: 7        # display order = author's death date
+    sort_order: 12        # display order = author's death date
     id_block: 11          # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -205,7 +205,7 @@ works:
     manual_roots: {}
 
   - id: lane
-    sort_order: 11        # display order = author's death date
+    sort_order: 22        # display order = author's death date
     id_block: 5           # entry ids = id_block × 1,000,000 + position (stable)
     kind: english
     lang: en
@@ -229,7 +229,7 @@ works:
     manual_roots: {}
 
   - id: ibn-qutaybah-gharib
-    sort_order: 2        # display order = author's death date
+    sort_order: 2         # display order = author's death date
     id_block: 6           # entry ids = id_block × 1,000,000 + position (stable)
     kind: gharib
     lang: ar
@@ -266,7 +266,7 @@ works:
       اللهب: 111
 
   - id: taj
-    sort_order: 10        # display order = author's death date
+    sort_order: 21        # display order = author's death date
     id_block: 10          # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -298,7 +298,7 @@ works:
       ككب: {root: كوكب, note: "al-Zabidi, after al-Jawhari, files الكوكب under ككب, the و counted as an augment (vol. 4 p. 157); QAC root k-w-k-b"}
 
   - id: qamus
-    sort_order: 9        # display order = author's death date
+    sort_order: 19        # display order = author's death date
     id_block: 9           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -330,7 +330,7 @@ works:
       ككب: {root: كوكب, note: "the bullet «الكَوْكَبُ» sits in باب الباء فصل الكاف and aligns to Tāj's heading ككب (the و counted as an augment); QAC root k-w-k-b"}
 
   - id: ayn
-    sort_order: 1        # display order = author's death date
+    sort_order: 1         # display order = author's death date
     id_block: 7           # entry ids = id_block × 1,000,000 + position (stable)
     kind: earliest
     lang: ar
@@ -362,7 +362,7 @@ works:
     manual_roots: {}
 
   - id: tahdhib
-    sort_order: 3        # display order = author's death date
+    sort_order: 4         # display order = author's death date
     id_block: 8           # entry ids = id_block × 1,000,000 + position (stable)
     kind: general
     lang: ar
@@ -392,3 +392,365 @@ works:
       - path: lexica/hf-authenticilm-shamela4/2503/book_metadata.json
         sha256: 30dc0bd91129952a391e434d5cae35657c3a4ea7133ab55aeb9d0a86e70cf9f4
     manual_roots: {}
+
+  - id: mukhtar
+    sort_order: 13        # display order = author's death date
+    id_block: 12          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: مختار الصحاح
+    title_en: Mukhtar al-Sihah
+    author_ar: زين الدين محمد بن أبي بكر الرازي
+    author_en: Zayn al-Din al-Razi
+    death_hijri: 666
+    death_ce: 1268
+    edition_note: تحقيق يوسف الشيخ محمد، المكتبة العصرية – الدار النموذجية، بيروت وصيدا، الطبعة الخامسة 1420هـ / 1999م، ترقيم الكتاب موافق للمطبوع. مرتب على أوائل الجذور؛ وأسطر الإحالة التي في هذا الترتيب («آفَةٌ فِي أوف.») ليست من نص الرازي ولم تُستورد. النص الرقمي من المكتبة الشاملة (الكتاب 23193).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/6059__مختار-الصحاح
+    license: Public-domain author text (d. 666 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The arrangement's cross-reference lines excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: مختار الصحاح، زين الدين الرازي (ت 666هـ)، تحقيق يوسف الشيخ محمد، المكتبة العصرية – الدار النموذجية، الطبعة الخامسة 1420هـ. النص الرقمي: المكتبة الشاملة، الكتاب 23193."
+    attribution_en: "Source: Zayn al-Din al-Razi (d. 666 AH), Mukhtar al-Sihah, ed. Yusuf al-Shaykh Muhammad (Beirut and Sidon: al-Maktaba al-ʿAsriyya – al-Dar al-Namudhajiyya, 5th ed., 1420 AH / 1999). Digital text: al-Maktaba al-Shamila, book 23193."
+    format: shamela-anchored
+    shamela_id: 23193
+    dir: lexica/hf-authenticilm-shamela4/6059
+    footnote_marker: none             # the typing carries no notes
+    inline_page_markers: true         # «⦗١٢⦘» where the printed page turns
+    article_parent: "^(حرف|باب) "     # roots filed under their first letter
+    # the alphabetical arrangement's pointers «آفَةٌ فِي أوف.»: a word, «فِي», then bare root letters
+    drop_lines: "^[^\\s:]+(?:\\s[^\\s:]+){0,2}:?\\s+فِي\\s+[\\u0621-\\u064a\\u0640 ]{2,14}\\.?$"
+    drop_lines_rule: cross-references-dropped
+    files:
+      - path: lexica/hf-authenticilm-shamela4/6059/pages.jsonl
+        sha256: 022016d2a49b2aeccc8ce4278ff885ad557e1e793ff12d6cd9db76cb7489940e
+      - path: lexica/hf-authenticilm-shamela4/6059/toc.jsonl
+        sha256: 50ce8346f95cc90439be6d5e0ec6b36dfc2a483be256cfa6deb99ad7cf4a5ee3
+      - path: lexica/hf-authenticilm-shamela4/6059/book_metadata.json
+        sha256: 32eb71c9c7362f915314eabaf085005fd7a33dd5d67bab4c1f44b68f7734f8ee
+    manual_roots: {}
+
+  - id: asas
+    sort_order: 10        # display order = author's death date
+    id_block: 14          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: أساس البلاغة
+    title_en: Asas al-Balagha
+    author_ar: جار الله محمود بن عمر الزمخشري
+    author_en: al-Zamakhshari
+    death_hijri: 538
+    death_ce: 1144
+    edition_note: تحقيق محمد باسل عيون السود، دار الكتب العلمية، بيروت، الطبعة الأولى 1419هـ / 1998م، جزآن، ترقيم الكتاب موافق للمطبوع. يفرق في كل مادة بين الحقيقة و«من المجاز». النص الرقمي من المكتبة الشاملة (الكتاب 21568).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/5737__أساس-البلاغة
+    license: Public-domain author text (d. 538 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The typing carries no editor's notes. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: أساس البلاغة، الزمخشري (ت 538هـ)، تحقيق محمد باسل عيون السود، دار الكتب العلمية، بيروت، الطبعة الأولى 1419هـ. النص الرقمي: المكتبة الشاملة، الكتاب 21568."
+    attribution_en: "Source: al-Zamakhshari (d. 538 AH), Asas al-Balagha, ed. Muhammad Basil ʿUyun al-Sud (Beirut: Dar al-Kutub al-ʿIlmiyya, 1st ed., 1419 AH / 1998). Digital text: al-Maktaba al-Shamila, book 21568."
+    format: shamela-anchored
+    shamela_id: 21568
+    dir: lexica/hf-authenticilm-shamela4/5737
+    footnote_marker: none             # the typing carries no notes
+    article_parent: "^كتاب "          # roots filed under their first letter
+    join_broken_spans: true           # headings typed across a line break ("أب⏎و")
+    files:
+      - path: lexica/hf-authenticilm-shamela4/5737/pages.jsonl
+        sha256: e2d90011b452122714e841a376fe05160242da984eb0b6c51b491b1b0940d90b
+      - path: lexica/hf-authenticilm-shamela4/5737/toc.jsonl
+        sha256: 63ae0b4b14065e06514df44915e5f4de46ab7b3a9870a42a772f4ef791c0df61
+      - path: lexica/hf-authenticilm-shamela4/5737/book_metadata.json
+        sha256: 9f786154a07c12931671688fa658e27d497e189b46836a78693d0ad8f490d9ba
+    manual_roots: {}
+
+  - id: misbah
+    sort_order: 17        # display order = author's death date
+    id_block: 16          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: المصباح المنير في غريب الشرح الكبير
+    title_en: al-Misbah al-Munir
+    author_ar: أحمد بن محمد بن علي الفيومي
+    author_en: al-Fayyumi
+    death_hijri: 770
+    death_ce: 1368
+    edition_note: المكتبة العلمية، بيروت، جزآن متسلسلا الترقيم، ترقيم الكتاب موافق للمطبوع (وبطاقته لا تسمي محققا ولا سنة؛ مات المؤلف نحو 770هـ). وضعه الفيومي لغريب ألفاظ الشرح الكبير للرافعي في الفقه الشافعي. حواشي الطبعة وأرقام صفحاتها داخل النص غير مستوردة. النص الرقمي من المكتبة الشاملة (الكتاب 12145).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/4518__المصباح-المنير-في-غريب-الشرح-الكبير
+    license: Public-domain author text (d. c. 770 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The printing's notes excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: المصباح المنير في غريب الشرح الكبير، الفيومي (ت نحو 770هـ)، المكتبة العلمية، بيروت. النص الرقمي: المكتبة الشاملة، الكتاب 12145. حُذفت حواشي الطبعة."
+    attribution_en: "Source: al-Fayyumi (d. c. 770 AH), al-Misbah al-Munir fi Gharib al-Sharh al-Kabir (Beirut: al-Maktaba al-ʿIlmiyya). Digital text: al-Maktaba al-Shamila, book 12145. The printing's notes omitted."
+    format: shamela-anchored
+    shamela_id: 12145
+    dir: lexica/hf-authenticilm-shamela4/4518
+    footnote_marker: parens
+    inline_page_markers: true         # «⦗٦١⦘» where the printed page turns
+    top_level_articles: true          # the roots stand at the top of the TOC beside «[كتاب …]»
+    files:
+      - path: lexica/hf-authenticilm-shamela4/4518/pages.jsonl
+        sha256: 234ac5cd87516a558da361b4952317715ba0eef11ede28cd7c9a7a968c881aeb
+      - path: lexica/hf-authenticilm-shamela4/4518/toc.jsonl
+        sha256: 7cd00a79de1171437b153ba5bbe46c3c0c88995678e8200070bb88c3e13746c3
+      - path: lexica/hf-authenticilm-shamela4/4518/book_metadata.json
+        sha256: f756a79cdc802f9d6f01948ca0692da81a23cb9f156911e26e24a82f880aa9ac
+    manual_roots: {}
+
+  - id: nihaya
+    sort_order: 11        # display order = author's death date
+    id_block: 18          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: النهاية في غريب الحديث والأثر
+    title_en: al-Nihaya fi Gharib al-Hadith wa-l-Athar
+    author_ar: مجد الدين المبارك بن محمد ابن الأثير الجزري
+    author_en: Majd al-Din Ibn al-Athir
+    death_hijri: 606
+    death_ce: 1210
+    edition_note: تحقيق طاهر أحمد الزاوي ومحمود محمد الطناحي، المكتبة العلمية، بيروت، 1399هـ / 1979م، 5 أجزاء، ترقيم الكتاب موافق للمطبوع. معجم غريب الحديث، مرتب على حروف المادة؛ و(هـ) و(س) في أول الفقرة رمزا ابن الأثير لما أخذه من الهروي وأبي موسى المديني. حواشي المحققين غير مستوردة. النص الرقمي من المكتبة الشاملة (الكتاب 23691).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/6151__النهاية-في-غريب-الحديث-والأثر
+    license: Public-domain author text (d. 606 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). Editors' notes excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: النهاية في غريب الحديث والأثر، ابن الأثير (ت 606هـ)، تحقيق طاهر أحمد الزاوي ومحمود محمد الطناحي، المكتبة العلمية، بيروت، 1399هـ. النص الرقمي: المكتبة الشاملة، الكتاب 23691. حُذفت حواشي المحققين."
+    attribution_en: "Source: Ibn al-Athir (d. 606 AH), al-Nihaya fi Gharib al-Hadith wa-l-Athar, ed. Tahir Ahmad al-Zawi and Mahmud Muhammad al-Tanahi (Beirut: al-Maktaba al-ʿIlmiyya, 1399 AH / 1979). Digital text: al-Maktaba al-Shamila, book 23691. Editors' notes omitted."
+    format: shamela-anchored
+    shamela_id: 23691
+    dir: lexica/hf-authenticilm-shamela4/6151
+    footnote_marker: guillemets
+    top_level_articles: true          # the roots stand at the top of the TOC beside «حرف …»
+    files:
+      - path: lexica/hf-authenticilm-shamela4/6151/pages.jsonl
+        sha256: e91155de9dd4c069e9314a319086ad7d43fb5243f114a25a42bd7e451f9225ee
+      - path: lexica/hf-authenticilm-shamela4/6151/toc.jsonl
+        sha256: 173d01352f609cba9e1ae31d6349ee84b0ffd60f91d74e9e2706f569949c2aca
+      - path: lexica/hf-authenticilm-shamela4/6151/book_metadata.json
+        sha256: 16b0e75a7f3737886ef8922a3d8efce7eb76ba669e6533852dae018b493a7c9e
+    manual_roots: {}
+
+  - id: tuhfa
+    sort_order: 15        # display order = author's death date
+    id_block: 22          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: interpretive
+    lang: ar
+    title_ar: تحفة الأريب بما في القرآن من الغريب
+    title_en: Tuhfat al-Arib bi-ma fi al-Qur'an min al-Gharib
+    author_ar: أبو حيان محمد بن يوسف الأندلسي
+    author_en: Abu Hayyan al-Andalusi
+    death_hijri: 745
+    death_ce: 1344
+    edition_note: تحقيق سمير المجذوب، المكتب الإسلامي، الطبعة الأولى 1403هـ / 1983م، ترقيم الكتاب موافق للمطبوع. غريب القرآن مرتبا على أوائل الجذور، تحت كل جذر ألفاظه القرآنية. النص الرقمي من المكتبة الشاملة (الكتاب 13304).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/4963__تحفة-الأريب-بما-في-القرآن-من-الغريب
+    license: Public-domain author text (d. 745 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The typing carries no editor's notes. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: تحفة الأريب بما في القرآن من الغريب، أبو حيان الأندلسي (ت 745هـ)، تحقيق سمير المجذوب، المكتب الإسلامي، الطبعة الأولى 1403هـ. النص الرقمي: المكتبة الشاملة، الكتاب 13304."
+    attribution_en: "Source: Abu Hayyan al-Andalusi (d. 745 AH), Tuhfat al-Arib bi-ma fi al-Qur'an min al-Gharib, ed. Samir al-Majdhub (al-Maktab al-Islami, 1st ed., 1403 AH / 1983). Digital text: al-Maktaba al-Shamila, book 13304."
+    format: shamela-anchored
+    shamela_id: 13304
+    dir: lexica/hf-authenticilm-shamela4/4963
+    footnote_marker: none             # the typing carries no notes
+    article_parent: "^حرف "           # roots filed under their first letter
+    files:
+      - path: lexica/hf-authenticilm-shamela4/4963/pages.jsonl
+        sha256: 667b329c9019f76d3eeef5db7a1aead6c90d6c4d9fb6d92f77a9a7c59378b3fa
+      - path: lexica/hf-authenticilm-shamela4/4963/toc.jsonl
+        sha256: c78ae86ea51d426f6d991eef82b1d0dfa2bfc441f3c325b773ff018029bc82f9
+      - path: lexica/hf-authenticilm-shamela4/4963/book_metadata.json
+        sha256: 6dd3f3d5eaed6b9d6d60ac933d69663d277acaa41e90e1eab749886b6b71620d
+    manual_roots: {}
+
+  - id: basair
+    sort_order: 20        # display order = author's death date
+    id_block: 19          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: interpretive
+    lang: ar
+    title_ar: بصائر ذوي التمييز في لطائف الكتاب العزيز
+    title_en: Basa'ir Dhawi al-Tamyiz fi Lata'if al-Kitab al-ʿAziz
+    author_ar: مجد الدين محمد بن يعقوب الفيروزآبادي
+    author_en: al-Firuzabadi
+    death_hijri: 817
+    death_ce: 1414
+    edition_note: تحقيق محمد علي النجار، المجلس الأعلى للشؤون الإسلامية – لجنة إحياء التراث الإسلامي، القاهرة، 6 أجزاء (1–3 سنة 1416هـ / 1996م، 4–5 سنة 1412هـ / 1992م، 6 سنة 1393هـ / 1973م)، ترقيم الكتاب موافق للمطبوع. المستورد أبواب الكلمات المفتتحة بحروف المعجم، كل «بصيرة» مادة؛ ومقدماته وبصائر السور وباب أسماء الأنبياء لم تُستورد. النص الرقمي من المكتبة الشاملة (الكتاب 9856).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/04__علوم-القرآن-وأصول-التفسير/3572__بصائر-ذوي-التمييز-في-لطائف-الكتاب-العزيز
+    license: Public-domain author text (d. 817 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The editor's introduction excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: بصائر ذوي التمييز في لطائف الكتاب العزيز، الفيروزآبادي (ت 817هـ)، تحقيق محمد علي النجار، المجلس الأعلى للشؤون الإسلامية، القاهرة. النص الرقمي: المكتبة الشاملة، الكتاب 9856."
+    attribution_en: "Source: al-Firuzabadi (d. 817 AH), Basa'ir Dhawi al-Tamyiz fi Lata'if al-Kitab al-ʿAziz, ed. Muhammad ʿAli al-Najjar (Cairo: al-Majlis al-Aʿla li-l-Shu'un al-Islamiyya, 1393–1416 AH). Digital text: al-Maktaba al-Shamila, book 9856."
+    format: shamela-anchored
+    shamela_id: 9856
+    dir: lexica/hf-authenticilm-shamela4/3572
+    footnote_marker: none             # «(١)» in the text are the author's own counts of a word's senses
+    title_style: basira               # «بصيرة فى الحزن»: the word is the headword
+    article_parent: "المفتتحة|وهو باب" # the chapters of words by their first letter
+    heads_are_words: true             # read to their roots by the Quran's words (lexica/wordread.py)
+    files:
+      - path: lexica/hf-authenticilm-shamela4/3572/pages.jsonl
+        sha256: e13a0f684999bfb5195b4fd62064fe7a17313deaa802039fe3bc10a3634c3917
+      - path: lexica/hf-authenticilm-shamela4/3572/toc.jsonl
+        sha256: 1d9a12ea1a8cdc7b26fecf343d719586d6808aea1c00bc7db444e5da732436aa
+      - path: lexica/hf-authenticilm-shamela4/3572/book_metadata.json
+        sha256: b479a8a3c60770a36716f79d0f5fca6d7277c3b654a89a5b7e9d5704bd371c1b
+    manual_roots: {}
+
+  - id: muhkam
+    sort_order: 8         # display order = author's death date
+    id_block: 15          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: المحكم والمحيط الأعظم
+    title_en: al-Muhkam wa-l-Muhit al-Aʿzam
+    author_ar: أبو الحسن علي بن إسماعيل ابن سيده
+    author_en: Ibn Sida
+    death_hijri: 458
+    death_ce: 1066
+    edition_note: تحقيق عبد الحميد هنداوي، دار الكتب العلمية، بيروت، الطبعة الأولى 1421هـ / 2000م، 11 جزءا (العاشر والحادي عشر للفهارس)، ترقيم الكتاب موافق للمطبوع. مرتب على مخارج الحروف وتقاليبها كالعين، لكل مجموعة حروف عنوان، ولكل تقليب بعدها «مقلوبه». ما بين المعقوفين [ ] زيادة المحقق، مثبت كما طُبع. النص الرقمي من المكتبة الشاملة (الكتاب 9757).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/3498__المحكم-والمحيط-الأعظم
+    license: Public-domain author text (d. 458 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The typing carries no editor's notes; his bracketed supplements are shown as printed. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: المحكم والمحيط الأعظم، ابن سيده (ت 458هـ)، تحقيق عبد الحميد هنداوي، دار الكتب العلمية، بيروت، الطبعة الأولى 1421هـ. النص الرقمي: المكتبة الشاملة، الكتاب 9757. ما بين المعقوفين من زيادة المحقق."
+    attribution_en: "Source: Ibn Sida (d. 458 AH), al-Muhkam wa-l-Muhit al-Aʿzam, ed. ʿAbd al-Hamid Hindawi (Beirut: Dar al-Kutub al-ʿIlmiyya, 1st ed., 1421 AH / 2000). Digital text: al-Maktaba al-Shamila, book 9757. Words in square brackets are the editor's supplements."
+    format: shamela-anchored
+    shamela_id: 9757
+    dir: lexica/hf-authenticilm-shamela4/3498
+    footnote_marker: none             # the typing carries no notes
+    title_style: muhkam               # «العين والشين والطاء» heads a group, «مقلوبه: (ع ط ش)» each further permutation
+    article_parent: "^حرف "
+    stray_titles: "^ومن خفيف"         # a sub-heading inside an article
+    join_broken_spans: true           # headings typed across a line break ("ش ص⏎و")
+    editor_supplements: keep          # [..] are the editor's additions, shown as printed
+    files:
+      - path: lexica/hf-authenticilm-shamela4/3498/pages.jsonl
+        sha256: d7d0a85eff26d26ac6dfab50483464ee33803145a23e24bad2fc98d2d4ed67c8
+      - path: lexica/hf-authenticilm-shamela4/3498/toc.jsonl
+        sha256: fe50e6c9213ca04eb684cf385b9d543f19dc8a899b6dcb2187d8fab896f25c25
+      - path: lexica/hf-authenticilm-shamela4/3498/book_metadata.json
+        sha256: 4423f5670c5ce5cd2e5c3fd5bb81207d198d6c818486ef40eef209b80131ce83
+    manual_roots: {}
+
+  - id: umda
+    sort_order: 16        # display order = author's death date
+    id_block: 13          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: interpretive
+    lang: ar
+    title_ar: عمدة الحفاظ في تفسير أشرف الألفاظ
+    title_en: ʿUmdat al-Huffaz fi Tafsir Ashraf al-Alfaz
+    author_ar: أحمد بن يوسف السمين الحلبي
+    author_en: al-Samin al-Halabi
+    death_hijri: 756
+    death_ce: 1355
+    edition_note: تحقيق محمد باسل عيون السود، دار الكتب العلمية، بيروت، الطبعة الأولى 1417هـ / 1996م، 4 أجزاء، ترقيم الكتاب موافق للمطبوع. معجم لألفاظ القرآن وحده على حروف أصولها، بنى فيه السمين على مفردات الراغب. أرقام الشواهد الشعرية وأسماء بحورها بين المعقوفين من صنع المحقق ولم تُستورد. النص الرقمي من المكتبة الشاملة (الكتاب 17829).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/03__التفسير/5440__عمدة-الحفاظ-في-تفسير-أشرف-الألفاظ
+    license: Public-domain author text (d. 756 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The editor's notes, numbering of the verses of poetry and metre labels excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: عمدة الحفاظ في تفسير أشرف الألفاظ، السمين الحلبي (ت 756هـ)، تحقيق محمد باسل عيون السود، دار الكتب العلمية، بيروت، الطبعة الأولى 1417هـ. النص الرقمي: المكتبة الشاملة، الكتاب 17829. حُذفت حواشي المحقق وترقيمه الشواهد وأسماء البحور."
+    attribution_en: "Source: al-Samin al-Halabi (d. 756 AH), ʿUmdat al-Huffaz fi Tafsir Ashraf al-Alfaz, ed. Muhammad Basil ʿUyun al-Sud (Beirut: Dar al-Kutub al-ʿIlmiyya, 1st ed., 1417 AH / 1996). Digital text: al-Maktaba al-Shamila, book 17829. The editor's notes, verse numbers and metre labels omitted."
+    format: shamela-headers
+    shamela_id: 17829
+    dir: lexica/hf-authenticilm-shamela4/5440
+    footnote_marker: parens
+    header_style: spaced-line         # «ج م ع:» alone on its line
+    start_title: باب الهمزة            # after the editor's study and the author's preface
+    join_broken_spans: true           # headings typed across a line break
+    editor_numbering: "^\\s*[\\u0660-\\u0669]{1,4}\\s*-\\s*"   # «٢٩٧ - بأرعن…»: the editor's number of a verse of poetry
+    editor_labels: "\\s?\\[من (?:مجزوء |مشطور |منهوك )?(?:الطويل|البسيط|الوافر|الكامل|الرجز|الخفيف|الرمل|السريع|المنسرح|المتقارب|المديد|الهزج|المجتث|المقتضب|المضارع|المتدارك|المحدث)\\]"
+    files:
+      - path: lexica/hf-authenticilm-shamela4/5440/pages.jsonl
+        sha256: 9563c9c9a7d8cb032dbef9a93bc6e84440e24e991ef951e6359f73c8b3c29334
+      - path: lexica/hf-authenticilm-shamela4/5440/toc.jsonl
+        sha256: 25097560bf2a82d10ab6e00c4510602f31490044567d13476b93a23c1ff18a91
+      - path: lexica/hf-authenticilm-shamela4/5440/book_metadata.json
+        sha256: 6244de06d98924beaffa9d26524e8d307aff3b20fa6b24c944af0706c372ab66
+    manual_roots: {}
+
+  - id: mujmal
+    sort_order: 7         # display order = author's death date
+    id_block: 17          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: general
+    lang: ar
+    title_ar: مجمل اللغة
+    title_en: Mujmal al-Lugha
+    author_ar: أحمد بن فارس
+    author_en: Ahmad ibn Faris
+    death_hijri: 395
+    death_ce: 1004
+    edition_note: دراسة وتحقيق زهير عبد المحسن سلطان، مؤسسة الرسالة، بيروت، الطبعة الثانية 1406هـ / 1986م، ترقيم الكتاب موافق للمطبوع. مختصر ابن فارس على ترتيب المقاييس. ما بين المعقوفين والقوسين من فروق النسخ وزيادات المحقق، مثبت كما طُبع. النص الرقمي من المكتبة الشاملة (الكتاب 9252).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/30__الغريب-والمعاجم/3304__مجمل-اللغة-لابن-فارس
+    license: Public-domain author text (d. 395 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The editor's study excluded; his bracketed supplements shown as printed. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: مجمل اللغة، ابن فارس (ت 395هـ)، دراسة وتحقيق زهير عبد المحسن سلطان، مؤسسة الرسالة، بيروت، الطبعة الثانية 1406هـ. النص الرقمي: المكتبة الشاملة، الكتاب 9252. ما بين المعقوفين من زيادة المحقق."
+    attribution_en: "Source: Ahmad ibn Faris (d. 395 AH), Mujmal al-Lugha, ed. Zuhayr ʿAbd al-Muhsin Sultan (Beirut: Mu'assasat al-Risala, 2nd ed., 1406 AH / 1986). Digital text: al-Maktaba al-Shamila, book 9252. Words in square brackets are the editor's supplements."
+    format: shamela-headers
+    shamela_id: 9252
+    dir: lexica/hf-authenticilm-shamela4/3304
+    footnote_marker: none             # the typing carries no notes
+    header_style: word-colon          # «أبت: أبت النهار…», «أبد.»
+    start_title: كتاب الألف           # after the editor's study and the author's preface
+    editor_supplements: keep          # [..] are the editor's additions, shown as printed
+    files:
+      - path: lexica/hf-authenticilm-shamela4/3304/pages.jsonl
+        sha256: 8396b9f04bc22eb60f02f1279b0291dd5f8696491c359769a1c65e7895834101
+      - path: lexica/hf-authenticilm-shamela4/3304/toc.jsonl
+        sha256: ebdfc0146bd876758b12d730d328f8154bbc252389fc4cb5384408ed68ef9129
+      - path: lexica/hf-authenticilm-shamela4/3304/book_metadata.json
+        sha256: db65fa1961cbe2690b2e9161113e1386b5825b06eb1e9ce924fbc0d8793fc40b
+    manual_roots: {}
+
+  - id: ibn-haim-tibyan
+    sort_order: 18        # display order = author's death date
+    id_block: 21          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: gharib
+    lang: ar
+    title_ar: التبيان في تفسير غريب القرآن
+    title_en: al-Tibyan fi Tafsir Gharib al-Qur'an
+    author_ar: شهاب الدين أحمد بن محمد ابن الهائم
+    author_en: Ibn al-Ha'im
+    death_hijri: 815
+    death_ce: 1412
+    edition_note: تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، بيروت، الطبعة الأولى 1423هـ، ترقيم الكتاب موافق للمطبوع. مرتب على السور والآيات؛ و(زه) رمز ابن الهائم لما نقله من نزهة القلوب للسجستاني. أرقام المواد وأرقام الآيات بين المعقوفين من صنع المحقق، وحواشيه غير مستوردة. النص الرقمي من المكتبة الشاملة (الكتاب 23598).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/04__علوم-القرآن-وأصول-التفسير/6088__التبيان-في-تفسير-غريب-القرآن
+    license: Public-domain author text (d. 815 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The editor's notes, item numbers and verse numbers excluded. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: التبيان في تفسير غريب القرآن، ابن الهائم (ت 815هـ)، تحقيق ضاحي عبد الباقي محمد، دار الغرب الإسلامي، بيروت، الطبعة الأولى 1423هـ. النص الرقمي: المكتبة الشاملة، الكتاب 23598. حُذفت حواشي المحقق."
+    attribution_en: "Source: Ibn al-Ha'im (d. 815 AH), al-Tibyan fi Tafsir Gharib al-Qur'an, ed. Dahi ʿAbd al-Baqi Muhammad (Beirut: Dar al-Gharb al-Islami, 1st ed., 1423 AH). Digital text: al-Maktaba al-Shamila, book 23598. Editor's notes omitted."
+    format: shamela-gharib
+    shamela_id: 23598
+    dir: lexica/hf-authenticilm-shamela4/6088
+    footnote_marker: guillemets
+    item_style: bracketed-ayah        # «١٠٥- وَلا تَلْوُونَ عَلى أَحَدٍ [١٥٣] : …»
+    folio_markers: true               # «[١١/ ب]»: the editor's folio of the manuscript
+    end_line: الفهارس الفنية           # the editor's indexes follow the last sūra
+    files:
+      - path: lexica/hf-authenticilm-shamela4/6088/pages.jsonl
+        sha256: c4b2701cd77e8954035a69d6f346784d959a24801a3270a9c90e4998a0bc47d6
+      - path: lexica/hf-authenticilm-shamela4/6088/toc.jsonl
+        sha256: 8ae51b0bbfef7a96cf08a34a953687a56dc03da7a82b769f5f44bc390a55a02d
+      - path: lexica/hf-authenticilm-shamela4/6088/book_metadata.json
+        sha256: ec557241474fb7c28474848f6bf550edfa1e2abf05756576b550f464b1ddb316
+    surah_aliases: {}
+
+  - id: sijistani-gharib
+    sort_order: 3         # display order = author's death date
+    id_block: 20          # entry ids = id_block × 1,000,000 + position (stable)
+    kind: gharib
+    lang: ar
+    title_ar: غريب القرآن (نزهة القلوب)
+    title_en: Gharib al-Qur'an (Nuzhat al-Qulub)
+    author_ar: أبو بكر محمد بن عزير السجستاني
+    author_en: Ibn ʿUzayr al-Sijistani
+    death_hijri: 330
+    death_ce: 942
+    edition_note: تحقيق محمد أديب عبد الواحد جمران، دار قتيبة، سوريا، الطبعة الأولى 1416هـ / 1995م، ترقيم الكتاب موافق للمطبوع. مرتب على أوائل ألفاظ القرآن وحركاتها، وفي كل فصل على ترتيب المصحف؛ فموضع كل لفظ أول وروده بعد اللفظ الذي قبله. ما بين المعقوفين من زيادة المحقق، مثبت كما طُبع، و«[فصل]» بين المجموعات غير مستورد. النص الرقمي من المكتبة الشاملة (الكتاب 22910).
+    source_url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e/04__علوم-القرآن-وأصول-التفسير/6006__غريب-القرآن-للسجستاني
+    license: Public-domain author text (d. 330 AH). Digital text from al-Maktaba al-Shamila via AuthenticIlm/Shamela4_Full_DB (the dataset card's YAML says MIT while its own text says "Research and personal use"; Shamela grants no reuse licence and rights in the edition remain with its owners — D22). The editor's study excluded; his bracketed supplements shown as printed. Display-only.
+    redistributable: false
+    attribution_ar: "المصدر: غريب القرآن (نزهة القلوب)، ابن عزير السجستاني (ت 330هـ)، تحقيق محمد أديب عبد الواحد جمران، دار قتيبة، الطبعة الأولى 1416هـ. النص الرقمي: المكتبة الشاملة، الكتاب 22910. ما بين المعقوفين من زيادة المحقق."
+    attribution_en: "Source: Ibn ʿUzayr al-Sijistani (d. 330 AH), Gharib al-Qur'an (Nuzhat al-Qulub), ed. Muhammad Adib ʿAbd al-Wahid Jumran (Syria: Dar Qutayba, 1st ed., 1416 AH / 1995). Digital text: al-Maktaba al-Shamila, book 22910. Words in square brackets are the editor's supplements."
+    format: shamela-gharib
+    shamela_id: 22910
+    dir: lexica/hf-authenticilm-shamela4/6006
+    footnote_marker: none             # the only note is the Shamela preparer's, on the card
+    item_style: alphabetical          # «تبلو: تختبر. ترهقهم: تغشاهم.» under «فصل التاء المفتوحة»
+    editor_supplements: keep
+    files:
+      - path: lexica/hf-authenticilm-shamela4/6006/pages.jsonl
+        sha256: 1806e7159726f1c7e8e6487cabced86c0915389dc285a5902439c5106d38b7b0
+      - path: lexica/hf-authenticilm-shamela4/6006/toc.jsonl
+        sha256: e37b6905c878dae30c961a9528d96d562ee67076fefbea8e3db9ad801d45ea3b
+      - path: lexica/hf-authenticilm-shamela4/6006/book_metadata.json
+        sha256: 434f183bfc7717bbd968fb2aeb4b28d92aae7c3d7bd5a8542943b84b14b00bfe
+    surah_aliases: {}

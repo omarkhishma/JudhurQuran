@@ -62,6 +62,17 @@ EXPECTED = {
     "lane": (5304, 1466, 271, 0, 1388, 1613),
     # al-Ṣaghānī left al-ʿUbāb unfinished; the digital text holds five chapters (ء س ط غ ف)
     "ubab": (1578, 198, 64, 0, 197, 258),
+    # P11.1e: the strongest classical works the site lacked
+    "mukhtar": (3471, 1484, 135, 0, 1483, 1598),
+    "umda": (1666, 1515, 35, 0, 1510, 1545),
+    "asas": (3709, 1507, 46, 0, 1507, 1547),
+    "muhkam": (6361, 1442, 151, 0, 1440, 1544),
+    "misbah": (2938, 1433, 43, 0, 1429, 1467),
+    "mujmal": (4877, 1333, 272, 0, 1322, 1554),
+    "nihaya": (4317, 1361, 187, 0, 1358, 1521),
+    # headings that are words, read to their roots (lexica/wordread.py): every mapping is a reading, none strict
+    "basair": (891, 0, 803, 0, 0, 750),
+    "tuhfa": (1136, 1082, 13, 0, 1080, 1093),
 }
 
 
@@ -92,14 +103,23 @@ REVIEW_BY_WORK = {
     "ayn": 208,
     "tahdhib": 352,
     "ubab": 64,
+    "mukhtar": 135,
+    "umda": 35,
+    "asas": 46,
+    "muhkam": 151,
+    "misbah": 43,
+    "mujmal": 272,
+    "nihaya": 187,
+    "basair": 803,
+    "tuhfa": 13,
 }
 
 
 def test_cross_work_coverage_and_review_list(built: tuple) -> None:
     rep = built[3]
     assert rep["coverage"]["roots_total"] == 1642
-    assert rep["coverage"]["roots_with_any_entry"] == 1633
-    # The nine roots without an article are reduplicated quadriliterals (زلزل، صلصل…), which the
+    assert rep["coverage"]["roots_with_any_entry"] == 1641
+    # The one root without an article (nine before P11.1e) is a reduplicated quadriliteral (صرصر), which the
     # lexicographers file under the geminate root.
     for k in rep["coverage"]["roots_with_no_entry"]:
         assert len(k) == 4 and k[0] == k[2] and k[1] == k[3], k
@@ -116,7 +136,7 @@ def test_cross_work_coverage_and_review_list(built: tuple) -> None:
 
 
 def test_gharib_glosses_counts_and_alignment(built: tuple) -> None:
-    glosses = built[2]
+    glosses = [g for g in built[2] if g["work_id"] == "ibn-qutaybah-gharib"]
     assert len(glosses) == 3431
     aligned = [g for g in glosses if g["word_locations"]]
     assert len(aligned) == 3404
@@ -159,7 +179,8 @@ def test_fatiha_items_are_their_own_glosses(built: tuple, ayah: int, word: str) 
     rows = [
         g
         for g in built[2]
-        if (g["surah"], g["ayah"]) == (1, ayah)
+        if g["work_id"] == "ibn-qutaybah-gharib"
+        and (g["surah"], g["ayah"]) == (1, ayah)
         and _plain(g["phrase"]).replace("\u0627", "") == word.replace("\u0627", "")
     ]
     assert len(rows) == 1, rows
@@ -167,7 +188,9 @@ def test_fatiha_items_are_their_own_glosses(built: tuple, ayah: int, word: str) 
     assert g["word_locations"] and all(loc.startswith(f"1:{ayah}:") for loc in g["word_locations"])
     assert _plain(g["gloss"]).startswith("\u0648 ")  # printed «و (العالَمُونَ)…» / «و ﴿يَوْمِ الدِّينِ﴾…»
     assert word.split()[-1] in _plain(g["gloss"])
-    (first,) = [x for x in built[2] if (x["surah"], x["ayah"]) == (1, 1)]
+    (first,) = [
+        x for x in built[2] if x["work_id"] == "ibn-qutaybah-gharib" and (x["surah"], x["ayah"]) == (1, 1)
+    ]
     assert word not in _plain(first["gloss"])
 
 
@@ -320,7 +343,10 @@ def test_root_keys_are_canonical_and_rows_follow_the_contract(built: tuple, root
             "source_ref",
             # the headings it is filed under, for the dictionary's roots (dictroots.py; dropped before writing)
             "heads",
-        } | ({"lane_words"} if e["work_id"] == "lane" else set())
+        } | ({"lane_words"} if e["work_id"] == "lane" else set()) | (
+            # the other words' roots of a heading read word by word (Baṣāʾir; dropped before writing)
+            {"also_roots"} if e["work_id"] == "basair" else set()
+        )
         # Lane's paragraphs with the word each treats, for the words' Lane paragraph (lane_words.py; dropped too)
         assert e["work_id"] != "lane" or isinstance(e["lane_words"], list)
         assert e["heads"] is None or (e["heads"] and all(isinstance(h, str) and h for h in e["heads"]))
@@ -345,17 +371,28 @@ def test_root_keys_are_canonical_and_rows_follow_the_contract(built: tuple, root
         assert (w["shamela_id"] is None) == (w["id"] == "lane")
 
 
-# Display order by death date (CE): the dictionaries (the design's nine and al-ʿUbāb) plus Ibn Qutaybah's gharib.
+# Display order by death date (CE): the dictionaries and the Quran gharīb works.
 WORK_ORDER = [
     "ayn",
     "ibn-qutaybah-gharib",
+    "sijistani-gharib",
     "tahdhib",
     "sihah",
     "maqayis",
+    "mujmal",
+    "muhkam",
     "mufradat",
+    "asas",
+    "nihaya",
     "ubab",
+    "mukhtar",
     "lisan",
+    "tuhfa",
+    "umda",
+    "misbah",
+    "ibn-haim-tibyan",
     "qamus",
+    "basair",
     "taj",
     "lane",
 ]
@@ -372,6 +409,15 @@ def test_entry_ids_do_not_move_when_the_display_order_changes(built: tuple) -> N
         ("ayn", "رحم", 7001316),
         ("tahdhib", "رحم", 8001685),
         ("ubab", "قرأ", 11000169),
+        ("mukhtar", "كتب", 12002544),
+        ("umda", "كتب", 13001232),
+        ("asas", "كتب", 14002680),
+        ("muhkam", "كتب", 15003678),
+        ("misbah", "كتب", 16002174),
+        ("mujmal", "كتب", 17003594),
+        ("nihaya", "كتب", 18003150),
+        ("basair", "كتب", 19000656),
+        ("tuhfa", "كتب", 22000854),
     ):
         (e,) = _entries(built, work, root)
         assert e["id"] == eid, (work, e["id"])
@@ -489,3 +535,144 @@ def test_ubab_stray_toc_anchors_stay_inside_their_articles(built: tuple) -> None
     sahat = [e for e in built[1] if e["work_id"] == "ubab" and _plain(e["headword"]) == "سحط"]
     assert len(sahat) == 1 and "ذو أودٍ: القدحُ" in sahat[0]["body"]
     assert built[3]["works"]["ubab"]["stats"]["toc-entry-not-a-heading"] == 2
+
+
+# --- (h) P11.1e: the classical works the site lacked -----------------------------------------------------------------
+
+
+def _rows(built: tuple, work: str) -> list[dict]:
+    return [e for e in built[1] if e["work_id"] == work]
+
+
+def _head(built: tuple, work: str, heading: str) -> dict:
+    want = _plain(heading).replace(" ", "")
+    (e,) = [e for e in _rows(built, work) if _plain(e["headword"]).replace(" ", "") == want]
+    return e
+
+
+def test_mukhtar_drops_the_arrangements_pointers_and_joins_its_page_breaks(built: tuple) -> None:
+    """The alphabetical edition points a word to its root's article on a line of its own («يُوسُفُ فِي أس ف.»):
+    not al-Rāzī's text, dropped. Its printed page numbers set in the text («⦗٣٥٠⦘») go, the sentence joined."""
+    stats = built[3]["works"]["mukhtar"]["stats"]
+    assert stats["cross-references-dropped"] == 243
+    assert stats["inline-page-marker-removed"] == 235
+    for e in _rows(built, "mukhtar"):
+        assert "\u2997" not in e["body"]
+        assert not re.search("(?:^|\n)\\S+ \u0641\u0650\u064a [\u0621-\u064a ]{2,14}\\.(?:\n|$)", e["body"])
+    yamm = _head(built, "mukhtar", "ي م م")
+    assert "التعمد والتوخي" in _plain(yamm["body"])
+    assert "تيمموا صعيدا طيبا" in _plain(yamm["body"]).replace("\n\n", " ")
+    # «[⏎<span>ي هـ ه</span>ـ]»: the bracketed heading broken over two pages goes with the heading
+    yahh = _head(built, "mukhtar", "ي هـ ه")
+    assert yahh["body"].startswith("يَقُولُ") and not _rows(built, "mukhtar")[-2]["body"].endswith("[")
+
+
+def test_asas_reads_a_heading_typed_letter_by_letter_and_keeps_majaz_with_its_root(built: tuple) -> None:
+    bayt = _entries(built, "asas", "بيت")
+    assert len(bayt) == 1 and "ومن المجاز" in _plain(bayt[0]["body"])
+    # of 3,722 TOC headings, 13 are anchors set inside the words of an article («ل ا», a duplicate «د س»)
+    assert len(built[3]["works"]["asas"]["toc_headings_not_found"]) == 13
+
+
+def test_muhkam_files_each_permutation_under_its_own_root(built: tuple) -> None:
+    """A group title names its letters and heads the permutation its text treats first (الكاف والتاء والباء → كتب);
+    «مقلوبه: (ع ط ش)» heads each further one; an untagged «(مقلوبه)» with the editor's «[ول د]» heads ولد."""
+    (kataba,) = _entries(built, "muhkam", "كتب")
+    assert _plain(kataba["headword"]) == "الكاف والتاء والباء"
+    atash = _head(built, "muhkam", "مقلوبه: (ع ط ش)")
+    assert atash["heads"] == ["عطش"] and _plain(atash["body"]).startswith("العطش")
+    walad = _entries(built, "muhkam", "ولد")
+    assert walad and any(_plain(e["body"]).startswith("[ول د] ولدته") for e in walad)
+    rep = built[3]["works"]["muhkam"]
+    assert rep["groups_filed_by_first_word"] >= 2500
+    assert rep["stats"]["heading-line-without-anchor:permutation"] >= 5
+
+
+def test_misbah_takes_the_heading_out_of_an_anchor_that_runs_on(built: tuple) -> None:
+    """«(ء ش ن) : الأشنان بضم الهمزة…» anchored whole: the heading is «(ء ش ن)», the article keeps its words."""
+    e = _head(built, "misbah", "(ء ش ن)")
+    assert _plain(e["body"]).startswith("الأشنان بضم الهمزة")
+    rep = built[3]["works"]["misbah"]
+    assert rep["rules_applied"]["footnote-markers-removed"] == 487 and rep["toc_headings_not_found"] == []
+    assert all("\u2997" not in x["body"] for x in _rows(built, "misbah"))
+
+
+def test_mujmal_reads_its_headers_by_their_chapter(built: tuple) -> None:
+    abata = _head(built, "mujmal", "أبت")
+    assert _plain(abata["body"]).startswith("أبت النهار: اشتد حره")
+    assert _entries(built, "mujmal", "كفر") and _entries(built, "mujmal", "قبل")  # chapters the TOC lost
+    heads = {_plain(e["headword"]) for e in _rows(built, "mujmal")}
+    assert not heads & {"قال", "ويقال", "يقال", "الخز"}
+
+
+def test_umda_drops_the_editors_numbering_and_metre_labels(built: tuple) -> None:
+    stats = built[3]["works"]["umda"]["stats"]
+    assert stats["editor-numbering-removed"] == 1881 and stats["editor-labels-removed"] == 1771
+    for e in _rows(built, "umda"):
+        assert "[من الطويل]" not in e["body"] and not re.search("(?:^|\n)[\u0660-\u0669]{1,4} - ", e["body"])
+    assert _entries(built, "umda", "نزل")  # «ن ز ل» typed without its colon
+    (ahl,) = _entries(built, "umda", "أهل")  # «أهـ ل:»
+    assert ahl["headword"] == "أهـ ل"
+
+
+def test_nihaya_finds_a_heading_whose_anchor_sits_in_the_line_before(built: tuple) -> None:
+    """«…وَقِيلَ أرادَ<span> دِمْنَ</span>ة ال» then «(دَمَنَ)»: the anchor is ignored, the plain line is the heading."""
+    daman = _head(built, "nihaya", "(دمن)")
+    assert "إياكم وخضراء الدمن" in _plain(daman["body"])
+    rep = built[3]["works"]["nihaya"]
+    assert rep["headings_found_by_line"] >= 200 and len(rep["toc_headings_not_found"]) <= 13
+
+
+def test_basair_reads_its_words_to_their_roots(built: tuple) -> None:
+    review = {r["entry_id"]: r for r in built[3]["review"]}
+    hazan = _head(built, "basair", "الحزن")
+    assert hazan["root_key"] == "حزن" and review[hazan["id"]]["confidence"] == "high"
+    many = _head(built, "basair", "الرقبة والرقد والرقم والرقى والركب")
+    assert many["root_key"] == "رقب" and {"رقد", "رقم", "ركب"} <= set(many["also_roots"])
+    assert _head(built, "basair", "الدال")["root_key"] is None  # a baṣīra on the letter itself
+    assert (
+        _head(built, "basair", "الجهد بالفتح والضم")["also_roots"] == []
+    )  # «بالفتح والضم» are vowels, not words
+    rules = built[3]["works"]["basair"]["word_readings"]
+    assert rules["word-reading:letters"] >= 550 and sum(rules.values()) == 891
+
+
+def test_tuhfa_is_root_keyed_quran_gharib(built: tuple) -> None:
+    (shiya,) = _entries(built, "tuhfa", "شيع")
+    assert _plain(shiya["body"]).startswith("\ufd3fشيعا\ufd3e: فرقا")
+
+
+def test_ibn_al_haim_items_keep_their_text_and_lose_the_editors_numbers(built: tuple) -> None:
+    g = [x for x in built[2] if x["work_id"] == "ibn-haim-tibyan"]
+    rep = built[3]["works"]["ibn-haim-tibyan"]
+    assert (len(g), rep["items"], sum(1 for x in g if x["word_locations"])) == (2751, 2747, 2717)
+    # an item the typing set inside another's line («… على المحتاج. ٤- الْحَمْدُ [٢] : …») is its own gloss
+    inside = re.compile("(?:^|\\s)[\u0660-\u0669]{1,4}\\s*-\\s*[^\\[\\]\n]{1,90}?\\[[\u0660-\u0669]{1,3}\\]")
+    assert [x["id"] for x in g if inside.search(x["gloss"][5:])] == []
+    assert rep["rules_applied"]["gharib-item-number:second-item-on-a-line"] == 32
+    (tal,) = [
+        x for x in g if (x["surah"], x["ayah"]) == (3, 153) and _plain(x["phrase"]).startswith("ولا تلوون")
+    ]
+    assert all(loc.startswith("3:153:") for loc in tal["word_locations"]) and "[" not in tal["gloss"][:40]
+    (khawwan,) = [
+        x for x in g if (x["surah"], x["ayah"]) == (4, 107) and _plain(x["phrase"]).startswith("خوانا")
+    ]
+    assert _plain(khawwan["gloss"]).startswith("خوانا : مبالغا في خيانته")
+    for x in g:
+        assert (
+            not re.search("\\[[\u0660-\u0669]{1,4}\\s*/\\s*[أب]\\]", x["gloss"])
+            and "الفهارس الفنية" not in x["gloss"]
+        )
+    assert rep["stats"]["folio-markers-removed"] == 149
+
+
+def test_sijistani_items_are_placed_in_their_sections_order(built: tuple) -> None:
+    g = [x for x in built[2] if x["work_id"] == "sijistani-gharib"]
+    rep = built[3]["works"]["sijistani-gharib"]
+    assert len(g) == rep["items"] == 2059 and all(x["word_locations"] for x in g)
+    assert rep["placed_before_the_previous_item"] == 136
+    (tablu,) = [x for x in g if _plain(x["gloss"]).startswith("تبلو: تختبر")]
+    assert (tablu["surah"], tablu["ayah"]) == (10, 30)
+    # «وإبدال:» is not the Quran's: it stays in the gloss of «تبديل»
+    (tabdil,) = [x for x in g if _plain(x["gloss"]).startswith("تبديل:")]
+    assert "وإبدال: جعل شيء مكان شيء" in _plain(tabdil["gloss"])
