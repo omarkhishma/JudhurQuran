@@ -2435,7 +2435,8 @@ button.type-chip:hover {
 .tafsir-cols.is-compare {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
-/* a book keyed by citation (D-TAF1): what it is, each rule under its own title, the citation marked */
+/* what a work is where the reader needs telling (a book keyed by citation, a commentary in the order of revelation);
+   a book keyed by citation sets each rule under its own title, the citation marked */
 .tafsir-scope {
   font-size: 12.5px;
   line-height: 1.7;
@@ -2502,6 +2503,12 @@ button.type-chip:hover {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
   scroll-margin-block: 80px;
+}
+/* the print's notes at the foot of a passage, folded as a translation's are */
+.tafsir-notes {
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  font-size: 13px;
 }
 .tafsir-cols.is-compare > article {
   padding: 10px 12px;

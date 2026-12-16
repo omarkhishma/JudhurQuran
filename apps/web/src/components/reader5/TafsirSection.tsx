@@ -129,7 +129,7 @@ export function TafsirSection({ verseKey }: { verseKey: string }) {
                   {c.work.title_ar}
                 </p>
               )}
-              {cited && scope && <p className="tafsir-scope">{scope}</p>}
+              {scope && <p className="tafsir-scope">{scope}</p>}
               {passages.length === 0 && <p className="text-t3">{t(cited ? "noCitation" : "noPassage")}</p>}
               {cited && passages.length > 1 && <p className="text-[12.5px] text-t2">{t("citedInRules", cnt(passages.length, locale))}</p>}
               {passages.map((p, i) =>
@@ -143,6 +143,14 @@ export function TafsirSection({ verseKey }: { verseKey: string }) {
                     <div className="ar-classical whitespace-pre-line text-[17px] leading-[2.05] text-t1" dir="rtl" lang="ar">
                       <Marked text={p.text} word={word} />
                     </div>
+                    {p.footnotes && (
+                      <details className="tafsir-notes">
+                        <summary className="more-toggle cursor-pointer text-t3">{t("footnotes")}</summary>
+                        <p className="ar-classical mt-1 whitespace-pre-line text-[15px] leading-[1.95] text-t2" dir="rtl" lang="ar">
+                          {p.footnotes}
+                        </p>
+                      </details>
+                    )}
                   </Fragment>
                 ),
               )}

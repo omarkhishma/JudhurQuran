@@ -87,6 +87,15 @@ const STATES: { name: string; path: string; act?: (page: Page) => Promise<void>;
       await page.locator(".tafsir-rule-jump").first().click();
     },
   },
+  {
+    name: "a verse's tafsir: Ibn ʿĀshūr with the sūra's introduction and his notes opened",
+    path: "/quran/2/1",
+    act: async (page) => {
+      if ((page.viewportSize()?.width ?? 1440) < 900) await page.locator('[data-verse-btn="2:1"]').click();
+      await page.getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "ابن عاشور" }).click();
+      await page.locator("details.tafsir-notes summary").first().click();
+    },
+  },
   { name: "an open note", path: "/notebook?note=n1", act: async (page) => void (await page.locator(".notebook-editor").waitFor()) },
   { name: "the profile", path: "/me", act: async (page) => void (await page.locator(".profile-counts").waitFor()) },
   { name: "the profile's account tab, signed out", path: "/me?tab=account", act: async (page) => void (await page.getByLabel("بريدك الإلكتروني").waitFor()) },

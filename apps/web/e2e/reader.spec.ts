@@ -605,6 +605,42 @@ test("al-Saʿdī's rules stand under the verses they quote: each rule under its 
   await expectNoHorizontalScroll(page);
 });
 
+test("the owner's four tafsirs: a sūra's introduction opens its first passage, the print's notes folded under it, what a work is said where the reader needs it (D-TAF1)", async ({ page }) => {
+  await returning(page);
+  await atVerse(page, "2:1");
+  const p = panel(page);
+  const chips = p.getByRole("group", { name: "اختر التفسير" });
+  const bare = (el: Element) => (el.textContent ?? "").normalize("NFC").replace(/[\u064B-\u0652\u0670]/g, "");
+  // Ibn ʿĀshūr: al-Baqara's introduction, then al-Baqara 1; his notes folded at the passage's foot
+  await chips.getByRole("button", { name: "ابن عاشور" }).click();
+  const ashur = p.locator('article[data-work="ibn-ashur"]');
+  await expect.poll(() => ashur.evaluate(bare)).toContain("سورة البقرة");
+  const notes = ashur.locator("details.tafsir-notes");
+  await expect(notes.first()).not.toHaveAttribute("open", "");
+  await notes.first().locator("summary").click();
+  await expect(notes.first()).toContainText("(١)");
+  await expect(ashur).toContainText("الدار التونسية للنشر");
+  // Darwaza: his order of revelation, said before his text
+  await chips.getByRole("button", { name: "دروزة" }).click();
+  const darwaza = p.locator('article[data-work="darwaza"]');
+  await expect(darwaza.locator(".tafsir-scope")).toContainText("ترتيب نزول السور");
+  await expect(darwaza).toContainText("سورة البقرة");
+  // the Ẓilāl: the sūra's introduction opens its first lesson
+  await chips.getByRole("button", { name: "الظلال" }).click();
+  await expect(p.locator('article[data-work="zilal"]')).toContainText("دار الشروق");
+  // Ibn Taymiyya's Daqāʾiq: only part of the book, and only where it quotes the verse
+  await atVerse(page, "16:98");
+  await panel(page).getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "ابن تيمية" }).click();
+  const daqaiq = panel(page).locator('article[data-work="daqaiq"]');
+  await expect(daqaiq.locator(".tafsir-scope")).toContainText("أجزاء من المجلدات الثلاثة الأولى");
+  await expect(daqaiq.locator("mark.tafsir-cite").first()).toBeAttached();
+  // a verse the digital text lacks says so
+  await atVerse(page, "58:16");
+  await panel(page).getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "ابن عاشور" }).click();
+  await expect(panel(page).locator('article[data-work="ibn-ashur"]')).toContainText("لا يوجد نص لهذه الآية في هذا العمل.");
+  await expectNoHorizontalScroll(page);
+});
+
 test("the word opened is marked where each tafsir names it, side by side, and a tafsir that does not says so (B3)", async ({ page }) => {
   await returning(page);
   await page.goto("/quran/1");
