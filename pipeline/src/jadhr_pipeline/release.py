@@ -149,8 +149,8 @@ EXCLUDED = [
     {
         "data": "tafsir and translations",
         "data_ar": "التفاسير والترجمات",
-        "reason": "each is published by its own source under its own terms (QuranEnc, QUL)",
-        "reason_ar": "ينشر كلا منها مصدره بشروطه، كموسوعة القرآن الكريم والمكتبة القرآنية الشاملة",
+        "reason": "each is published by its own source under its own terms (QuranEnc, QUL, al-Maktaba al-Shamila)",
+        "reason_ar": "ينشر كلا منها مصدره بشروطه، كموسوعة القرآن الكريم والمكتبة القرآنية الشاملة والمكتبة الشاملة",
     },
     {
         "data": "recitation audio and timings",
