@@ -273,6 +273,19 @@ def _unheaded_blocks(
     return out
 
 
+def _page_groups(notes: list[tuple[str, int]]) -> str | None:
+    """A passage's notes, a page's together and the pages apart by an empty line: the print numbers its notes afresh
+    on every page, so «(١)» may stand twice in one passage, once for each page."""
+    groups: list[list[str]] = []
+    last = None
+    for note, page in notes:
+        if page != last:
+            groups.append([])
+            last = page
+        groups[-1].append(note)
+    return "\n\n".join("\n".join(g) for g in groups) or None
+
+
 def quranpedia(
     path: Path,
     counts_by_surah: list[int],
@@ -288,7 +301,8 @@ def quranpedia(
     counts: Counter[str] = Counter()
     parts: list[str] = []
     length = 0
-    notes_at: list[tuple[int, str]] = []  # (offset in the text, one note)
+    notes_at: list[tuple[int, str, int]] = []  # (offset in the text, one note, its page)
+    page_no = 0
     index_run = False
     for page in _pages(data, counts):
         body_html, notes = _split_notes(page, print_notes, counts)
@@ -307,9 +321,10 @@ def quranpedia(
         body, n_others = _without_others(body)
         counts["notes_by_others_dropped"] += n_others
         body = body.strip()
+        page_no += 1
         if not body:
             if notes.strip():
-                notes_at.append((length, notes.strip()))
+                notes_at.append((length, notes.strip(), page_no))
             continue
         if parts:
             block = re.match(r"\s*<(?:p|div|table)", body_html) is not None
@@ -337,7 +352,7 @@ def quranpedia(
                 pos = min(found)
             else:
                 counts["notes_without_their_mark"] += 1
-            notes_at.append((at + pos, note))
+            notes_at.append((at + pos, note, page_no))
     text = "".join(parts)
 
     heads: list[tuple[int, int, int, int, int]] = []
@@ -384,7 +399,7 @@ def quranpedia(
         if first_of[s] == k and s in intro_at:
             lo = intro_at[s]
             body = piece(lo, hs) + "\n" + body
-        notes = "\n".join(n for at, n in notes_at if lo <= at < end) or None
+        notes = _page_groups([(n, pg) for at, n, pg in notes_at if lo <= at < end])
         rows.append((s, a, b, None, body, notes, None))
     counts["front_matter_chars"] = min([*intro_at.values(), *(h[0] for h in heads)], default=len(text))
     # one run under two headings (the print comes back to it) is one passage, its parts in the print's order
@@ -394,7 +409,7 @@ def quranpedia(
     out: list[Row] = []
     for (s, a, b), rs in merged.items():
         counts["headings_repeated"] += len(rs) - 1
-        notes = "\n".join(r[5] for r in rs if r[5]) or None
+        notes = "\n\n".join(r[5] for r in rs if r[5]) or None
         out.append((s, a, b, None, "\n".join(r[4] for r in rs), notes, None))
     out.sort(key=lambda r: (r[0], r[1], r[2]))
     overlaps = [

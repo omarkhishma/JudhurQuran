@@ -265,3 +265,12 @@ def test_daqaiq_stands_under_the_verses_it_quotes_with_each_quotation_marked() -
         for x, y in marks:
             assert text[x] == "{" and text[y - 1] == "}"
             assert all(ord(c) <= 0xFFFF for c in text)  # offsets read the same in the browser (UTF-16)
+
+
+def test_a_passages_notes_keep_each_page_together_and_the_pages_apart() -> None:
+    from jadhr_pipeline.tafsir_more import _page_groups
+
+    # the print numbers its notes afresh on every page: two «(١)» in one passage are told apart by their pages
+    notes = [("(١) أ", 4), ("(٢) ب", 4), ("(١) ج", 5)]
+    assert _page_groups(notes) == "(١) أ\n(٢) ب\n\n(١) ج"
+    assert _page_groups([]) is None
