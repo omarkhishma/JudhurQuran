@@ -357,3 +357,27 @@ def test_fields_are_chapters_and_their_members_the_words_they_name(built) -> Non
     assert (
         sources["mukhassas"]["shown_extracted"] is False and sources["fiqh-lugha"]["shown_extracted"] is True
     )
+
+
+def test_every_section_is_kept_whole(built) -> None:
+    """P11.1f: each section is kept whole as the book prints it after its heading (`body_ar`), so the site reads the
+    book's own section — not only the senses and pairs taken from it, which leave text between them out."""
+    tables, _ = built
+    ents = _by(tables["relation_entries"])
+    with_text = [e for e in ents.values() if e["body_ar"]]
+    assert len(with_text) == 2633 and len(ents) == 2652
+    for e in with_text:
+        assert e["body_ar"] == e["body_ar"].strip() and not e["body_ar"].startswith((":", "."))
+        assert e["heading_ar"] not in e["body_ar"][: len(e["heading_ar"])]
+    qiraa = ents["askari-furuq:0093"]
+    assert qiraa["heading_ar"] == "الفرق بين القراءة والتلاوة"
+    assert qiraa["body_ar"].startswith("أن التلاوة لا تكون إلا لكلمتين فصاعدا والقراءة تكون للكلمة الواحدة")
+    # a wujūh section holds its list and every sense, the text between them included
+    tala = ents["damghani:0069"]
+    senses = [
+        c
+        for c in tables["relation_candidates"]
+        if c["entry_id"] == "damghani:0069" and c["type"] == "wujuh_sense"
+    ]
+    assert tala["body_ar"].startswith("الإنزال. الإتباع. الكتابة. القراءة")
+    assert all(c["text_ar"].split("\n")[0] in tala["body_ar"] for c in senses) and len(senses) == 4

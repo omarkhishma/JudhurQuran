@@ -98,6 +98,15 @@ def _same_root_word(a: str, b: str) -> bool:
     return bool(sa and sb) and (subseq(sa, sb) or subseq(sb, sa))
 
 
+def _trim_span(t: str, s: int, e: int) -> tuple[int, int]:
+    """A span without the spaces, line breaks and the colon or full stop that only join it to its heading."""
+    while s < e and t[s] in " \n:.":
+        s += 1
+    while e > s and t[e - 1] in " \n":
+        e -= 1
+    return s, e
+
+
 def _verse_list(cites: list[Citation]) -> list[str]:
     out: list[str] = []
     for c in cites:
@@ -186,6 +195,9 @@ class _Builder:
                     if ent.intro and ent.intro[1] > ent.intro[0]
                     else None,
                     "section_ar": ent.section,
+                    # the section whole, as the book prints it after its heading (the cleaned text: the same
+                    # transformations as every quote here), so a reader can read the book's own section (P11.1f)
+                    "body_ar": t[slice(*_trim_span(t, ent.heading[1], ent.end))] or None,
                     **loc,
                     "notes": ent.notes,
                     "status": STATUS,
