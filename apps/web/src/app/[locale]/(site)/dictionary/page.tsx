@@ -87,6 +87,11 @@ export default async function DictionaryPage({ params }: PageProps<"/[locale]/di
             </ol>
           </>
         )}
+        <p className="mt-4">
+          <Link href="/dictionary/books" className="btn min-h-[44px]">
+            {t("relBooksLink")}
+          </Link>
+        </p>
         <p className="mt-2 text-[12.5px] text-t3">
           {t("displayOnly")} <Link href="/sources" className="underline underline-offset-2">{t("sources")}</Link>
         </p>

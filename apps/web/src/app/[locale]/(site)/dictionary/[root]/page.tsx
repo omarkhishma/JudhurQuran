@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { permanentRedirect } from "next/navigation";
 import { DictionaryGharib } from "@/components/dictionary/DictionaryGharib";
 import { DictionaryLexicon } from "@/components/dictionary/DictionaryLexicon";
+import { RootBookSections } from "@/components/relbooks/RootBookSections";
 import { RootMaps } from "@/components/graph/RootMaps";
 import { RootInTexts } from "@/components/rootlife/RootInTexts";
 import { JsonLd, breadcrumbs } from "@/components/seo/JsonLd";
@@ -11,6 +12,7 @@ import { api } from "@/lib/api";
 import { dictHref, type DictRoot } from "@/lib/dictionary";
 import { cnt, formatNumber } from "@/lib/format";
 import type { RootInTexts as RootInTextsData } from "@/lib/rootlife";
+import type { RootBookSections as RootBookSectionsData } from "@/lib/relbooks";
 import { localized } from "@/lib/seo";
 
 export const revalidate = 86400;
@@ -41,6 +43,8 @@ export default async function DictionaryRootPage({ params }: PageProps<"/[locale
   const r = await load(root);
   // the root beyond the Quran and the lexica (P11.4b): its passages in the hadith and the books
   const inTexts = await api<RootInTextsData>(`/roots/${encodeURIComponent(r.key)}/texts?limit=5`).catch(() => null);
+  // the root's sections in the books of wujūh, furūq and aḍdād (P11.1f), when it is a root of the Quran
+  const bookSections = r.quran ? await api<RootBookSectionsData>(`/dictionary/book-sections/${encodeURIComponent(r.quran.key)}`).catch(() => null) : null;
   // one address per root: a spelling a reader typed (سما, اخذ) goes to the root it reached
   if (decodeURIComponent(root) !== r.key) permanentRedirect(dictHref(r.key));
   const n = (x: number) => formatNumber(x, locale);
@@ -112,6 +116,7 @@ export default async function DictionaryRootPage({ params }: PageProps<"/[locale
 
       {/* the Quran gharīb works on the root's words, verse by verse (P11.1e) */}
       {r.gharib && r.gharib.length > 0 && <DictionaryGharib works={r.gharib} />}
+      {bookSections && bookSections.data.length > 0 && <RootBookSections data={bookSections} />}
 
       {inTexts && <RootInTexts data={inTexts} />}
       {/* the readers' published maps holding it, when it is the Quran's: maps are drawn from the Quran's roots (B60) */}
