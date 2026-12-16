@@ -26,7 +26,7 @@
 
 > **Status:** Jadhr belum tersedia daring untuk umum. Untuk mengetahui kapan dibuka, pantau repositori ini (Watch → Custom → Releases). Sementara itu Anda bisa [menjalankannya di komputer sendiri](#menjalankannya-sendiri).
 
-**Jadhr (جذر, "akar")** adalah platform terbuka untuk membaca Al-Qur'an kata demi kata. Dalam bahasa Arab, sebagian besar kata tumbuh dari akar tiga atau empat huruf: dari *ر ح م* lahir *raḥmah* (rahmat), *raḥīm* (Maha Penyayang), *ar-Raḥmān*, *arḥām* (rahim-rahim), dan lainnya. Jadhr menampakkan keluarga tersembunyi ini. Sentuh kata mana pun di mushaf, maka Anda melihat akarnya, polanya, maknanya di ayat ini menurut sumber-sumber klasik, setiap tempat keluarganya muncul, dan apa kata sepuluh kamus klasik tentangnya. Lalu bentangkan seluruh keluarga itu di atas peta.
+**Jadhr (جذر, "akar")** adalah platform terbuka untuk membaca Al-Qur'an kata demi kata. Dalam bahasa Arab, sebagian besar kata tumbuh dari akar tiga atau empat huruf: dari *ر ح م* lahir *raḥmah* (rahmat), *raḥīm* (Maha Penyayang), *ar-Raḥmān*, *arḥām* (rahim-rahim), dan lainnya. Jadhr menampakkan keluarga tersembunyi ini. Sentuh kata mana pun di mushaf, maka Anda melihat akarnya, polanya, maknanya di ayat ini menurut sumber-sumber klasik, setiap tempat keluarganya muncul, dan apa kata sembilan belas kamus klasik tentangnya. Lalu bentangkan seluruh keluarga itu di atas peta.
 
 Bahasa pertama antarmuka adalah Arab, yang kedua Inggris. Semuanya berjalan tanpa akun, dan tidak ada data tentang Anda yang keluar dari peramban Anda.
 
@@ -56,11 +56,11 @@ Mushaf lengkap dengan khat Utsmani riwayat Hafs dari Kompleks Raja Fahd, dijaga 
 <table>
   <tr>
     <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="Halaman akar r-ḥ-m: 339 tempat, 313 ayat, 62 surah, 9 bentuk"></td>
-    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Akar ʿ-l-m di kamus dengan sepuluh kamusnya"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Akar ʿ-l-m di kamus dengan kamus-kamusnya"></td>
   </tr>
   <tr>
     <td valign="top"><b>Halaman akar.</b> Berapa kali akar itu muncul, di berapa ayat dan surah, makna asalnya menurut Ibnu Faris, keluarganya dikelompokkan menurut pola, dan konkordansi setiap tempatnya.</td>
-    <td valign="top"><b>Kamus.</b> 13.076 akar dalam sepuluh kamus klasik, dari <i>Kitab al-ʿAyn</i> karya al-Khalil hingga <i>Lisan al-ʿArab</i>, <i>Taj al-ʿArus</i>, dan <i>Lexicon</i> karya Lane, setiap entri seperti yang ditulis pengarangnya.</td>
+    <td valign="top"><b>Kamus.</b> 13.626 akar dalam sembilan belas kamus klasik, dari <i>Kitab al-ʿAyn</i> karya al-Khalil hingga <i>Lisan al-ʿArab</i>, <i>Taj al-ʿArus</i>, dan <i>Lexicon</i> karya Lane, setiap entri seperti yang ditulis pengarangnya.</td>
   </tr>
 </table>
 

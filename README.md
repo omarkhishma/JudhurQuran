@@ -35,7 +35,7 @@
 
 > **Status:** Jadhr is not online publicly yet. To hear when it opens, watch this repository (Watch → Custom → Releases). Until then you can [run it on your own machine](#run-it-yourself).
 
-**Jadhr (جذر, "root")** is an open platform for reading the Quran word by word. In Arabic, most words grow out of a root of three or four letters: *ر ح م* gives *raḥma* (mercy), *raḥīm* (merciful), *al-Raḥmān*, *arḥām* (wombs) and more. Jadhr makes that hidden family visible. Tap any word in the mushaf and you see its root, its pattern, its meaning in this verse from the classical sources, every other place its family appears, and what ten classical lexicons say about it. Then lay the whole family out on a map.
+**Jadhr (جذر, "root")** is an open platform for reading the Quran word by word. In Arabic, most words grow out of a root of three or four letters: *ر ح م* gives *raḥma* (mercy), *raḥīm* (merciful), *al-Raḥmān*, *arḥām* (wombs) and more. Jadhr makes that hidden family visible. Tap any word in the mushaf and you see its root, its pattern, its meaning in this verse from the classical sources, every other place its family appears, and what nineteen classical lexicons say about it. Then lay the whole family out on a map.
 
 Arabic is the first language of the interface, English the second. Everything works without an account, and nothing about you leaves your browser.
 
@@ -65,11 +65,11 @@ The full mushaf in the King Fahd Complex's Uthmanic Hafs script, kept exactly as
 <table>
   <tr>
     <td valign="top" width="50%"><img src=".github/assets/screens/en-root.webp" alt="The root r-ḥ-m page: 339 places, 313 verses, 62 sūras, 9 forms"></td>
-    <td valign="top" width="50%"><img src=".github/assets/screens/en-dictionary.webp" alt="The root ʿ-l-m in the dictionary with its ten lexicons"></td>
+    <td valign="top" width="50%"><img src=".github/assets/screens/en-dictionary.webp" alt="The root ʿ-l-m in the dictionary with its lexicons"></td>
   </tr>
   <tr>
     <td valign="top"><b>Root pages.</b> How many times the root occurs, in how many verses and sūras, its original meaning from Ibn Fāris, the family grouped by pattern, and a concordance of every place.</td>
-    <td valign="top"><b>The dictionary.</b> 13,076 roots across ten classical lexicons, from al-Khalīl's <i>al-ʿAyn</i> to <i>Lisān al-ʿArab</i>, <i>Tāj al-ʿArūs</i> and Lane's <i>Lexicon</i>, each article shown as its author wrote it.</td>
+    <td valign="top"><b>The dictionary.</b> 13,626 roots across nineteen classical lexicons, from al-Khalīl's <i>al-ʿAyn</i> to <i>Lisān al-ʿArab</i>, <i>Tāj al-ʿArūs</i> and Lane's <i>Lexicon</i>, each article shown as its author wrote it.</td>
   </tr>
 </table>
 

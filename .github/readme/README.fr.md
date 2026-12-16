@@ -26,7 +26,7 @@
 
 > **État :** Jadhr n'est pas encore en ligne publiquement. Pour savoir quand il ouvrira, suivez ce dépôt (Watch → Custom → Releases). D'ici là, vous pouvez [l'installer sur votre machine](#linstaller-soi-même).
 
-**Jadhr (جذر, « racine »)** est une plateforme ouverte pour lire le Coran mot à mot. En arabe, la plupart des mots naissent d'une racine de trois ou quatre lettres : de *ر ح م* viennent *raḥma* (miséricorde), *raḥīm* (miséricordieux), *al-Raḥmān*, *arḥām* (matrices) et d'autres encore. Jadhr rend cette famille cachée visible. Touchez n'importe quel mot du mushaf : vous voyez sa racine, son schème, son sens dans ce verset selon les sources classiques, chaque endroit où sa famille apparaît, et ce qu'en disent dix lexiques classiques. Puis disposez toute la famille sur une carte.
+**Jadhr (جذر, « racine »)** est une plateforme ouverte pour lire le Coran mot à mot. En arabe, la plupart des mots naissent d'une racine de trois ou quatre lettres : de *ر ح م* viennent *raḥma* (miséricorde), *raḥīm* (miséricordieux), *al-Raḥmān*, *arḥām* (matrices) et d'autres encore. Jadhr rend cette famille cachée visible. Touchez n'importe quel mot du mushaf : vous voyez sa racine, son schème, son sens dans ce verset selon les sources classiques, chaque endroit où sa famille apparaît, et ce qu'en disent dix-neuf lexiques classiques. Puis disposez toute la famille sur une carte.
 
 L'interface est d'abord en arabe, puis en anglais. Tout fonctionne sans compte, et rien de ce qui vous concerne ne quitte votre navigateur.
 
@@ -56,11 +56,11 @@ Le mushaf complet dans l'écriture uthmanie Hafs du Complexe du Roi Fahd, conser
 <table>
   <tr>
     <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="La page de la racine r-ḥ-m : 339 occurrences, 313 versets, 62 sourates, 9 formes"></td>
-    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="La racine ʿ-l-m dans le dictionnaire et ses dix lexiques"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="La racine ʿ-l-m dans le dictionnaire et ses lexiques"></td>
   </tr>
   <tr>
     <td valign="top"><b>Les pages de racine.</b> Combien de fois la racine apparaît, dans combien de versets et de sourates, son sens premier selon Ibn Fāris, la famille rangée par schème, et une concordance de chaque occurrence.</td>
-    <td valign="top"><b>Le dictionnaire.</b> 13 076 racines dans dix lexiques classiques, du <i>Kitāb al-ʿAyn</i> d'al-Khalīl au <i>Lisān al-ʿArab</i>, au <i>Tāj al-ʿArūs</i> et au <i>Lexicon</i> de Lane, chaque article tel que son auteur l'a écrit.</td>
+    <td valign="top"><b>Le dictionnaire.</b> 13 626 racines dans dix-neuf lexiques classiques, du <i>Kitāb al-ʿAyn</i> d'al-Khalīl au <i>Lisān al-ʿArab</i>, au <i>Tāj al-ʿArūs</i> et au <i>Lexicon</i> de Lane, chaque article tel que son auteur l'a écrit.</td>
   </tr>
 </table>
 

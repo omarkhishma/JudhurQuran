@@ -26,7 +26,7 @@
 
 > **Durum:** Jadhr henüz herkese açık olarak yayında değil. Ne zaman açılacağını öğrenmek için bu depoyu izleyin (Watch → Custom → Releases). O zamana kadar [kendi bilgisayarınızda çalıştırabilirsiniz](#kendiniz-çalıştırın).
 
-**Jadhr (جذر, "kök")**, Kur'an'ı kelime kelime okumak için açık bir platformdur. Arapçada kelimelerin çoğu üç ya da dört harfli bir kökten türer: *ر ح م* kökünden *raḥma* (rahmet), *raḥīm* (merhametli), *er-Raḥmān*, *erḥām* (rahimler) ve daha fazlası gelir. Jadhr bu gizli aileyi görünür kılar. Mushaftaki herhangi bir kelimeye dokunun: kökünü, kalıbını, klasik kaynaklara göre bu ayetteki anlamını, ailesinin geçtiği her yeri ve on klasik sözlüğün onun hakkında söylediklerini görürsünüz. Sonra bütün aileyi bir harita üzerine yerleştirin.
+**Jadhr (جذر, "kök")**, Kur'an'ı kelime kelime okumak için açık bir platformdur. Arapçada kelimelerin çoğu üç ya da dört harfli bir kökten türer: *ر ح م* kökünden *raḥma* (rahmet), *raḥīm* (merhametli), *er-Raḥmān*, *erḥām* (rahimler) ve daha fazlası gelir. Jadhr bu gizli aileyi görünür kılar. Mushaftaki herhangi bir kelimeye dokunun: kökünü, kalıbını, klasik kaynaklara göre bu ayetteki anlamını, ailesinin geçtiği her yeri ve on dokuz klasik sözlüğün onun hakkında söylediklerini görürsünüz. Sonra bütün aileyi bir harita üzerine yerleştirin.
 
 Arayüzün birinci dili Arapça, ikincisi İngilizcedir. Her şey hesap açmadan çalışır ve sizinle ilgili hiçbir şey tarayıcınızdan çıkmaz.
 
@@ -56,11 +56,11 @@ Kral Fahd Kur'an Basım Kompleksi'nin Osmanî Hafs hattıyla tam mushaf; yayıml
 <table>
   <tr>
     <td valign="top" width="50%"><img src="../assets/screens/en-root.webp" alt="r-ḥ-m kök sayfası: 339 yer, 313 ayet, 62 sure, 9 biçim"></td>
-    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Sözlükte ʿ-l-m kökü ve on sözlüğü"></td>
+    <td valign="top" width="50%"><img src="../assets/screens/en-dictionary.webp" alt="Sözlükte ʿ-l-m kökü ve sözlükleri"></td>
   </tr>
   <tr>
     <td valign="top"><b>Kök sayfaları.</b> Kökün kaç kez, kaç ayette ve surede geçtiği, İbn Fâris'e göre asıl anlamı, kalıplara göre sıralanmış ailesi ve her yerinin konkordansı.</td>
-    <td valign="top"><b>Sözlük.</b> On klasik sözlükte 13.076 kök: Halîl'in <i>Kitâbü'l-ʿAyn</i>'ından <i>Lisânü'l-ʿArab</i>'a, <i>Tâcü'l-ʿArûs</i>'a ve Lane'in <i>Lexicon</i>'una kadar; her madde müellifinin yazdığı gibi.</td>
+    <td valign="top"><b>Sözlük.</b> On dokuz klasik sözlükte 13.626 kök: Halîl'in <i>Kitâbü'l-ʿAyn</i>'ından <i>Lisânü'l-ʿArab</i>'a, <i>Tâcü'l-ʿArûs</i>'a ve Lane'in <i>Lexicon</i>'una kadar; her madde müellifinin yazdığı gibi.</td>
   </tr>
 </table>
 
