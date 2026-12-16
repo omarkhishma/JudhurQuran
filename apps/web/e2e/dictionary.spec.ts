@@ -58,7 +58,7 @@ test("a root outside the Quran: every lexicon's article, read whole, and leafing
   await expect(tabs).toHaveCount(api.works.length);
   // the longest article read whole from the dictionary's own address
   const long = api.works.flatMap((w) => w.articles.map((a) => ({ w, a }))).sort((x, y) => y.a.length - x.a.length)[0];
-  await tabs.filter({ hasText: long.w.title_ar }).click();
+  await page.locator(`[role="tab"][title="${long.w.title_ar}"]`).click();
   const answer = page.waitForResponse((r) => r.url().includes(`/api/v1/dictionary/entries/${long.a.id}`) && r.ok());
   const more = page.getByRole("tabpanel").getByRole("button", { name: "اقرأ المادة كاملة" }).first();
   if (await more.isVisible()) {
@@ -74,12 +74,15 @@ test("a Quranic root: the Quran as one layer, and one the lexica file elsewhere 
   const quran = (await (await page.request.get(`/api/v1/roots/${enc("علم")}`)).json()) as { occurrences: number };
   await page.goto(`/dictionary/${enc("علم")}`);
   await expect(page.getByText(`ورد في القرآن ${ar(quran.occurrences)} مرة`, { exact: false })).toBeVisible();
-  await expect(page.getByRole("tablist", { name: "المعاجم" }).getByRole("tab")).toHaveCount(9);
+  const dict = (await (await page.request.get(`/api/v1/dictionary/roots/${enc("علم")}`)).json()) as { works: unknown[] };
+  expect(dict.works.length).toBeGreaterThanOrEqual(18); // the design's nine, al-ʿUbāb aside, and the works of P11.1e
+  await expect(page.getByRole("tablist", { name: "المعاجم" }).getByRole("tab")).toHaveCount(dict.works.length);
   await expect(page.getByRole("link", { name: "صفحة الجذر في القرآن" })).toHaveAttribute("href", `/roots/${enc("علم")}`);
-  await page.goto(`/dictionary/${enc("زلزل")}`);
+  // the one Quranic root no lexicon gives an article of its own (P11.1e: زلزل has one now, in al-Muḥkam and others)
+  await page.goto(`/dictionary/${enc("صرصر")}`);
   await expect(page.getByText("لا يفرد أصحاب المعاجم لهذا الجذر مادة", { exact: false })).toBeVisible();
-  await page.getByRole("link", { name: "زلل" }).click();
-  await expect(page).toHaveURL(new RegExp(`/dictionary/${enc("زلل")}$`));
+  await page.getByRole("region", { name: "المعاجم" }).getByRole("link", { name: "صرر" }).click();
+  await expect(page).toHaveURL(new RegExp(`/dictionary/${enc("صرر")}$`));
   // a spelling a reader typed goes to its root's one address
   await page.goto(`/dictionary/${enc("سما")}`);
   await expect(page).toHaveURL(new RegExp(`/dictionary/${enc("سمو")}$`));
@@ -108,4 +111,35 @@ test("the Quran's pages lead to the dictionary: a root's page and a word's dicti
   await page.goto("/quran/20?w=ilm&at=20:114:17");
   const lex = page.locator('[data-section="lexica"]').first();
   await expect(lex.getByRole("link", { name: "افتحه في المعجم" })).toHaveAttribute("href", `/dictionary/${enc("علم")}`);
+});
+
+test("a Quranic root's page: the gharīb works' glosses on its words, verse by verse (P11.1e)", async ({ page }) => {
+  type G = { id: string; title_ar: string; total: number; glosses: { surah: number; ayah: number; gloss: string }[] };
+  const api = (await (await page.request.get(`/api/v1/dictionary/roots/${enc("رحم")}`)).json()) as { gharib: G[] };
+  const ids = api.gharib.map((w) => w.id);
+  // in the order their authors died, each in the mushaf's order
+  expect(ids).toEqual(["ibn-qutaybah-gharib", "sijistani-gharib", "ibn-haim-tibyan"]);
+  for (const w of api.gharib) {
+    const order = w.glosses.map((g) => g.surah * 1000 + g.ayah);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  }
+  await page.goto(`/dictionary/${enc("رحم")}`);
+  const section = page.getByRole("region", { name: "في كتب غريب القرآن" });
+  await expect(section).toBeVisible();
+  for (const w of api.gharib) await expect(section.getByRole("heading", { name: w.title_ar, level: 3, exact: true })).toBeVisible();
+  // the first gloss of the first work, verbatim, opening its verse in the reader
+  const first = api.gharib[0].glosses[0];
+  const card = section.getByRole("article").first();
+  await expect(card.getByRole("link").first()).toHaveAttribute("href", `/quran/${first.surah}/${first.ayah}`);
+  const more = card.getByRole("button", { name: /^عرض المواضع كلها/ });
+  if (api.gharib[0].glosses.length > 5) {
+    await expect(card.getByRole("listitem")).toHaveCount(5);
+    await more.click();
+    await expect(card.getByRole("listitem")).toHaveCount(api.gharib[0].glosses.length);
+    await expect(card.getByRole("button", { name: "عرض أقل" })).toHaveAttribute("aria-expanded", "true");
+  }
+  expect((await new AxeBuilder({ page }).include("main").analyze()).violations.map((v) => v.id)).toEqual([]);
+  // the gharīb works are listed apart on the dictionary's index
+  await page.goto("/dictionary");
+  await expect(page.getByRole("heading", { name: "كتب غريب القرآن" })).toBeVisible();
 });

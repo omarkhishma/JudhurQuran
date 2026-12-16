@@ -30,8 +30,9 @@ export default async function DictionaryPage({ params }: PageProps<"/[locale]/di
   setRequestLocale(locale);
   const t = await getTranslations("dictionary");
   const [c, works] = await Promise.all([counts(), api<{ data: (LexiconWork & { kind: string })[] }>("/lexicon/works")]);
-  // the lexica (the gharīb works gloss the Quran's words, not roots)
+  // the lexica, and apart the gharīb works, which gloss the Quran's words where they occur, not roots
   const lexica = works.data.filter((w) => w.kind !== "gharib");
+  const gharib = works.data.filter((w) => w.kind === "gharib");
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-10">
       <JsonLd data={breadcrumbs(locale, [[locale === "ar" ? "الرئيسية" : "Home", "/"], [t("title"), "/dictionary"]])} />
@@ -68,6 +69,24 @@ export default async function DictionaryPage({ params }: PageProps<"/[locale]/di
             </li>
           ))}
         </ol>
+        {gharib.length > 0 && (
+          <>
+            <h3 id="gharib-h" className="mb-1 mt-6 text-[15px] font-semibold">{t("gharibWorksTitle")}</h3>
+            <p className="mb-3 max-w-[70ch] text-[13.5px] leading-relaxed text-t2">{t("gharibWorksLead")}</p>
+            <ol className="flex flex-col divide-y divide-line rounded-xl border border-line bg-card" aria-labelledby="gharib-h">
+              {gharib.map((w) => (
+                <li key={w.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-2.5">
+                  <span className="ar-classical text-[17px]" lang="ar">
+                    {locale === "ar" ? w.title_ar : w.title_en}
+                  </span>
+                  <span className="text-[12.5px] text-t3">
+                    {locale === "ar" ? `${w.author_ar}${w.death_hijri ? ` (ت ${formatNumber(w.death_hijri, locale)}هـ)` : ""}` : `${w.author_en}${w.death_ce ? ` (d. ${w.death_ce})` : ""}`}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         <p className="mt-2 text-[12.5px] text-t3">
           {t("displayOnly")} <Link href="/sources" className="underline underline-offset-2">{t("sources")}</Link>
         </p>

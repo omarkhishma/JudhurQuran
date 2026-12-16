@@ -173,6 +173,7 @@ def root(conn: Connection, raw: str, excerpt: int = 700) -> dict[str, Any] | Non
         if r["quran_root"]
         else None
     )
+    gharib = quran_gharib(conn, r["quran_root"]) if r["quran_root"] else []
     filed = (
         one(conn, f"select {_ROOT_COLS} from content.dict_roots where key = :k", {"k": r["filed_under"]})
         if r["filed_under"]
@@ -197,8 +198,76 @@ def root(conn: Connection, raw: str, excerpt: int = 700) -> dict[str, Any] | Non
         "works": list(works.values()),
         "candidates": candidates,
         "quran": quran,
+        "gharib": gharib,
         "filed_under": filed,
     }
+
+
+GHARIB_PER_WORK = 300
+
+
+def quran_gharib(conn: Connection, quran_root: str) -> list[dict[str, Any]]:
+    """The Quran gharīb works on a root (P11.1e): each work's glosses on the root's words, as the work prints them,
+    in the mushaf's order — a gloss belongs here when a word it is aligned to carries the root. Display-only, each
+    work with its credit; ``total`` counts them all when a work has more than are listed."""
+    gl = rows(
+        conn,
+        """with locs as (
+               select array_agg(x.location) as l from content.words x
+               join content.roots r on r.id = x.root_id where r.key = :k
+           ), hits as (
+               select g.*, count(*) over (partition by g.work_id) as total,
+                      row_number() over (partition by g.work_id order by g.surah, g.ayah, g.id) as n
+               from content.gharib_glosses g, locs where g.word_locations && locs.l
+           )
+           select h.id, h.work_id, h.surah, h.ayah, h.phrase, h.gloss, h.page_ref, h.word_locations, h.total,
+                  s.name_ar as surah_ar, s.name_translit as surah_translit,
+                  w.title_ar, w.title_en, w.author_ar, w.author_en, w.death_hijri, w.death_ce, w.edition_note,
+                  w.source_url, w.license, w.attribution_ar, w.attribution_en, w.redistributable
+           from hits h join content.lexicon_works w on w.id = h.work_id join content.surahs s on s.number = h.surah
+           where h.n <= :cap order by w.sort_order, h.surah, h.ayah, h.id""",
+        {"k": quran_root, "cap": GHARIB_PER_WORK},
+    )
+    works: dict[str, dict[str, Any]] = {}
+    for g in gl:
+        w = works.setdefault(
+            g["work_id"],
+            {"id": g["work_id"], "total": g["total"], "glosses": []}
+            | {
+                k: g[k]
+                for k in (
+                    "title_ar",
+                    "title_en",
+                    "author_ar",
+                    "author_en",
+                    "death_hijri",
+                    "death_ce",
+                    "edition_note",
+                    "source_url",
+                    "license",
+                    "attribution_ar",
+                    "attribution_en",
+                    "redistributable",
+                )
+            },
+        )
+        w["glosses"].append(
+            {
+                k: g[k]
+                for k in (
+                    "id",
+                    "surah",
+                    "ayah",
+                    "surah_ar",
+                    "surah_translit",
+                    "phrase",
+                    "gloss",
+                    "page_ref",
+                    "word_locations",
+                )
+            }
+        )
+    return list(works.values())
 
 
 def entry(conn: Connection, key: int | str) -> dict[str, Any] | None:

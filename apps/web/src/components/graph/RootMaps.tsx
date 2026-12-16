@@ -43,7 +43,7 @@ export function RootMaps({ rootKey, spaced }: { rootKey: string; spaced: string 
       ) : (
         <p className="text-[13px] text-t2">
           {t("rootMapsNone")}{" "}
-          <Link href={`/graph/root/${enc}`} className="text-ring hover:underline">{t("rootMapsDraw", { root: spaced })}</Link>
+          <Link href={`/graph/root/${enc}`} className="text-ring underline underline-offset-2">{t("rootMapsDraw", { root: spaced })}</Link>
         </p>
       )}
     </section>

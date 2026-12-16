@@ -17,11 +17,31 @@ export type DictRootRow = {
 export type DictRule = "quran" | "as-written" | "alif-hamza" | "alif-weak" | "two-letter-doubled" | "two-letter-weak" | "ambiguous" | "unresolved";
 export type DictArticle = { id: number; uri: string; headword: string; rule: DictRule; candidates: string[] | null; page_ref: string | null; excerpt: string; length: number };
 export type DictWork = LexiconWork & { kind: string; articles: DictArticle[] };
+/** A Quran gharīb work's glosses on a root's words (P11.1e), in the mushaf's order. */
+export type DictGharibWork = {
+  id: string;
+  title_ar: string;
+  title_en: string;
+  author_ar: string;
+  author_en: string;
+  death_hijri: number | null;
+  death_ce: number | null;
+  edition_note: string;
+  source_url: string;
+  license: string;
+  attribution_ar: string;
+  attribution_en: string;
+  redistributable: boolean;
+  total: number;
+  glosses: { id: number; surah: number; ayah: number; surah_ar: string; surah_translit: string; phrase: string; gloss: string; page_ref: string | null; word_locations: string[] }[];
+};
 export type DictRoot = Omit<DictRootRow, "filed_under"> & {
   spaced: string;
   works: DictWork[];
   candidates: { key: string; display: string; articles: number }[];
   quran: { key: string; spaced: string; translit: string; occurrences: number; verse_count: number; surah_count: number; lemma_count: number; gist_ar: string | null } | null;
+  /** absent from a payload cached before P11.1e */
+  gharib?: DictGharibWork[];
   filed_under: DictRootRow | null;
   prev: { key: string; display: string } | null;
   next: { key: string; display: string } | null;

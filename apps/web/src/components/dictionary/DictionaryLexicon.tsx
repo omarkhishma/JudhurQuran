@@ -7,6 +7,7 @@ import { LexiconArticle } from "@/components/lexicon/LexiconArticle";
 import { MarksToggle } from "@/components/ui/MarksToggle";
 import { Link } from "@/i18n/navigation";
 import { articleHref, dictHref, type DictArticle, type DictRoot } from "@/lib/dictionary";
+import { DICT_SHORT } from "@/lib/lexica";
 import { formatNumber } from "@/lib/format";
 
 /** A root's articles in every lexicon (P11.1): one tab per lexicon, in the order their authors died; each article
@@ -72,18 +73,27 @@ export function DictionaryLexicon({ root }: { root: DictRoot }) {
   };
   return (
     <div className="card overflow-hidden p-0">
-      <div className="flex flex-wrap gap-1.5 border-b border-line p-3" role="tablist" aria-label={t("inLexicons")}>
-        {root.works.map((w) => (
-          <button key={w.id} type="button" role="tab" aria-selected={w.id === work.id} className={"chip min-h-[36px] " + (w.id === work.id ? "is-on" : "")} onClick={() => setActive(w.id)}>
-            <span className={w.lang === "ar" ? "ar-classical text-[15px]" : "text-[13px]"} lang={w.lang}>
-              {locale === "ar" || w.lang === "ar" ? w.title_ar : w.title_en}
-            </span>
-          </button>
-        ))}
+      {/* one row that scrolls on a phone, wrapped on a wide screen; each tab the lexicon's short name, its full title
+          (and the author) above the open article */}
+      <div className="flex gap-1.5 overflow-x-auto border-b border-line p-3 md:flex-wrap md:overflow-visible" role="tablist" aria-label={t("inLexicons")}>
+        {root.works.map((w) => {
+          const short = DICT_SHORT[w.id];
+          const ar = locale === "ar" || w.lang === "ar";
+          return (
+            <button key={w.id} type="button" role="tab" aria-selected={w.id === work.id} title={ar ? w.title_ar : w.title_en} className={"chip min-h-[40px] shrink-0 whitespace-nowrap " + (w.id === work.id ? "is-on" : "")} onClick={() => setActive(w.id)}>
+              <span className={ar ? "ar-classical text-[15px]" : "text-[13px]"} lang={ar ? "ar" : "en"}>
+                {short ? (ar ? short.ar : short.en) : ar ? w.title_ar : w.title_en}
+              </span>
+            </button>
+          );
+        })}
       </div>
       <div className="space-y-5 p-4 md:p-5" role="tabpanel">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-[12.5px] text-t3">
+            <span className={"me-1.5 text-t2 " + (locale === "ar" || work.lang === "ar" ? "ar-classical text-[15px]" : "")} lang={locale === "ar" || work.lang === "ar" ? "ar" : "en"}>
+              {locale === "ar" || work.lang === "ar" ? work.title_ar : work.title_en}
+            </span>
             {locale === "ar" ? (work.death_hijri ? `${work.author_ar} (ت ${formatNumber(work.death_hijri, locale)}هـ)` : work.author_ar) : `${work.author_en}${work.death_ce ? ` (d. ${work.death_ce} CE)` : ""}`}
           </p>
           {/* the articles' vowel marks shown or hidden (D7) */}

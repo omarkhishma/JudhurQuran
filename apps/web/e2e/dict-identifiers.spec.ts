@@ -16,7 +16,8 @@ test("an article's identifier is its address: the root's page opens at it, on it
   const art = work.articles[0];
   expect(art.uri.startsWith(`dict:${work.id}:`)).toBe(true);
   await page.goto(`/dictionary/${encodeURIComponent(root.key)}#${encodeURIComponent(art.uri)}`);
-  await expect(page.getByRole("tab", { name: work.title_ar })).toHaveAttribute("aria-selected", "true");
+  // the tab shows the lexicon's short name; its full title is the tab's title (P11.1e)
+  await expect(page.locator(`[role="tab"][title="${work.title_ar}"]`)).toHaveAttribute("aria-selected", "true");
   const target = page.locator(".dict-anchor.is-target");
   await expect(target).toHaveCount(1);
   await expect(target).toHaveAttribute("id", art.uri);

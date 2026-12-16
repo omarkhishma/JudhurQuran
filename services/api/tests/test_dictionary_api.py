@@ -37,14 +37,25 @@ def test_the_letters_and_the_roots_beyond_the_quran() -> None:
 
 def test_a_root_with_every_lexicon_in_the_scholars_order() -> None:
     ilm = _get(f"/roots/{quote('علم')}")
+    # in the order their authors died (P11.1e added Mujmal, al-Muḥkam, the Asās, al-Nihāya, Mukhtār, Tuḥfat al-arīb,
+    # ʿUmdat al-ḥuffāẓ, al-Miṣbāḥ and the Baṣāʾir)
     assert [w["id"] for w in ilm["works"]] == [
         "ayn",
         "tahdhib",
         "sihah",
         "maqayis",
+        "mujmal",
+        "muhkam",
         "mufradat",
+        "asas",
+        "nihaya",
+        "mukhtar",
         "lisan",
+        "tuhfa",
+        "umda",
+        "misbah",
         "qamus",
+        "basair",
         "taj",
         "lane",
     ]
@@ -70,9 +81,9 @@ def test_what_a_reader_types_reaches_its_root() -> None:
     ):
         assert _get(f"/roots/{quote(typed)}")["key"] == key, typed
     assert client.get(f"{BASE}/roots/{quote('xyz')}").status_code == 404
-    # a Quranic root the lexica file elsewhere says where
-    z = _get(f"/roots/{quote('زلزل')}")
-    assert z["articles"] == 0 and z["filed_under"]["key"] == "زلل" and z["quran"]["key"] == "زلزل"
+    # a Quranic root the lexica file elsewhere says where (the one left since P11.1e gave زلزل its articles)
+    z = _get(f"/roots/{quote('صرصر')}")
+    assert z["articles"] == 0 and z["filed_under"]["key"] == "صرر" and z["quran"]["key"] == "صرصر"
 
 
 def test_an_unsettled_heading_names_its_candidates() -> None:
@@ -80,3 +91,23 @@ def test_an_unsettled_heading_names_its_candidates() -> None:
     rules = {a["rule"] for w in page["works"] for a in w["articles"]}
     assert "ambiguous" in rules
     assert {c["key"] for c in page["candidates"]} >= {"سير", "سور"}
+
+
+def test_a_quranic_root_carries_the_gharib_works_glosses_on_its_words() -> None:
+    """P11.1e: each Quran gharīb work's glosses on the root's words, verbatim, in the mushaf's order, each at a word
+    that carries the root; a root outside the Quran has none."""
+    ilm = _get(f"/roots/{quote('علم')}")
+    works = ilm["gharib"]
+    assert [w["id"] for w in works] == ["ibn-qutaybah-gharib", "sijistani-gharib", "ibn-haim-tibyan"]
+    for w in works:
+        assert w["attribution_ar"] and w["license"] and w["total"] == len(w["glosses"])
+        order = [(g["surah"], g["ayah"], g["id"]) for g in w["glosses"]]
+        assert order == sorted(order)
+        for g in w["glosses"]:
+            assert g["gloss"] and g["surah_ar"] and g["word_locations"]
+            roots = {
+                (client.get(f"/api/v1/words/{loc}").json().get("root") or {}).get("key")
+                for loc in g["word_locations"][:3]
+            }
+            assert "علم" in roots or len(g["word_locations"]) > 3, (w["id"], g["id"])
+    assert _get(f"/roots/{quote('قبعثر')}")["gharib"] == []

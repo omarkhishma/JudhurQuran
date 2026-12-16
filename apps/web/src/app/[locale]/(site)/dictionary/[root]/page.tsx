@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { permanentRedirect } from "next/navigation";
+import { DictionaryGharib } from "@/components/dictionary/DictionaryGharib";
 import { DictionaryLexicon } from "@/components/dictionary/DictionaryLexicon";
 import { RootMaps } from "@/components/graph/RootMaps";
 import { RootInTexts } from "@/components/rootlife/RootInTexts";
@@ -108,6 +109,9 @@ export default async function DictionaryRootPage({ params }: PageProps<"/[locale
           <DictionaryLexicon root={r} />
         </section>
       )}
+
+      {/* the Quran gharīb works on the root's words, verse by verse (P11.1e) */}
+      {r.gharib && r.gharib.length > 0 && <DictionaryGharib works={r.gharib} />}
 
       {inTexts && <RootInTexts data={inTexts} />}
       {/* the readers' published maps holding it, when it is the Quran's: maps are drawn from the Quran's roots (B60) */}
