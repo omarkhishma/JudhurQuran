@@ -65,7 +65,7 @@ works:
     source: shamela4-tafsir
     format: shamela4-verse-blocks
     file: shamela4-tafsir/5891/pages.jsonl
-    version: المكتبة الشاملة ٢١٨٢١ — Shamela 4 dataset 07554bee
+    version: Shamela 21821 (Shamela4_Full_DB 07554bee)
     # keyed by the blocks of verses the author quotes whole before his commentary on them (tafsir_shamela.verse_blocks)
     edition_ar: ط. دار الكتب العلمية، بيروت، الأولى ١٤١٥هـ/١٩٩٤م، تحقيق عادل أحمد عبد الموجود وعلي محمد معوض وأحمد محمد صيرة وأحمد عبد الغني الجمل وعبد الرحمن عويس — نص المؤلف دون حواشي المحققين ومقدمتهم
     edition_en: Dar al-Kutub al-ʿIlmiyya, Beirut, 1st ed. 1994, ed. ʿĀdil ʿAbd al-Mawjūd, ʿAlī Muʿawwaḍ, Aḥmad Ṣīra, Aḥmad al-Jamal and ʿAbd al-Raḥmān ʿUways — the author's text, without the editors' notes and introduction
@@ -166,7 +166,7 @@ works:
     source: shamela4-tafsir
     format: shamela4-cited-verses
     file: shamela4-tafsir/3237/pages.jsonl
-    version: المكتبة الشاملة ٩٠٧٧ — Shamela 4 dataset 07554bee
+    version: Shamela 9077 (Shamela4_Full_DB 07554bee)
     # a book of rules, tied to each verse it quotes with the edition's reference (tafsir_shamela.cited_verses)
     keyed_by: citation
     edition_ar: ط. مكتبة الرشد، الرياض، الأولى ١٤٢٠هـ/١٩٩٩م (وطُبع أول مرة في حياة المؤلف بمطبعة أنصار السنة سنة ١٣٦٦هـ) — نص المؤلف دون حواشي الطبعة
