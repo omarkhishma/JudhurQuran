@@ -154,6 +154,66 @@ works:
     # they are the editor's work, not the author's, and are stripped at build (D22, PLAN P1.8).
     strip_apparatus: true
 
+  - id: ibn-ashur
+    kind: tafsir
+    lang: ar
+    level: detailed
+    title_ar: التحرير والتنوير
+    title_en: al-Tahrir wa-l-Tanwir (Ibn ʿAshur)
+    short_ar: ابن عاشور
+    short_en: Ibn ʿĀshūr
+    author_ar: الشيخ محمد الطاهر ابن عاشور (ت ١٣٩٣هـ)
+    author_en: Muḥammad al-Ṭāhir ibn ʿĀshūr (d. 1393 AH / 1973 CE)
+    source: quranpedia-tafsir
+    format: quranpedia-dump
+    file: quranpedia-tafsir/tafsir-book-184.json.gz
+    version: Quranpedia dump 184 (2026-12-12)
+    # keyed by the edition's heading over each run of verses (tafsir_more.quranpedia); the print's notes sit under a
+    # rule at the page's foot, the notes of the digital edition's preparer in a block of their own and are left out
+    print_notes: rule
+    edition_ar: ط. الدار التونسية للنشر، تونس، ١٤٠٤هـ/١٩٨٤م — نص المؤلف وحواشيه، دون مقدماته العشر ودون ما زاده معدّ النسخة الرقمية
+    edition_en: al-Dār al-Tūnisiyya li-l-Nashr, Tunis, 1984 — the author's text and notes, without his ten introductions and without what the digital edition's preparer added
+
+  - id: zilal
+    kind: tafsir
+    lang: ar
+    level: detailed
+    title_ar: في ظلال القرآن
+    title_en: Fi Zilal al-Quran (Sayyid Qutb)
+    short_ar: الظلال
+    short_en: Fī ẓilāl
+    author_ar: سيد قطب (ت ١٣٨٦هـ)
+    author_en: Sayyid Quṭb (d. 1386 AH / 1966 CE)
+    source: zilal-github
+    format: zilal-segments
+    file: zilal-github/zilal.json.gz
+    version: quran-tafsir-data 9d08c8de (zilal 2026-10-28)
+    # keyed by the book's own lessons, each over its run of verses; a sūra's introduction opens its first lesson
+    edition_ar: ط. دار الشروق، القاهرة — عن النسخة الرقمية لمكتبة رافد
+    edition_en: Dār al-Shurūq, Cairo — from the Rafed library's digital copy
+
+  - id: darwaza
+    kind: tafsir
+    lang: ar
+    level: detailed
+    title_ar: التفسير الحديث
+    title_en: al-Tafsir al-Hadith (Darwaza)
+    short_ar: دروزة
+    short_en: Darwaza
+    author_ar: محمد عزة دروزة (ت ١٤٠٤هـ)
+    author_en: Muḥammad ʿIzzat Darwaza (d. 1404 AH / 1984 CE)
+    source: quranpedia-tafsir
+    format: quranpedia-dump
+    file: quranpedia-tafsir/tafsir-book-330.json.gz
+    version: Quranpedia dump 330 (2026-12-12)
+    # read in its printed order (the order of revelation) and keyed by the edition's headings; the print's notes are
+    # the page's note block
+    print_notes: div
+    edition_ar: الطبعة الثانية المنقحة عن نسخة المؤلف، دار الغرب الإسلامي، بيروت، ٢٠٠٠م (والأولى في حياته بالقاهرة) — نص المؤلف وحواشيه، دون مقدمته العامة
+    edition_en: The second edition, revised from the author's copy, Dār al-Gharb al-Islāmī, Beirut, 2000 (the first in his lifetime, Cairo) — the author's text and notes, without his general introduction
+    scope_ar: رتّب دروزة تفسيره على ترتيب نزول السور، فإذا ذكر السورة السابقة فهي السابقة نزولًا.
+    scope_en: Darwaza ordered his commentary by the order in which the sūras were revealed; where he speaks of the previous sūra, he means the one revealed before.
+
   - id: saadi-qawaid
     kind: tafsir
     lang: ar
@@ -173,6 +233,26 @@ works:
     edition_en: Maktabat al-Rushd, Riyadh, 1st ed. 1999 (first printed in the author's lifetime, Matbaʿat Ansar al-Sunna, 1366 AH) — the author's text, without the edition's notes
     scope_ar: كتاب قواعد في فهم القرآن، لا تفسير مرتب على الآيات؛ فتحت الآية القاعدةُ التي استشهد السعدي فيها بها.
     scope_en: A book of rules for understanding the Quran, not a verse-by-verse commentary; under a verse is the rule in which al-Saʿdī quotes it.
+
+  - id: daqaiq
+    kind: tafsir
+    lang: ar
+    title_ar: دقائق التفسير الجامع لتفسير ابن تيمية
+    title_en: Daqaʾiq al-Tafsir (Ibn Taymiyya)
+    short_ar: ابن تيمية
+    short_en: Ibn Taymiyya
+    author_ar: شيخ الإسلام أحمد بن عبد الحليم ابن تيمية (ت ٧٢٨هـ)، جمع د. محمد السيد الجليند
+    author_en: Aḥmad ibn ʿAbd al-Ḥalīm ibn Taymiyya (d. 728 AH / 1328 CE), compiled by Muḥammad al-Sayyid al-Julaynid
+    source: openiti-tafsir
+    format: openiti-citations
+    file: openiti-tafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+    version: OpenITI 2025.1.9 (Shamela 5487)
+    # a compilation from Ibn Taymiyya's books, tied to each verse its sections quote (tafsir_more.openiti_citations)
+    keyed_by: citation
+    edition_ar: ط. مؤسسة علوم القرآن، دمشق، الثانية ١٤٠٤هـ، جمع وتحقيق د. محمد السيد الجليند
+    edition_en: Muʾassasat ʿUlūm al-Qurʾān, Damascus, 2nd ed. 1404 AH, compiled and edited by Muḥammad al-Sayyid al-Julaynid
+    scope_ar: مختارات من كلام ابن تيمية في التفسير جمعها محققه من كتبه، لا تفسير مرتب على الآيات، ولا يضم النص الرقمي إلا أجزاء من المجلدات الثلاثة الأولى من ستة؛ فتحت الآية الفصلُ الذي استشهد بها فيه.
+    scope_en: Ibn Taymiyya's words on the Quran, gathered from his books by the editor — not a verse-by-verse commentary, and the digital text holds only parts of the first three of its six volumes; under a verse is the section that quotes it.
 
   - id: saheeh
     kind: translation

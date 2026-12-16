@@ -215,6 +215,69 @@ sources:
       - path: shamela4-tafsir/3237/book_metadata.json
         sha256: e6d513d3267a82cce9230b94742cea4874bf9efe8b52051390e1ac895cbc7cab
 
+  - id: quranpedia-tafsir
+    role_ar: "النص الرقمي لتفسيري ابن عاشور ودروزة"
+    license_ar: "تبيح الموسوعة القرآنية استعمال رقمنتها في التطبيقات والمواقع، وتنص على أن الأعمال المعاصرة تبقى ملكًا لأصحابها وناشريها؛ وقد قرر المالك عرض التفسيرين مع بقاء حقوق مؤلفيهما (ابن عاشور فيما طُبع بعد وفاته، ودروزة) — عرض فقط، دون مقدماتهما"
+    kind: tafsir
+    role: digital text of Ibn ʿĀshūr's al-Taḥrīr wa-l-tanwīr and Darwaza's al-Tafsīr al-ḥadīth, display only
+    title_ar: الموسوعة القرآنية (Quranpedia) — ملفات التفاسير المرتبة على الآيات
+    title_en: Quranpedia — verse-keyed tafsir dumps
+    version: "dumps 2026-12-12"
+    url: https://api.quranpedia.net/dumps/manifest.json
+    license: "Quranpedia's data licence (2026-12-12) lets apps and websites use its digitisation and says contemporary works remain their authors' and publishers' property; both works are shown by the owner's decision of 2026-12-16 with those rights standing (Ibn ʿĀshūr's parts first printed after his death; Darwaza) — display only (research 29)."
+    license_url: https://api.quranpedia.net/dumps/LICENSE.md
+    attribution_ar: مصدر النص الرقمي — الموسوعة القرآنية (quranpedia.net)
+    attribution_en: Digital text source — Quranpedia (quranpedia.net)
+    files:
+      - path: quranpedia-tafsir/tafsir-book-184.json.gz
+        sha256: 5aaa1c21da452c35ee8c01935b8e9995db59e77f200a04a02dbdc8d4afec62a2
+      - path: quranpedia-tafsir/tafsir-book-330.json.gz
+        sha256: 9bde88461eb0beb8fcb61daa52390e51eebce22d165a66462c3215cf48d03de6
+      - path: quranpedia-tafsir/manifest.json
+        sha256: da409e7e3dce92338e449e59c01338bd158276226983615350982583078617d6
+      - path: quranpedia-tafsir/LICENSE.md
+        sha256: 014a94a56b94de4ecb0814bb947fba4d638fcd234874f7c9afffe2dea9f5f437
+
+  - id: zilal-github
+    role_ar: "النص الرقمي لكتاب في ظلال القرآن مقسمًا على دروسه"
+    license_ar: "مستودع لا ترخيص له ينقل نسخة مكتبة رافد (وحقوق موقعها محفوظة) عن طبعة دار الشروق؛ وقد قرر المالك عرضه — عرض فقط"
+    kind: tafsir
+    role: digital text of Sayyid Quṭb's Fī ẓilāl al-Qurʾān, segmented by its lessons, display only
+    title_ar: مستودع quran-tafsir-data (في ظلال القرآن عن مكتبة رافد)
+    title_en: quran-tafsir-data repository (Fī ẓilāl from the Rafed library)
+    version: "commit 9d08c8de6446f732af21ba4a1a5e7fecf85472f0 (zilal 2026-10-28)"
+    url: https://github.com/mohamed-yahia-mahmoud/quran-tafsir-data/tree/9d08c8de6446f732af21ba4a1a5e7fecf85472f0
+    license: "None given: the repository has no licence, and the text is the Rafed library's export of the Dār al-Shurūq edition (rafed.net: «Copyright © 1998-2024 rafed.net»). Shown by the owner's decision of 2026-12-16 — display only (research 29)."
+    license_url: https://books.rafed.net/view/3878
+    attribution_ar: مصدر النص الرقمي — مكتبة رافد (rafed.net)، بتقسيم مستودع quran-tafsir-data
+    attribution_en: Digital text source — the Rafed library (rafed.net), as segmented by the quran-tafsir-data repository
+    files:
+      - path: zilal-github/zilal.json.gz
+        sha256: 6dac1de61255519ee5480d2888fd2f392389fb88ce7f8fc8deee9f614313fd21
+      - path: zilal-github/manifest.json
+        sha256: a0bb2d41bba81219e48c14959dccc0f87c0492ac0e22b64ab91b8e4031372d85
+      - path: zilal-github/README.md
+        sha256: 26760a786cf68a17836ff7359f7839c4989c25a7085269175f9172f985991560
+
+  - id: openiti-tafsir
+    role_ar: "النص الرقمي لدقائق التفسير لابن تيمية"
+    license_ar: "النص الرقمي من مدونة OpenITI، إصدار 2025.1.9، برخصة المشاع الإبداعي — نسب المصنف، غير تجاري، المشاركة بالمثل 4.0؛ وابن تيمية في الملك العام، والجمع والترتيب للمحقق، وقد قرر المالك عرضه — عرض فقط"
+    kind: tafsir
+    role: digital text of Daqāʾiq al-tafsīr (Ibn Taymiyya, compiled by al-Julaynid), display only
+    title_ar: مدونة OpenITI — دقائق التفسير (عن المكتبة الشاملة ٥٤٨٧)
+    title_en: OpenITI corpus — Daqāʾiq al-tafsīr (from al-Maktaba al-Shamila 5487)
+    version: OpenITI release 2025.1.9 (DOI 10.5281/zenodo.17767721)
+    url: https://github.com/OpenITI/RELEASE/tree/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir
+    license: "CC BY-NC-SA 4.0 (OpenITI's digital text); Ibn Taymiyya d. 728 AH; the selection and arrangement are the compiler's, al-Julaynid's — shown by the owner's decision of 2026-12-16, display only (research 29)."
+    license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+    attribution_ar: "النص الرقمي من مدونة OpenITI، إصدار 2025.1.9، برخصة CC BY-NC-SA 4.0."
+    attribution_en: "Digital text from the OpenITI corpus, release 2025.1.9, CC BY-NC-SA 4.0."
+    files:
+      - path: openiti-tafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+        sha256: 24e4fd3a8930a3779ba877f616f196a267888c8ced83e0c6c9ccfbe4b445a34b
+      - path: openiti-tafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1.yml
+        sha256: 5f03f1482588a136275f280e0367898a9573cd8bfa1f55f382b9507c46cb8f55
+
   - id: everyayah
     role_ar: "التلاوات: ملف صوتي لكل آية يُبث من موقع EveryAyah"
     license_ar: "رخصة المشاع الإبداعي: نسب المصنف، غير تجاري ٢٫٥ كندا (تُعرف من نسخة مؤرشفة سنة ٢٠١٢ لصفحة الترخيص)؛ ويطلب الموقع رابطًا إليه. وتذكر وسوم بعض الملفات أصولًا أخرى (مثل QuranicAudio.com للسديس، وشروطه للاستعمال الشخصي)"

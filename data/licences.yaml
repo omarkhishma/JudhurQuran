@@ -1961,6 +1961,240 @@ licences:
   notes:
   - 'Author d. 1376 AH / 1956 CE; the book was finished on 6 Shawwal 1365 (his colophon, in the text) and first printed in his lifetime at Matba''at Ansar al-Sunna, 1366 AH (alukah.net, «من روائع الإمام السعدي», read in a browser on 2026-12-16: «القواعد الحسان لتفسير القرآن، طبعها في مطبعة أنصار السنة عام 1366، ووزع مجانًا» — the site refuses automated requests, so it is not among the pages re-checked). Public domain under life + 50 (Saudi Arabia, Egypt) since 2007; in life + 70 countries from 2027-01-01 — the same standing as his Taysir (saadi).'
   - 'The Rushd edition names no editor; its 22 notes (quotations of later scholars) are a field of their own in the dataset and are left out with their markers in the text (D22).'
+- id: quranpedia-tafsir
+  registry: data/sources.yaml
+  urls_checked:
+  - https://api.quranpedia.net/dumps/LICENSE.md
+  - https://quranpedia.net/api-docs
+  - https://api.quranpedia.net/dumps/manifest.json
+  fetched: '2026-12-16'
+  page_sha256:
+    https://api.quranpedia.net/dumps/LICENSE.md: 014a94a56b94de4ecb0814bb947fba4d638fcd234874f7c9afffe2dea9f5f437
+    https://quranpedia.net/api-docs: cecf8daf926b8831f8016ec3938274b0151bfa3fef7f4ceb6937db82b2389fbf
+    https://api.quranpedia.net/dumps/manifest.json: da409e7e3dce92338e449e59c01338bd158276226983615350982583078617d6
+  clauses:
+  - topic: display
+    quote: 'Free to use inside apps, websites, bots, and research tools — no attribution required (a visible link to https://quranpedia.net is appreciated).'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'The classical works contained in this data — the Quran text in its canonical qira''at, and the classical tafsirs — are the shared heritage of the Muslim ummah; no one claims ownership of them.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'Translations and contemporary works remain the intellectual property of their respective authors and publishers.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: retention
+    quote: 'distributing outdated Quranic text is the distributor''s responsibility.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: redistribution
+    quote: 'Do not bulk-scrape and republish. This API is not a download service.'
+    url: https://quranpedia.net/api-docs
+  - topic: other
+    quote: '"version": "2026-12-12"'
+    url: https://api.quranpedia.net/dumps/manifest.json
+  our_use: 'The digital text of two works shown in the reader''s tafsir panel and served one verse at a time by the public API (display only; not in the bulk release): Ibn ʿĀshūr''s al-Taḥrīr wa-l-tanwīr (dump 184) and Darwaza''s al-Tafsīr al-ḥadīth (dump 330), pinned by sha256 and keyed by the edition''s own verse headings (tafsir_more.quranpedia).'
+  status: attention
+  notes:
+  - 'Quranpedia''s licence lets apps and websites use its digitisation without condition; it reserves contemporary works to their authors and publishers, which is the conflict recorded for ibn-ashur and darwaza.'
+  - 'The dumps are its sanctioned bulk route (the API policy forbids scraping the API, not using the dumps); the licence asks a copy to be kept current through /v1/changes — ours is pinned and refreshed by re-download and re-pin, which this entry asks to do before each release.'
+  - 'On 2026-11-30 it removed 34 books «for copyright reasons» (manifest removed_books); dumps 184 and 330 were in the 2026-12-12 manifest.'
+- id: ibn-ashur
+  registry: data/works.yaml
+  urls_checked:
+  - https://api.quranpedia.net/dumps/LICENSE.md
+  - https://shamela.ws/book/9776
+  - https://api.quranpedia.net/dumps/manifest.json
+  fetched: '2026-12-16'
+  page_sha256:
+    https://api.quranpedia.net/dumps/LICENSE.md: 014a94a56b94de4ecb0814bb947fba4d638fcd234874f7c9afffe2dea9f5f437
+    https://shamela.ws/book/9776: 4c4abdb6a4e5099391114d85b96ea8f68f8647cfb10ab20d685949dcf675679e
+    https://api.quranpedia.net/dumps/manifest.json: da409e7e3dce92338e449e59c01338bd158276226983615350982583078617d6
+  clauses:
+  - topic: display
+    quote: 'Free to use inside apps, websites, bots, and research tools — no attribution required (a visible link to https://quranpedia.net is appreciated).'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'The classical works contained in this data — the Quran text in its canonical qira''at, and the classical tafsirs — are the shared heritage of the Muslim ummah; no one claims ownership of them.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'Translations and contemporary works remain the intellectual property of their respective authors and publishers.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'سنة النشر: ١٩٨٤ م [١٤٠٤ ه]'
+    url: https://shamela.ws/book/9776
+  - topic: other
+    quote: '"sha256": "5aaa1c21da452c35ee8c01935b8e9995db59e77f200a04a02dbdc8d4afec62a2"'
+    url: https://api.quranpedia.net/dumps/manifest.json
+  our_use: 'Shown in the reader''s tafsir panel for 6,235 verses (3,844 passages, each a run of verses under the edition''s heading, a sūra''s introduction opening its first; the print''s notes in the passage''s notes), credited with the edition; served by the public API one verse at a time; not in the bulk release. His ten introductions, about no one verse, are not shown.'
+  status: conflict
+  notes:
+  - 'The owner''s decision of 2026-12-16 («Ignore تفسير الشعراوي and تفسير العدواني and proceed with adding the rest.»), after the rights below were put to him (research 29): the work is shown with them standing, and the risk is his.'
+  - 'Ibn ʿĀshūr died in 1393 AH / 1973; he printed the introductions, al-Fātiḥa and Juzʾ ʿAmma (1376 AH) and 14 parts up to 1397 AH, and the whole was first printed in 1984 (Shamela 9776''s card). Under Tunisia''s law 94-36 art. 18 and Egypt''s law 82/2002 art. 162 a work first published after its author''s death is protected 50 years from that publication: the parts first printed in 1984 to the end of 2034, those printed 1393–1397 to 2025–2028; which verses fall where is not established. Quranpedia''s own licence reserves contemporary works to their authors and publishers.'
+  - 'The dump carries 35 unnumbered pages the digital edition''s preparer added (biographies and a study, «ليست في المطبوع»), and the preparer''s three notes on the Tunisian printing; they are left out, as are the rights page of a 2000 printing the dump carries inside al-Naḥl and the first volume''s front pages it files under 108:2 (put back before al-Fātiḥa).'
+  - '58:16 has no heading and no quotation in the digital text (its commentary closes the passage on 14–15): the verse has no passage.'
+- id: darwaza
+  registry: data/works.yaml
+  urls_checked:
+  - https://api.quranpedia.net/dumps/LICENSE.md
+  - https://shamela.ws/book/23603
+  - https://shamela.ws/book/944/41
+  - https://api.quranpedia.net/dumps/manifest.json
+  fetched: '2026-12-16'
+  page_sha256:
+    https://api.quranpedia.net/dumps/LICENSE.md: 014a94a56b94de4ecb0814bb947fba4d638fcd234874f7c9afffe2dea9f5f437
+    https://shamela.ws/book/23603: 9a00b51525147f012e0b511fa4a58d09968021cbb388e7e619fb195002948a45
+    https://shamela.ws/book/944/41: 82ec88eb0aa64b0cd2fe0d077930cfc48d0213fd812b416a225acebf1d071b28
+    https://api.quranpedia.net/dumps/manifest.json: da409e7e3dce92338e449e59c01338bd158276226983615350982583078617d6
+  clauses:
+  - topic: display
+    quote: 'Free to use inside apps, websites, bots, and research tools — no attribution required (a visible link to https://quranpedia.net is appreciated).'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'The classical works contained in this data — the Quran text in its canonical qira''at, and the classical tafsirs — are the shared heritage of the Muslim ummah; no one claims ownership of them.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'Translations and contemporary works remain the intellectual property of their respective authors and publishers.'
+    url: https://api.quranpedia.net/dumps/LICENSE.md
+  - topic: other
+    quote: 'الناشر: دار إحياء الكتب العربية - القاهرة الطبعة: ١٣٨٣ ه'
+    url: https://shamela.ws/book/23603
+  - topic: other
+    quote: 'الثانية وهي المنقحة المصححة عن نسخة المؤلف صدرت سنة ٢٠٠٠ م عن دار الغرب الإسلامي ببيروت'
+    url: https://shamela.ws/book/944/41
+  - topic: other
+    quote: 'وقد توفي رحمه الله في شوال سنة ١٤٠٤ هـ'
+    url: https://shamela.ws/book/944/41
+  - topic: other
+    quote: '"sha256": "9bde88461eb0beb8fcb61daa52390e51eebce22d165a66462c3215cf48d03de6"'
+    url: https://api.quranpedia.net/dumps/manifest.json
+  our_use: 'Shown in the reader''s tafsir panel for 6,234 verses (1,335 passages, each a run of verses under the edition''s heading, read in its printed order of revelation; a sūra''s introduction opens its first passage; the author''s notes in the passage''s notes), credited with the edition; served by the public API one verse at a time; not in the bulk release. His general introduction, about no one verse, is not shown.'
+  status: conflict
+  notes:
+  - 'The owner''s decision of 2026-12-16 («Ignore تفسير الشعراوي and تفسير العدواني and proceed with adding the rest.»), after the rights below were put to him (research 29): the work is shown with them standing, and the risk is his.'
+  - 'Darwaza died in Shawwal 1404 AH / July 1984: life + 50 runs to the end of 2034. The digital text is the revised second edition his heirs had printed (Dār al-Gharb al-Islāmī, Beirut, 2000; its closing note by the heirs says so, and the dump''s metadata names the first edition instead): first published after his death, its revisions may be protected 50 years from 2000 where the posthumous rule applies (Tunisia art. 18, Egypt art. 162).'
+  - 'Read by volume and page, the dump also carries the volumes'' indexes (418 pages), their closing lines and the heirs'' note; they are left out. The edition left the headings off al-Ṣād 12–85, al-Najm 19–62 and two other runs: those verses are found by their numbers and checked against the Quran''s text (119 verses). One heading names al-Isrāʾ 3–6 over Yūnus 3–6''s commentary, with al-Isrāʾ''s verses quoted: it is read as Yūnus''s and the misplaced quotation is left out (build report).'
+  - '6:63 and 72:28 have no heading and no quotation in the digital text: those verses have no passage.'
+- id: zilal-github
+  registry: data/sources.yaml
+  urls_checked:
+  - https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data
+  - https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md
+  - https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json
+  - https://books.rafed.net/view/3878
+  fetched: '2026-12-16'
+  page_sha256:
+    https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data: 536dffa126762ae8e4cd000b2a627c90e1add09d8f0f018596cc0e30214dd2c5
+    https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md: 26760a786cf68a17836ff7359f7839c4989c25a7085269175f9172f985991560
+    https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json: a0bb2d41bba81219e48c14959dccc0f87c0492ac0e22b64ab91b8e4031372d85
+    https://books.rafed.net/view/3878: 3c7704d0cb71e39989d47c8cdd461487ae76371d2570a4f6bd2c418096e429b8
+  clauses:
+  - topic: other
+    quote: '"license":null'
+    url: https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data
+  - topic: other
+    quote: 'Static tafsir data files served to the Quran app via jsDelivr.'
+    url: https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md
+  - topic: other
+    quote: '"edition": "دار الشروق (Rafed .doc export)"'
+    url: https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json
+  - topic: other
+    quote: 'Copyright © 1998-2024 rafed.net'
+    url: https://books.rafed.net/view/3878
+  - topic: other
+    quote: 'طباعة تم هذا الكتاب من قبل دار الشروق للنشر والتوزيع'
+    url: https://books.rafed.net/view/3878
+  our_use: 'The digital text of Sayyid Quṭb''s Fī ẓilāl al-Qurʾān shown in the reader''s tafsir panel and served one verse at a time by the public API (display only; not in the bulk release), pinned at the repository''s commit 9d08c8de and sha256-checked by the build.'
+  status: conflict
+  notes:
+  - 'The owner''s decision of 2026-12-16 («Ignore تفسير الشعراوي and تفسير العدواني and proceed with adding the rest.»), after the rights below were put to him (research 29): the work is shown with them standing, and the risk is his.'
+  - 'The repository has no licence (GitHub reports none) and presents the files as an app''s static data; the text is the Rafed library''s export of the Dār al-Shurūq edition, and Rafed reserves its site''s rights. No one grants a reuse of this typing.'
+- id: zilal
+  registry: data/works.yaml
+  urls_checked:
+  - https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data
+  - https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md
+  - https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json
+  - https://books.rafed.net/view/3878
+  fetched: '2026-12-16'
+  page_sha256:
+    https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data: 536dffa126762ae8e4cd000b2a627c90e1add09d8f0f018596cc0e30214dd2c5
+    https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md: 26760a786cf68a17836ff7359f7839c4989c25a7085269175f9172f985991560
+    https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json: a0bb2d41bba81219e48c14959dccc0f87c0492ac0e22b64ab91b8e4031372d85
+    https://books.rafed.net/view/3878: 3c7704d0cb71e39989d47c8cdd461487ae76371d2570a4f6bd2c418096e429b8
+  clauses:
+  - topic: other
+    quote: '"license":null'
+    url: https://api.github.com/repos/mohamed-yahia-mahmoud/quran-tafsir-data
+  - topic: other
+    quote: 'Static tafsir data files served to the Quran app via jsDelivr.'
+    url: https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/README.md
+  - topic: other
+    quote: '"edition": "دار الشروق (Rafed .doc export)"'
+    url: https://raw.githubusercontent.com/mohamed-yahia-mahmoud/quran-tafsir-data/9d08c8de6446f732af21ba4a1a5e7fecf85472f0/zilal/manifest.json
+  - topic: other
+    quote: 'Copyright © 1998-2024 rafed.net'
+    url: https://books.rafed.net/view/3878
+  - topic: other
+    quote: 'طباعة تم هذا الكتاب من قبل دار الشروق للنشر والتوزيع'
+    url: https://books.rafed.net/view/3878
+  our_use: 'Shown in the reader''s tafsir panel for every verse (314 passages, one per lesson of the book over its run of verses; a sūra''s introduction opens its first lesson), credited with the edition and the digital source; served by the public API one verse at a time; not in the bulk release.'
+  status: conflict
+  notes:
+  - 'The owner''s decision of 2026-12-16 («Ignore تفسير الشعراوي and تفسير العدواني and proceed with adding the rest.»), after the rights below were put to him (research 29): the work is shown with them standing, and the risk is his.'
+  - 'Sayyid Quṭb was executed in August 1966 (1386 AH): life + 50 ended in Egypt at the end of 2016 for what he published; the Dār al-Shurūq edition carries the revisions of the early parts he made in prison, printed after his death, which the posthumous rule protects 50 years from their first printing; the United States may have restored the term under the URAA (95 years from publication). The digital typing is Rafed''s, taken by a repository with no licence.'
+- id: openiti-tafsir
+  registry: data/sources.yaml
+  urls_checked:
+  - https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  fetched: '2026-12-16'
+  page_sha256:
+    https://raw.githubusercontent.com/OpenITI/documentation/master/index.md: 41c356b25b95dd1c7a456321992f2c511e5aaef068e689aea78568f1dd160ea2
+  clauses:
+  - topic: other
+    quote: 'OpenITI is published under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode) license. You can use the corpus and publish or share your works based on it according to the license.'
+    url: https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  - topic: other
+    quote: 'OpenITI has a duty to ensure all content of uploaded texts is not subject to copyright. In order to comply with this, all editions which are still in copyright must have their copyrighted content removed (that is all editorial input, such as footnotes and introductory matter).'
+    url: https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  our_use: 'The digital text of Daqāʾiq al-tafsīr shown in the reader''s tafsir panel under each verse its sections quote and served one verse at a time by the public API (display only; not in the bulk release), pinned at OpenITI release 2025.1.9 and sha256-checked by the build.'
+  status: attention
+  notes:
+  - 'OpenITI''s CC BY-NC-SA labels a typing it took from al-Maktaba al-Shamila (5487) and adds no right of its own over the compiler''s selection (DECISIONS lesson of 2026-10-02 on relicensing labels); the site''s use is non-commercial display with credit to the release and the licence.'
+- id: daqaiq
+  registry: data/works.yaml
+  urls_checked:
+  - https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  - https://raw.githubusercontent.com/OpenITI/RELEASE/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+  - https://shamela.ws/book/5487
+  fetched: '2026-12-16'
+  page_sha256:
+    https://raw.githubusercontent.com/OpenITI/documentation/master/index.md: 41c356b25b95dd1c7a456321992f2c511e5aaef068e689aea78568f1dd160ea2
+    https://raw.githubusercontent.com/OpenITI/RELEASE/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1: 24e4fd3a8930a3779ba877f616f196a267888c8ced83e0c6c9ccfbe4b445a34b
+    https://shamela.ws/book/5487: 166848c418c517e879a93592b8bfb90fccceb9473e626cf1464ad0086a3f7b5f
+  clauses:
+  - topic: other
+    quote: 'OpenITI is published under the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode) license. You can use the corpus and publish or share your works based on it according to the license.'
+    url: https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  - topic: other
+    quote: 'OpenITI has a duty to ensure all content of uploaded texts is not subject to copyright. In order to comply with this, all editions which are still in copyright must have their copyrighted content removed (that is all editorial input, such as footnotes and introductory matter).'
+    url: https://raw.githubusercontent.com/OpenITI/documentation/master/index.md
+  - topic: other
+    quote: '#META# 040.EdEDITOR :: د. محمد السيد الجليند'
+    url: https://raw.githubusercontent.com/OpenITI/RELEASE/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+  - topic: other
+    quote: '#META# 041.EdNUMBER :: الثانية، 1404'
+    url: https://raw.githubusercontent.com/OpenITI/RELEASE/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+  - topic: other
+    quote: '#META# 043.EdPUBLISHER :: مؤسسة علوم القرآن - دمشق'
+    url: https://raw.githubusercontent.com/OpenITI/RELEASE/v2025.1.9/data/0728IbnTaymiyya/0728IbnTaymiyya.DaqaiqTafsir/0728IbnTaymiyya.DaqaiqTafsir.Shamela0005487-ara1
+  - topic: other
+    quote: '"editor":{"@type":"Person","name":"د. محمد السيد الجليند"}'
+    url: https://shamela.ws/book/5487
+  our_use: 'Shown in the reader''s tafsir panel under each verse its sections quote (718 verses; each section between the file''s headings stands under every verse it quotes in braces, resolved by the Quran''s text where the quotation stands in one place, the place marked; tafsir_more.openiti_citations), with a note that the digital text holds only part of the book; credited with the edition and OpenITI; served by the public API one verse at a time; kept out of the meaning search; not in the bulk release.'
+  status: conflict
+  notes:
+  - 'The owner''s decision of 2026-12-16 («Ignore تفسير الشعراوي and تفسير العدواني and proceed with adding the rest.»), after the rights below were put to him (research 29): the work is shown with them standing, and the risk is his.'
+  - 'Ibn Taymiyya died in 728 AH: his words are free. The book is Muḥammad al-Sayyid al-Julaynid''s selection and arrangement from his works (Muʾassasat ʿUlūm al-Qurʾān, Damascus, 2nd ed. 1404 AH), protected as a compilation (Egypt law 82/2002 art. 138(6), 140(13)); the compiler is living as far as found.'
+  - 'The digital text holds parts of the first three of the print''s six volumes (its page markers reach vol. 1 p. 339, vol. 2 p. 529, vol. 3 p. 162); the panel says so.'
 - id: everyayah
   registry: data/recitations.yaml (audio_url)
   urls_checked:

@@ -8,6 +8,10 @@ Identical text in non-adjacent ayahs stays separate. Nothing is edited.
 Works read from the Shamela 4 dataset (tafsir_shamela, D-TAF1) come keyed already: a commentary by the verse blocks
 its author quotes (``shamela4-verse-blocks``), a book of rules by the verses each rule cites (``shamela4-cited-verses``,
 one passage per rule and verse, with the rule's own title as its heading — a verse cited by two rules has two).
+The works of the owner's decision of 2026-12-16 (tafsir_more) are keyed the same way from their own sources: Quranpedia's
+dumps by the edition's verse headings (``quranpedia-dump``, the print's page notes kept with the passage), the
+segmented Ẓilāl by its lessons (``zilal-segments``), and an OpenITI version by the verses each section quotes
+(``openiti-citations``).
 """
 
 from __future__ import annotations
@@ -21,7 +25,7 @@ from typing import Any
 
 import yaml
 
-from . import tafsir_shamela
+from . import tafsir_more, tafsir_shamela
 
 
 class WorkError(ValueError):
@@ -107,18 +111,40 @@ def strip_apparatus(text: str) -> tuple[str, int, int]:
     return out.strip(), n_foot, n_folio
 
 
-def _shamela_rows(
+KEYED = (
+    "shamela4-verse-blocks",
+    "shamela4-cited-verses",
+    "quranpedia-dump",
+    "zilal-segments",
+    "openiti-citations",
+)
+
+
+def _keyed_rows(
     w: dict[str, Any], path: Path, verses: dict[tuple[int, int], str], surahs: list[dict[str, Any]]
-) -> tuple[list[tuple[int, int, int, str | None, str, list[list[int]] | None]], dict[str, Any]]:
-    """(sūra, first verse, last verse, heading, text, where the text cites the verse) from a book of the Shamela 4
-    dataset, keyed by its own text."""
+) -> tuple[list[tafsir_more.Row], dict[str, Any]]:
+    """(sūra, first verse, last verse, heading, text, notes, where the text cites the verse) from a work keyed by its
+    own text."""
+    counts = [s["verse_count"] for s in sorted(surahs, key=lambda s: s["number"])]
+    if w["format"] == "quranpedia-dump":
+        from .ecosystem.commentary import surah_names
+
+        letters = {k: tafsir_shamela._letters(t) for k, t in verses.items()}
+        return tafsir_more.quranpedia(path, counts, surah_names(surahs), w["print_notes"], letters)
+    if w["format"] == "zilal-segments":
+        return tafsir_more.zilal(path, counts)
+    if w["format"] == "openiti-citations":
+        records = [
+            {"surah": s, "ayah": a, "key": f"{s}:{a}", "text_imlaei": t} for (s, a), t in verses.items()
+        ]
+        return tafsir_more.openiti_citations(path, records, surahs)
     pages, _ = tafsir_shamela.read_book(path.parent)
     if w["format"] == "shamela4-verse-blocks":
         blocks, report = tafsir_shamela.verse_blocks(pages, verses, surahs)
-        return [(s, a, b, None, t, None) for s, a, b, t in blocks], report
+        return [(s, a, b, None, t, None, None) for s, a, b, t in blocks], report
     sections, report = tafsir_shamela.cited_verses(pages, verses, surahs)
     rows = [
-        (s, a, a, heading, text, [list(span) for span in spans])
+        (s, a, a, heading, text, None, [list(span) for span in spans])
         for heading, cited, text in sections
         for (s, a), spans in sorted(cited.items())
     ]
@@ -145,12 +171,12 @@ def build_works(
             report[w["id"]] = {"status": "missing-file", "file": w["file"]}
             continue
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
-        if w["format"].startswith("shamela4-"):
+        if w["format"] in KEYED:
             if verses is None or surahs is None:
                 raise WorkError(f"{w['id']}: the Quran's verses and sūras are needed to key this work")
-            keyed, keyed_report = _shamela_rows(w, path, verses, surahs)
+            keyed, keyed_report = _keyed_rows(w, path, verses, surahs)
             passages = []
-            for s, a, b, heading, text, marks in keyed:
+            for s, a, b, heading, text, notes, marks in keyed:
                 if (s, a) not in verse_ids or (s, b) not in verse_ids:
                     raise WorkError(f"{w['id']}: unknown verse {s}:{a}-{b}")
                 pid += 1
@@ -162,7 +188,7 @@ def build_works(
                         "verse_to": verse_ids[(s, b)],
                         "heading": heading,
                         "text": text,
-                        "footnotes": None,
+                        "footnotes": notes,
                         "marks": marks,
                     }
                 )
