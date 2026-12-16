@@ -32,6 +32,8 @@ NEEDS_DATA = {
     "test_every_book_holds_only_the_authors_text_with_the_editors_apparatus_counted",
     "test_no_markup_of_the_versions_is_left_in_the_books",
     "test_every_pinned_source_file_matches",
+    "test_al_wasit_covers_every_verse_once_in_order_and_loses_no_letter",
+    "test_al_qawaid_stands_only_under_verses_it_quotes_with_each_citation_marked",
     "test_the_dictionary_on_the_build",
     "test_on_lanes_own_article_of_the_root",
     "test_on_the_pinned_text_every_first_verse_loses_exactly_the_basmala",

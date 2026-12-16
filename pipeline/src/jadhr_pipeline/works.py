@@ -4,6 +4,10 @@ A passage covers a contiguous verse range. QuranEnc files carry one row per ayah
 tafsir_api mirror copies a grouped passage's text into every member ayah, so consecutive
 ayahs with byte-identical text are folded back into one passage (the original grouping).
 Identical text in non-adjacent ayahs stays separate. Nothing is edited.
+
+Works read from the Shamela 4 dataset (tafsir_shamela, D-TAF1) come keyed already: a commentary by the verse blocks
+its author quotes (``shamela4-verse-blocks``), a book of rules by the verses each rule cites (``shamela4-cited-verses``,
+one passage per rule and verse, with the rule's own title as its heading — a verse cited by two rules has two).
 """
 
 from __future__ import annotations
@@ -16,6 +20,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+from . import tafsir_shamela
 
 
 class WorkError(ValueError):
@@ -101,9 +107,33 @@ def strip_apparatus(text: str) -> tuple[str, int, int]:
     return out.strip(), n_foot, n_folio
 
 
+def _shamela_rows(
+    w: dict[str, Any], path: Path, verses: dict[tuple[int, int], str], surahs: list[dict[str, Any]]
+) -> tuple[list[tuple[int, int, int, str | None, str, list[list[int]] | None]], dict[str, Any]]:
+    """(sūra, first verse, last verse, heading, text, where the text cites the verse) from a book of the Shamela 4
+    dataset, keyed by its own text."""
+    pages, _ = tafsir_shamela.read_book(path.parent)
+    if w["format"] == "shamela4-verse-blocks":
+        blocks, report = tafsir_shamela.verse_blocks(pages, verses, surahs)
+        return [(s, a, b, None, t, None) for s, a, b, t in blocks], report
+    sections, report = tafsir_shamela.cited_verses(pages, verses, surahs)
+    rows = [
+        (s, a, a, heading, text, [list(span) for span in spans])
+        for heading, cited, text in sections
+        for (s, a), spans in sorted(cited.items())
+    ]
+    return rows, report
+
+
 def build_works(
-    raw: Path, registry: Path, verse_ids: dict[tuple[int, int], int]
+    raw: Path,
+    registry: Path,
+    verse_ids: dict[tuple[int, int], int],
+    verses: dict[tuple[int, int], str] | None = None,
+    surahs: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict], list[dict], dict]:
+    """``verses`` (each verse's plain text) and ``surahs`` are needed by the works read from the Shamela 4 dataset,
+    which are tied to the Quran by quotations checked against its text."""
     works_cfg = yaml.safe_load(registry.read_text(encoding="utf-8"))["works"]
     works_out: list[dict[str, Any]] = []
     passages_out: list[dict[str, Any]] = []
@@ -115,6 +145,40 @@ def build_works(
             report[w["id"]] = {"status": "missing-file", "file": w["file"]}
             continue
         sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        if w["format"].startswith("shamela4-"):
+            if verses is None or surahs is None:
+                raise WorkError(f"{w['id']}: the Quran's verses and sūras are needed to key this work")
+            keyed, keyed_report = _shamela_rows(w, path, verses, surahs)
+            passages = []
+            for s, a, b, heading, text, marks in keyed:
+                if (s, a) not in verse_ids or (s, b) not in verse_ids:
+                    raise WorkError(f"{w['id']}: unknown verse {s}:{a}-{b}")
+                pid += 1
+                passages.append(
+                    {
+                        "id": pid,
+                        "work_id": w["id"],
+                        "verse_from": verse_ids[(s, a)],
+                        "verse_to": verse_ids[(s, b)],
+                        "heading": heading,
+                        "text": text,
+                        "footnotes": None,
+                        "marks": marks,
+                    }
+                )
+            passages.sort(key=lambda p: (p["verse_from"], p["id"]))
+            passages_out += passages
+            covered = len({v for p in passages for v in range(p["verse_from"], p["verse_to"] + 1)})
+            works_out.append(_work_row(w, order, sha, covered, len(passages)))
+            report[w["id"]] = {
+                "status": "ok",
+                "verses_covered": covered,
+                "passages": len(passages),
+                "chars": sum(len(p["text"]) for p in passages),
+                "sha256": sha,
+                "keyed": keyed_report,
+            }
+            continue
         if w["format"] == "quranenc-sqlite":
             rows = _quranenc(path)
         elif w["format"] == "tafsir-api":
@@ -158,32 +222,14 @@ def build_works(
                     "work_id": w["id"],
                     "verse_from": vid,
                     "verse_to": vid,
+                    "heading": None,
                     "text": text,
                     "footnotes": foot,
                 }
             )
         passages_out += passages
         covered = sum(p["verse_to"] - p["verse_from"] + 1 for p in passages)
-        works_out.append(
-            {
-                "id": w["id"],
-                "kind": w["kind"],
-                "lang": w["lang"],
-                "level": w.get("level"),
-                "title_ar": w["title_ar"],
-                "title_en": w["title_en"],
-                "author_ar": w["author_ar"],
-                "author_en": w["author_en"],
-                "source_id": w["source"],
-                "version": w["version"],
-                "file_sha256": sha,
-                "sort_order": order,
-                "default_for": w.get("default_for"),
-                "strip_leading_number": bool(w.get("strip_leading_number")),
-                "verse_coverage": covered,
-                "passage_count": len(passages),
-            }
-        )
+        works_out.append(_work_row(w, order, sha, covered, len(passages)))
         report[w["id"]] = {
             "status": "ok",
             "verses_covered": covered,
@@ -193,3 +239,34 @@ def build_works(
             "apparatus_removed": apparatus if w.get("strip_apparatus") else None,
         }
     return works_out, passages_out, report
+
+
+def _work_row(w: dict[str, Any], order: int, sha: str, covered: int, count: int) -> dict[str, Any]:
+    return {
+        "id": w["id"],
+        "kind": w["kind"],
+        "lang": w["lang"],
+        "level": w.get("level"),
+        "title_ar": w["title_ar"],
+        "title_en": w["title_en"],
+        # the name readers call the work by («السعدي», «ابن كثير»), for choosing among many
+        "short_ar": w.get("short_ar"),
+        "short_en": w.get("short_en"),
+        "author_ar": w["author_ar"],
+        "author_en": w["author_en"],
+        "source_id": w["source"],
+        "version": w["version"],
+        "file_sha256": sha,
+        "sort_order": order,
+        "default_for": w.get("default_for"),
+        "strip_leading_number": bool(w.get("strip_leading_number")),
+        "verse_coverage": covered,
+        "passage_count": count,
+        # the printed edition the digital text follows, and how the work is tied to the verses: by passage (a
+        # commentary in the Quran's order) or by citation (a book that quotes the verses it argues from)
+        "edition_ar": w.get("edition_ar"),
+        "edition_en": w.get("edition_en"),
+        "keyed_by": w.get("keyed_by", "passage"),
+        "scope_ar": w.get("scope_ar"),
+        "scope_en": w.get("scope_en"),
+    }

@@ -9,6 +9,8 @@ works:
     level: concise
     title_ar: التفسير الميسر
     title_en: al-Tafsir al-Muyassar
+    short_ar: الميسّر
+    short_en: al-Muyassar
     author_ar: نخبة من العلماء — مجمع الملك فهد لطباعة المصحف الشريف
     author_en: A committee of scholars — King Fahd Glorious Quran Printing Complex
     source: quranenc
@@ -23,6 +25,8 @@ works:
     level: concise
     title_ar: المختصر في تفسير القرآن الكريم
     title_en: al-Mukhtasar fi Tafsir al-Quran
+    short_ar: المختصر
+    short_en: al-Mukhtasar
     author_ar: مركز تفسير للدراسات القرآنية
     author_en: Tafsir Center for Quranic Studies
     source: quranenc
@@ -36,6 +40,8 @@ works:
     level: medium
     title_ar: تيسير الكريم الرحمن في تفسير كلام المنان
     title_en: Taysir al-Karim al-Rahman (al-Sa'di)
+    short_ar: السعدي
+    short_en: al-Saʿdī
     author_ar: الشيخ عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)
     author_en: ʿAbd al-Raḥmān ibn Nāṣir al-Saʿdī (d. 1376 AH / 1956 CE)
     source: tafsir-api-qul
@@ -46,12 +52,32 @@ works:
     # the edition behind it is to be identified and cited (P1.8, D22).
     edition: unidentified
 
+  - id: wahidi-wasit
+    kind: tafsir
+    lang: ar
+    level: medium
+    title_ar: الوسيط في تفسير القرآن المجيد
+    title_en: al-Wasit fi Tafsir al-Quran al-Majid (al-Wahidi)
+    short_ar: الواحدي
+    short_en: al-Wāḥidī
+    author_ar: الإمام علي بن أحمد الواحدي النيسابوري (ت ٤٦٨هـ)
+    author_en: ʿAlī ibn Aḥmad al-Wāḥidī al-Naysābūrī (d. 468 AH / 1076 CE)
+    source: shamela4-tafsir
+    format: shamela4-verse-blocks
+    file: shamela4-tafsir/5891/pages.jsonl
+    version: المكتبة الشاملة ٢١٨٢١ — Shamela 4 dataset 07554bee
+    # keyed by the blocks of verses the author quotes whole before his commentary on them (tafsir_shamela.verse_blocks)
+    edition_ar: ط. دار الكتب العلمية، بيروت، الأولى ١٤١٥هـ/١٩٩٤م، تحقيق عادل أحمد عبد الموجود وعلي محمد معوض وأحمد محمد صيرة وأحمد عبد الغني الجمل وعبد الرحمن عويس — نص المؤلف دون حواشي المحققين ومقدمتهم
+    edition_en: Dar al-Kutub al-ʿIlmiyya, Beirut, 1st ed. 1994, ed. ʿĀdil ʿAbd al-Mawjūd, ʿAlī Muʿawwaḍ, Aḥmad Ṣīra, Aḥmad al-Jamal and ʿAbd al-Raḥmān ʿUways — the author's text, without the editors' notes and introduction
+
   - id: baghawi
     kind: tafsir
     lang: ar
     level: detailed
     title_ar: معالم التنزيل
     title_en: Maʿalim al-Tanzil (al-Baghawi)
+    short_ar: البغوي
+    short_en: al-Baghawī
     author_ar: الإمام الحسين بن مسعود البغوي (ت ٥١٦هـ)
     author_en: al-Ḥusayn ibn Masʿūd al-Baghawī (d. 516 AH / 1122 CE)
     source: tafsir-api-qul
@@ -71,6 +97,8 @@ works:
     level: detailed
     title_ar: تفسير القرآن العظيم
     title_en: Tafsir al-Quran al-ʿAzim (Ibn Kathir)
+    short_ar: ابن كثير
+    short_en: Ibn Kathīr
     author_ar: الحافظ إسماعيل بن عمر ابن كثير (ت ٧٧٤هـ)
     author_en: Ismāʿīl ibn ʿUmar Ibn Kathīr (d. 774 AH / 1373 CE)
     source: tafsir-api-qul
@@ -90,6 +118,8 @@ works:
     level: detailed
     title_ar: الجامع لأحكام القرآن
     title_en: al-Jamiʿ li-Ahkam al-Quran (al-Qurtubi)
+    short_ar: القرطبي
+    short_en: al-Qurṭubī
     author_ar: الإمام محمد بن أحمد القرطبي (ت ٦٧١هـ)
     author_en: Muḥammad ibn Aḥmad al-Qurṭubī (d. 671 AH / 1273 CE)
     source: tafsir-api-qul
@@ -109,6 +139,8 @@ works:
     level: detailed
     title_ar: جامع البيان عن تأويل آي القرآن
     title_en: Jamiʿ al-Bayan (al-Tabari)
+    short_ar: الطبري
+    short_en: al-Ṭabarī
     author_ar: الإمام محمد بن جرير الطبري (ت ٣١٠هـ)
     author_en: Muḥammad ibn Jarīr al-Ṭabarī (d. 310 AH / 923 CE)
     source: tafsir-api-qul
@@ -122,11 +154,33 @@ works:
     # they are the editor's work, not the author's, and are stripped at build (D22, PLAN P1.8).
     strip_apparatus: true
 
+  - id: saadi-qawaid
+    kind: tafsir
+    lang: ar
+    title_ar: القواعد الحسان لتفسير القرآن
+    title_en: al-Qawaʿid al-Hisan li-Tafsir al-Quran (al-Saʿdi)
+    short_ar: قواعد السعدي
+    short_en: al-Saʿdī's Rules
+    author_ar: الشيخ عبد الرحمن بن ناصر السعدي (ت ١٣٧٦هـ)
+    author_en: ʿAbd al-Raḥmān ibn Nāṣir al-Saʿdī (d. 1376 AH / 1956 CE)
+    source: shamela4-tafsir
+    format: shamela4-cited-verses
+    file: shamela4-tafsir/3237/pages.jsonl
+    version: المكتبة الشاملة ٩٠٧٧ — Shamela 4 dataset 07554bee
+    # a book of rules, tied to each verse it quotes with the edition's reference (tafsir_shamela.cited_verses)
+    keyed_by: citation
+    edition_ar: ط. مكتبة الرشد، الرياض، الأولى ١٤٢٠هـ/١٩٩٩م (وطُبع أول مرة في حياة المؤلف بمطبعة أنصار السنة سنة ١٣٦٦هـ) — نص المؤلف دون حواشي الطبعة
+    edition_en: Maktabat al-Rushd, Riyadh, 1st ed. 1999 (first printed in the author's lifetime, Matbaʿat Ansar al-Sunna, 1366 AH) — the author's text, without the edition's notes
+    scope_ar: كتاب قواعد في فهم القرآن، لا تفسير مرتب على الآيات؛ فتحت الآية القاعدةُ التي استشهد السعدي فيها بها.
+    scope_en: A book of rules for understanding the Quran, not a verse-by-verse commentary; under a verse is the rule in which al-Saʿdī quotes it.
+
   - id: saheeh
     kind: translation
     lang: en
     title_ar: صحيح إنترناشيونال (الإنجليزية)
     title_en: Saheeh International
+    short_ar: صحيح إنترناشيونال
+    short_en: Saheeh International
     author_ar: صحيح إنترناشيونال — إصدار مركز نور الدولي
     author_en: Saheeh International — issued by Noor International Center
     source: quranenc
@@ -141,6 +195,8 @@ works:
     lang: en
     title_ar: ترجمة مركز رواد الترجمة (الإنجليزية)
     title_en: Rowwad Translation Center
+    short_ar: روّاد
+    short_en: Rowwad
     author_ar: مركز رواد الترجمة بالتعاون مع جمعية الربوة وجمعية خدمة المحتوى الإسلامي باللغات وإسلام هاوس
     author_en: Rowwad Translation Center, with the Rabwah Dawah Association, the Islamic Content Service Association in Languages and IslamHouse.com
     source: quranenc

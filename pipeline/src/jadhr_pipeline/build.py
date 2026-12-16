@@ -583,7 +583,13 @@ def build(raw: RawPaths, out_dir: Path, version: str) -> dict[str, Any]:
             generic["glossary_terms"] = load_glossary(raw.glossary)
 
     works_out, passages_out, works_report = (
-        build_works(raw.root, raw.works_registry, {(v["surah"], v["ayah"]): v["id"] for v in verses_out})
+        build_works(
+            raw.root,
+            raw.works_registry,
+            {(v["surah"], v["ayah"]): v["id"] for v in verses_out},
+            {(v["surah"], v["ayah"]): v["text_imlaei"] for v in verses_out},
+            surahs_out,
+        )
         if raw.works_registry
         else ([], [], {})
     )

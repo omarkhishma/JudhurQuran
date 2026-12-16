@@ -192,6 +192,29 @@ sources:
       - path: tafsir_api/ar-tafsir-al-tabari.json
         sha256: c101c85804cd91593b556ff00bf4cf453b37825dac4c0dc2cb59d43668360f89
 
+  - id: shamela4-tafsir
+    role_ar: "النص الرقمي لوسيط الواحدي وقواعد السعدي الحسان"
+    license_ar: "مؤلفاهما في الملك العام (الواحدي ت ٤٦٨هـ؛ والسعدي ت ١٣٧٦هـ، وطُبع كتابه في حياته سنة ١٣٦٦هـ)؛ والنص المطبوع رقمنة المكتبة الشاملة، ولا تمنح شروطها حق إعادة الاستعمال، وبطاقة مجموعة البيانات تقصرها على البحث والاستعمال الشخصي — عرض فقط، بنص المؤلف دون حواشي المحققين"
+    kind: tafsir
+    role: digital text of al-Wāḥidī's al-Wasīṭ and al-Saʿdī's al-Qawāʿid al-ḥisān (public-domain authors), display only
+    title_ar: نصوص المكتبة الشاملة (مجموعة بيانات الشاملة ٤ على Hugging Face)
+    title_en: al-Maktaba al-Shamila texts — AuthenticIlm/Shamela4_Full_DB on Hugging Face
+    version: "07554bee488a12955dd5231d08487ae7ce767d1e (2026-05-19)"
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/tree/07554bee488a12955dd5231d08487ae7ce767d1e
+    license: "Public-domain authors (al-Wahidi d. 468 AH; al-Sa'di d. 1376 AH, the book printed in his lifetime, 1366 AH). The typing is al-Maktaba al-Shamila's: its terms grant no reuse right and the dataset card limits it to research and personal use — display only, the author's text without the editors' notes (D22)."
+    license_url: https://shamela.ws/page/terms
+    attribution_ar: مصدر النص الرقمي — المكتبة الشاملة
+    attribution_en: Digital text source — al-Maktaba al-Shamila
+    files:
+      - path: shamela4-tafsir/5891/pages.jsonl
+        sha256: 9cbe6ee13473963b539e9e7a4d24e3447973922842a702223db0f759a4aacccb
+      - path: shamela4-tafsir/5891/book_metadata.json
+        sha256: 1565b5183589c81b9f0123a64bd1ba67a40bab139d8547a284a0a3e355bbf483
+      - path: shamela4-tafsir/3237/pages.jsonl
+        sha256: 8277246f9efcb104c021929db6957d7c99a14fa8dff6fb8e92d0d6605e325191
+      - path: shamela4-tafsir/3237/book_metadata.json
+        sha256: e6d513d3267a82cce9230b94742cea4874bf9efe8b52051390e1ac895cbc7cab
+
   - id: everyayah
     role_ar: "التلاوات: ملف صوتي لكل آية يُبث من موقع EveryAyah"
     license_ar: "رخصة المشاع الإبداعي: نسب المصنف، غير تجاري ٢٫٥ كندا (تُعرف من نسخة مؤرشفة سنة ٢٠١٢ لصفحة الترخيص)؛ ويطلب الموقع رابطًا إليه. وتذكر وسوم بعض الملفات أصولًا أخرى (مثل QuranicAudio.com للسديس، وشروطه للاستعمال الشخصي)"

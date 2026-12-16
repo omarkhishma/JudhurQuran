@@ -1441,6 +1441,119 @@ licences:
   - 'Author d. 310 AH / 923 CE: public domain everywhere; no licence is offered or needed for the author''s words.'
   - QUL gives no copyright information and no edition, and works.yaml cites none — unlike the lexica, whose edition is cited. The inline footnotes we strip show the text comes from a modern critical edition, so the D22 edition question applies here too.
   - 'Owner: have the edition identified and cited, or accept the risk, under D22; no stated term requires anything further.'
+- id: shamela4-tafsir
+  registry: data/sources.yaml
+  urls_checked:
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md
+  - https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB
+  - https://shamela.ws/page/terms
+  fetched: '2026-12-16'
+  page_sha256:
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB: 8888a2b728abd9760f2dcba1330034c4a1c278ba1e947f4af51e4e6f9fa3c691
+    https://shamela.ws/page/terms: bb83c1379fe5df4dc10d74589001cfb91b799a1ff6ce1076e55d9a4a46cc152b
+  clauses:
+  - topic: other
+    quote: 'license: mit'
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: other
+    quote: The original texts are in the public domain. The compilation and digitization rights belong to their respective owners.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: display
+    quote: Research and personal use. Respect the intellectual property rights of muhaqqiqīn (editors) and publishers for critical editions.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: redistribution
+    quote: تبقى الحقوق في الكتب والطبعات والمواد لأصحابها حسب ما ينطبق. لا تمنحك هذه الشروط حقًا في إعادة استخدام المحتوى خارج ما يسمح به النظام أو إذن صاحب الحق.
+    url: https://shamela.ws/page/terms
+  - topic: other
+    quote: '"sha":"07554bee488a12955dd5231d08487ae7ce767d1e"'
+    url: https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB
+  our_use: 'The digital text of two works shown in the reader''s tafsir panel and served one verse at a time by the public API (display only; not in the bulk release): al-Wahidi''s al-Wasit (Shamela 21821) and al-Sa''di''s al-Qawa''id al-hisan (Shamela 9077), pinned at the dataset revision 07554bee and sha256-checked by the build.'
+  status: conflict
+  notes:
+  - 'The same dataset revision the lexica are read from (D22): the card''s YAML says MIT, its own text says research and personal use, and Shamela''s terms grant no reuse right. The authors are public domain; the typing is not ours (research 29).'
+  - 'Dataset unchanged since the pin (HEAD = 07554bee, last modified 2026-05-19, checked 2026-12-16).'
+- id: wahidi-wasit
+  registry: data/works.yaml
+  urls_checked:
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md
+  - https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB
+  - https://shamela.ws/page/terms
+  - https://shamela.ws/book/21821
+  fetched: '2026-12-16'
+  page_sha256:
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB: 8888a2b728abd9760f2dcba1330034c4a1c278ba1e947f4af51e4e6f9fa3c691
+    https://shamela.ws/page/terms: bb83c1379fe5df4dc10d74589001cfb91b799a1ff6ce1076e55d9a4a46cc152b
+    https://shamela.ws/book/21821: c2a7575ac4d546e8f7fdea632311a28a5245e863d4fab217d10e22fad33a8c58
+  clauses:
+  - topic: other
+    quote: 'license: mit'
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: other
+    quote: The original texts are in the public domain. The compilation and digitization rights belong to their respective owners.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: display
+    quote: Research and personal use. Respect the intellectual property rights of muhaqqiqīn (editors) and publishers for critical editions.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: redistribution
+    quote: تبقى الحقوق في الكتب والطبعات والمواد لأصحابها حسب ما ينطبق. لا تمنحك هذه الشروط حقًا في إعادة استخدام المحتوى خارج ما يسمح به النظام أو إذن صاحب الحق.
+    url: https://shamela.ws/page/terms
+  - topic: other
+    quote: 'تحقيق وتعليق: الشيخ عادل أحمد عبد الموجود، الشيخ علي محمد معوض، الدكتور أحمد محمد صيرة، الدكتور أحمد عبد الغني الجمل، الدكتور عبد الرحمن عويس'
+    url: https://shamela.ws/book/21821
+  - topic: other
+    quote: 'الطبعة: الأولى، ١٤١٥ هـ - ١٩٩٤ م'
+    url: https://shamela.ws/book/21821
+  our_use: 'Tafsir shown in the reader (al-Wahidi''s al-Wasit, every verse: 1,440 passages over the verse blocks he quotes whole before commenting, tafsir_shamela.verse_blocks), credited to the author with the edition named; served by the public API one verse at a time; not in the bulk release; its passage groupings are offered as context candidates beside al-Sa''di''s and al-Tabari''s (D32).'
+  status: conflict
+  notes:
+  - 'Author d. 468 AH / 1076 CE: public domain everywhere.'
+  - 'The edition (Dar al-Kutub al-Ilmiyya, 1994) is a modern critical edition: its editors'' notes and introduction are not in the digital text (the dataset''s footnote field is empty for every page; the text opens at the author''s own preface), so only the author''s words are shown (D22). The Shamela typing is the conflict (see shamela4-tafsir).'
+  - 'Cross-checked against OpenITI''s version of the same typing (0468IbnAhmadWahidiNaysaburi.WasitFiTafsir.Shamela0021821-ara1, CC BY-NC-SA 4.0 as a corpus): the same text unvocalised and with OpenITI''s markup; the Shamela 4 typing is vocalised in its verses and reports and closer to the print.'
+- id: saadi-qawaid
+  registry: data/works.yaml
+  urls_checked:
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md
+  - https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB
+  - https://shamela.ws/page/terms
+  - https://shamela.ws/book/9077
+  fetched: '2026-12-16'
+  page_sha256:
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/main/README.md: d833f67a67a6e636bd506f167b191706126adb2c282d999077bd53f0bff11630
+    https://huggingface.co/api/datasets/AuthenticIlm/Shamela4_Full_DB: 8888a2b728abd9760f2dcba1330034c4a1c278ba1e947f4af51e4e6f9fa3c691
+    https://shamela.ws/page/terms: bb83c1379fe5df4dc10d74589001cfb91b799a1ff6ce1076e55d9a4a46cc152b
+    https://shamela.ws/book/9077: 36658a7a21063f1e8b60249f8a3b27b5c8e6e60fd999bc22e92aacd1c3863c16
+  clauses:
+  - topic: other
+    quote: 'license: mit'
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: other
+    quote: The original texts are in the public domain. The compilation and digitization rights belong to their respective owners.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: display
+    quote: Research and personal use. Respect the intellectual property rights of muhaqqiqīn (editors) and publishers for critical editions.
+    url: https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB/raw/07554bee488a12955dd5231d08487ae7ce767d1e/README.md
+  - topic: redistribution
+    quote: تبقى الحقوق في الكتب والطبعات والمواد لأصحابها حسب ما ينطبق. لا تمنحك هذه الشروط حقًا في إعادة استخدام المحتوى خارج ما يسمح به النظام أو إذن صاحب الحق.
+    url: https://shamela.ws/page/terms
+  - topic: other
+    quote: 'الناشر: مكتبة الرشد، الرياض'
+    url: https://shamela.ws/book/9077
+  - topic: other
+    quote: 'الطبعة: الأولى، ١٤٢٠ هـ - ١٩٩٩ م'
+    url: https://shamela.ws/book/9077
+  our_use: 'Shown in the reader''s tafsir panel under each verse it quotes (386 verses, 450 passages: each rule under every verse it cites with the edition''s reference, the place it cites the verse marked; tafsir_shamela.cited_verses), credited with the edition; served by the public API one verse at a time; kept out of the meaning search (its words are about the rule, not the verse); not in the bulk release.'
+  status: conflict
+  notes:
+  - 'Author d. 1376 AH / 1956 CE; the book was finished on 6 Shawwal 1365 (his colophon, in the text) and first printed in his lifetime at Matba''at Ansar al-Sunna, 1366 AH (alukah.net, «من روائع الإمام السعدي», read in a browser on 2026-12-16: «القواعد الحسان لتفسير القرآن، طبعها في مطبعة أنصار السنة عام 1366، ووزع مجانًا» — the site refuses automated requests, so it is not among the pages re-checked). Public domain under life + 50 (Saudi Arabia, Egypt) since 2007; in life + 70 countries from 2027-01-01 — the same standing as his Taysir (saadi).'
+  - 'The Rushd edition names no editor; its 22 notes (quotations of later scholars) are a field of their own in the dataset and are left out with their markers in the text (D22).'
 - id: everyayah
   registry: data/recitations.yaml (audio_url)
   urls_checked:
