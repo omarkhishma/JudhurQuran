@@ -81,4 +81,7 @@ def test_the_dictionary_on_the_build() -> None:
     assert sum(rules.values()) == entries
     assert rules["heading"] < 0.01 * entries and rules["ambiguous"] + rules["unresolved"] < 0.02 * entries
     by = {r["key"]: r for r in roots}
-    assert len(by["علم"]["lexica"]) == 9 and by["زلزل"]["filed_under"] == "زلل"
+    # the design's nine and the nine root-keyed works of P11.1e (al-ʿUbāb's surviving chapters lack م, where علم is)
+    assert len(by["علم"]["lexica"]) == 18
+    # the one Quranic root no lexicon gives an article of its own since P11.1e (زلزل has them now)
+    assert by["صرصر"]["filed_under"] == "صرر" and by["زلزل"]["articles"] > 0
