@@ -603,7 +603,12 @@ def build(raw: RawPaths, out_dir: Path, version: str) -> dict[str, Any]:
         from .lexica import build_lexica
 
         lex_works, lex_entries, gharib, lex_report = build_lexica(
-            raw.root, raw.lexica_registry, roots_out, words=words_out, surahs=surahs_out
+            raw.root,
+            raw.lexica_registry,
+            roots_out,
+            words=words_out,
+            surahs=surahs_out,
+            patterns=generic.get("patterns"),
         )
         # Display policy: exact (strict) and hand-mapped articles always; approximate (loose) mappings
         # only at high confidence and labelled as such; medium/low wait for human review.
@@ -636,6 +641,7 @@ def build(raw: RawPaths, out_dir: Path, version: str) -> dict[str, Any]:
         for e in lex_entries:
             e.pop("heads", None)
             e.pop("lane_words", None)
+            e.pop("also_roots", None)
         from .lexica.maqayis_core import usul_kind
 
         # P3.4: a root's Arabic core idea is Ibn Fāris's statement of its aṣl in Maqāyīs — the article's

@@ -25,7 +25,7 @@ surah are tried; a hit there re-keys the gloss to that ayah and is listed in the
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from jadhr_arabic import normalize, skeleton
@@ -40,6 +40,17 @@ _NUMBERED = re.compile(
 _RANGE = re.compile(r"([\u0660-\u06690-9]{1,3})\s*[-\u2013]\s*([\u0660-\u06690-9]{1,3})")
 _NUMBERS = re.compile(r"[\u0660-\u06690-9]{1,3}")
 _PHRASE = re.compile(r"\ufd3f([^\ufd3e]+)\ufd3e|\(([^()]+)\)|\"([^\"]+)\"")
+_ITEM_NO = r"[\u0660-\u06690-9]{1,4}(?:\s*[\u060c,\u0648]\s*[\u0660-\u06690-9]{1,4})*"  # «١٠٥», «٢، ٣»
+# a second item the typing set on the same line («… على المحتاج. ٤- الْحَمْدُ [٢] : …»)
+_ITEM_INSIDE = re.compile(r"(?<=\s)(?=" + _ITEM_NO + r"\s*[-\u2013]\s*[^\[\]\n]{1,90}?\[[\u0660-\u0669])")
+_BRACKETED = re.compile(
+    r"^\s*"
+    + _ITEM_NO
+    + r"\s*[-\u2013]\s*(.+?)\s*\[([\u0660-\u06690-9][\u0660-\u06690-9،,\s\-\u2013و]*)\]\s*(.*)$",
+    re.S,
+)
+_NUMBER_ONLY = re.compile(r"^\s*[\u0660-\u06690-9]{1,4}\s*[-\u2013]\s*\S")
+_AYAH_BRACKET = re.compile(r"\[[\u0660-\u0669]{1,3}(?:\s*[-\u2013،,و]\s*[\u0660-\u0669]{1,3})*\]")
 _SEPARATOR = re.compile(r"^[\s*]+$")
 _NON_LETTER = re.compile(r"[^\u0621-\u064a\u064b-\u065f\u0670\u0671\s]")
 
@@ -68,8 +79,18 @@ class _Item:
     numbered: bool = False
 
 
+_SURAH_PREFIX = re.compile(r"^[\u0660-\u06690-9]{1,3}\s*-?\s*(?=سورة)")
+
+
 def _surah_number(title: str, surahs: list[dict], aliases: dict[str, int]) -> int | None:
-    name = title.strip()
+    name = _SURAH_PREFIX.sub("", title.strip())  # «٣ - سورة آل عمران» (Ibn al-Hāʾim)
+    num = re.match(r"^([\u0660-\u06690-9]{1,3})", title.strip())
+    if num and name != title.strip():
+        # the edition numbers its sūra headings («١٠ - سورة يونس عليه السلام», «٤١ - سورة حم السجدة [فصلت]»): the
+        # printed number, which the caller holds to the mushaf's order
+        k = int(num.group(1).translate(ARABIC_DIGITS))
+        if 1 <= k <= 114:
+            return k
     if name.startswith("سورة"):
         name = name[len("سورة") :].strip()
     if name in aliases:
@@ -91,7 +112,22 @@ def parse_items(
     last_surah = 0
     last_ayahs: list[int] = []
     current: _Item | None = None
+    skip_next: set[int] = set()
+    if spec.cfg.get("item_style") == "bracketed-ayah":
+        split: list[Line] = []
+        for ln in lines:
+            parts = _ITEM_INSIDE.split(ln.text)
+            if len(parts) > 1:
+                counters.add("gharib-item-number:second-item-on-a-line", len(parts) - 1)
+                split += [replace(ln, text=parts[0])] + [
+                    replace(ln, text=p, first_on_page=False) for p in parts[1:]
+                ]
+            else:
+                split.append(ln)
+        lines = split
     for n, line in enumerate(lines):
+        if n in skip_next:
+            continue
         sl = line.span_line
         lead = line.leading_span
         # "سورة محمد ﷺ": a surah heading followed by an honorific outside the TOC span.
@@ -99,14 +135,14 @@ def parse_items(
             sl is None
             and lead is not None
             and lead.toc_id in toc
-            and toc[lead.toc_id].title.strip().startswith("سورة")
+            and _SURAH_PREFIX.sub("", toc[lead.toc_id].title.strip()).startswith("سورة")
             and len(line.text.strip()) - len(lead.text.strip()) <= 3
         ):
             sl = lead
         if sl is not None and sl.toc_id in toc:
             title = toc[sl.toc_id].title
             current = None
-            if title.strip().startswith("سورة"):
+            if _SURAH_PREFIX.sub("", title.strip()).startswith("سورة"):
                 num = _surah_number(title, surahs, aliases)
                 if num is None or num <= last_surah:
                     raise ValueError(f"{spec.id}: cannot place surah heading {title!r} (after {last_surah})")
@@ -121,6 +157,48 @@ def parse_items(
             counters.add("separator-lines-dropped")
             continue
         text = line.text
+        if spec.cfg.get("end_line") and text.strip() == spec.cfg["end_line"]:
+            surah, current = None, None  # the editor's indexes after the last sūra («الفهارس الفنية»)
+            counters.add("front-matter-skipped:section-headings")
+            continue
+        if spec.cfg.get("item_style") == "bracketed-ayah":
+            nxt = lines[n + 1] if n + 1 < len(lines) else None
+            if (
+                not _BRACKETED.match(text)
+                and _NUMBER_ONLY.match(text)
+                and nxt is not None
+                and _AYAH_BRACKET.search(nxt.text[:40])
+            ):
+                # «٨٢- خَوَّاناً⏎[١٠٧] : …»: the verse's number typed on the next line — the two read as one
+                text = text.rstrip() + " " + nxt.text.lstrip()
+                line = replace(line, text=text)
+                skip_next.add(n + 1)
+                counters.add("gharib-item-number:verse-on-next-line")
+            # Ibn al-Hāʾim: «١٠٥- وَلا تَلْوُونَ عَلى أَحَدٍ [١٥٣] : لا يقف…» — the editor's item number and his
+            # bracketed verse number go to ``ayah``; the gloss is the rest as printed, the phrase first
+            bm = _BRACKETED.match(text)
+            if bm:
+                counters.add("gharib-item-number")
+                counters.add("gharib-item-number:verse-bracket")
+                ayahs = _ayah_list(bm.group(2).replace("-", "\u2013").replace("\u2013", "-"))
+                last_ayahs = ayahs
+                rest = bm.group(1).rstrip() + " " + bm.group(3).lstrip()
+                current = _Item(
+                    surah,
+                    ayahs,
+                    bm.group(1).strip(),
+                    [line],
+                    rest,
+                    f"shamela:{sid}:page-{line.page.shamela_page_id}:line-{n}",
+                    True,
+                )
+                items.append(current)
+                continue
+            if current is not None:
+                current.lines.append(line)
+            else:
+                counters.add("front-matter-skipped:chars", len(line.text))
+            continue
         nm = _NUMBERED.match(text)
         if nm:
             ayahs = _ayah_list(nm.group(1))

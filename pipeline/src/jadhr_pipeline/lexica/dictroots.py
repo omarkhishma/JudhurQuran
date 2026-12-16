@@ -114,7 +114,9 @@ def build_dict_roots(
     review: list[dict[str, Any]] = []
     for e in entries:
         if e.get("displayable") and e.get("root_key"):
-            res = Resolved([skeleton_letters(e["root_key"])], "quran")
+            # a heading of several words read to their roots (Baṣāʾir: «الرقبة والرقد…») reaches each of them
+            also = [skeleton_letters(k) for k in e.get("also_roots") or []]
+            res = Resolved(list(dict.fromkeys([skeleton_letters(e["root_key"]), *also])), "quran")
         else:
             parts = [resolve(h, attested) for h in heads_of(e["headword"], e.get("heads"))]
             roots = list(dict.fromkeys(r for p in parts for r in p.roots))

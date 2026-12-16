@@ -51,6 +51,8 @@ FORMATS = {
     "shamela-taj",
     "shamela-qamus",
     "shamela-taqalib",
+    "shamela-anchored",
+    "shamela-headers",
 }
 EDITOR_SUPPLEMENTS = {"keep", "unwrap", "drop"}
 

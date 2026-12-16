@@ -213,18 +213,57 @@ _BROKEN_SPAN = re.compile(
 )  # spans that open a line
 
 
+_INLINE_PAGE = re.compile(r"([^\r\n]?)[ \t]*(\r\n|\r|\n)?[ \t]*⦗[٠-٩0-9/]{1,8}⦘[ \t]*")
+
+
+_FOLIO = re.compile(r"[ \t]?\[[\u0660-\u06690-9]{1,4}\s*/\s*[أبا]\]")
+
+
+def strip_inline_pages(body: str, counters: Counters) -> str:
+    """A printed page's number set in the text where the page turns («⦗٦١⦘», Mukhtār, al-Miṣbāḥ) is removed. The
+    typist broke the line there; mid-sentence the halves join with a space, after a full stop the break stays."""
+
+    def repl(m: re.Match[str]) -> str:
+        counters.add("inline-page-marker-removed")
+        before, brk = m.group(1), m.group(2)
+        if brk and before and before in _TERMINAL:
+            counters.add("inline-page-marker-removed:paragraph-kept")
+            return before + brk
+        if brk:
+            counters.add("inline-page-marker-removed:line-joined")
+        return before + " "
+
+    return _INLINE_PAGE.sub(repl, body)
+
+
 def read_lines(
-    pages: list[Page], marker_style: str, counters: Counters, *, join_broken_spans: bool = False
+    pages: list[Page],
+    marker_style: str,
+    counters: Counters,
+    *,
+    join_broken_spans: bool = False,
+    inline_page_markers: bool = False,
+    folio_markers: bool = False,
 ) -> list[Line]:
     """``join_broken_spans``: a heading span the typist broke over two lines ("<span>ع ض⏎و: </span>")
-    is put back on one line (the break becomes a space) so that it is still seen as a heading."""
+    is put back on one line (the break becomes a space) so that it is still seen as a heading.
+    ``inline_page_markers``: the printed page numbers set in the text are removed (``strip_inline_pages``)."""
     out: list[Line] = []
     for page in pages:
         if page.footnotes:
             counters.add("footnotes-dropped")
         body = strip_markers(page, marker_style, counters)
+        if inline_page_markers:
+            body = strip_inline_pages(body, counters)
+        if folio_markers:
+            # the editor's folio of the manuscript («[١١/ ب]», Ibn al-Hāʾim): apparatus, removed with the space before it
+            body, k = _FOLIO.subn("", body)
+            counters.add("folio-markers-removed", k)
         if join_broken_spans:
-            body, n = _BROKEN_SPAN.subn(r"\1 \2", body)
+            # every break inside the heading becomes a space («<span>ب⏎ي⏎ت</span>», Asās)
+            body, n = _BROKEN_SPAN.subn(
+                lambda m: m.group(1) + " " + re.sub(r"[\r\n]+", " ", m.group(2)), body
+            )
             counters.add("title-markup-removed:line-break-inside-heading", n)
         for n, raw in enumerate(re.split(r"\r\n|\r|\n", body)):
             text, spans = _strip_spans(raw, counters)

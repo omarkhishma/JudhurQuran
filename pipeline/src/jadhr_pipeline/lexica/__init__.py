@@ -20,7 +20,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from .anchored import split_anchored
 from .gharib import WordIndex, build_glosses, parse_items
+from .gharib_alpha import build_alpha_glosses
+from .headers import split_headers
 from .lane import read_lane
 from .lisan import split_lisan
 from .qamus import split_qamus
@@ -31,6 +34,7 @@ from .shamela import Counters, load_pages, load_toc, read_lines
 from .taj import split_taj
 from .taqalib import split_taqalib
 from .tocworks import RawArticle, segment_toc_work
+from .wordread import WordReader
 
 __all__ = ["build_lexica", "load_registry", "work_articles"]
 
@@ -61,9 +65,16 @@ class _Context:
     """What one build shares between works: the Quran words (loaded once, on demand) and parsed works
     that another work aligns to (al-Qāmūs reads Tāj's root list)."""
 
-    def __init__(self, raw: Path, reg: Registry, words: list[dict] | None, surahs: list[dict] | None) -> None:
+    def __init__(
+        self,
+        raw: Path,
+        reg: Registry,
+        words: list[dict] | None,
+        surahs: list[dict] | None,
+        patterns: list[dict] | None = None,
+    ) -> None:
         self.raw, self.reg = raw, reg
-        self._words, self._surahs = words, surahs
+        self._words, self._surahs, self._patterns = words, surahs, patterns
         self._quran: QuranPairs | None = None
         self.parsed: dict[str, tuple[list[RawArticle], dict[str, Any], Counters]] = {}
 
@@ -71,6 +82,11 @@ class _Context:
         if self._words is None:
             self._words = _jsonl(_latest_build(self.raw) / "words.jsonl")
         return self._words
+
+    def patterns(self) -> list[dict]:
+        if self._patterns is None:
+            self._patterns = _jsonl(_latest_build(self.raw) / "patterns.jsonl")
+        return self._patterns
 
     def surahs(self) -> list[dict]:
         if self._surahs is None:
@@ -103,9 +119,15 @@ def _articles(spec: WorkSpec, counters: Counters, ctx: _Context) -> tuple[list[R
         spec.cfg["footnote_marker"],
         counters,
         join_broken_spans=bool(spec.cfg.get("join_broken_spans")),
+        inline_page_markers=bool(spec.cfg.get("inline_page_markers")),
+        folio_markers=bool(spec.cfg.get("folio_markers")),
     )
     if fmt == "shamela-toc":
         return segment_toc_work(spec, lines, toc, counters)
+    if fmt == "shamela-anchored":  # every article anchored in the text by the TOC (P11.1e)
+        return split_anchored(spec, lines, toc, counters)
+    if fmt == "shamela-headers":  # the TOC lists chapters, a header in the text marks each article (P11.1e)
+        return split_headers(spec, lines, toc, counters)
     if fmt == "shamela-lisan":
         lisan = split_lisan(lines, toc, counters, spec.cfg["shamela_id"])
         return [RawArticle(a.headword, a.body, a.page_ref, a.source_ref) for a in lisan], {}
@@ -181,9 +203,10 @@ def build_lexica(
     roots: list[dict],
     words: list[dict] | None = None,
     surahs: list[dict] | None = None,
+    patterns: list[dict] | None = None,
 ) -> tuple[list[dict], list[dict], list[dict], dict]:
     reg: Registry = load_registry(raw, registry)
-    ctx = _Context(raw, reg, words, surahs)
+    ctx = _Context(raw, reg, words, surahs, patterns)
     matcher = RootMatcher(roots)
     works_out: list[dict[str, Any]] = []
     entries_out: list[dict[str, Any]] = []
@@ -196,6 +219,8 @@ def build_lexica(
         "coverage": {},
     }
     root_keys = {r["key"] for r in roots}
+    reader: WordReader | None = None
+    word_index: WordIndex | None = None
 
     for spec in reg.works:
         counters = Counters()
@@ -207,16 +232,28 @@ def build_lexica(
             ws, ss = ctx.words(), ctx.surahs()
             pages = load_pages(spec.dir)
             toc = load_toc(spec.dir)
-            lines = read_lines(pages, spec.cfg["footnote_marker"], counters)
-            items = parse_items(spec, lines, toc, ss, counters)
-            rows, grep = build_glosses(
-                spec,
-                items,
-                WordIndex(ws),
-                {int(s["number"]): int(s["verse_count"]) for s in ss},
+            lines = read_lines(
+                pages,
+                spec.cfg["footnote_marker"],
                 counters,
-                base,
+                folio_markers=bool(spec.cfg.get("folio_markers")),
             )
+            if word_index is None:
+                word_index = WordIndex(ws)
+            if (
+                spec.cfg.get("item_style") == "alphabetical"
+            ):  # al-Sijistānī: by letter, each section in mushaf order
+                rows, grep = build_alpha_glosses(spec, lines, toc, word_index, counters, base)
+            else:
+                items = parse_items(spec, lines, toc, ss, counters)
+                rows, grep = build_glosses(
+                    spec,
+                    items,
+                    word_index,
+                    {int(s["number"]): int(s["verse_count"]) for s in ss},
+                    counters,
+                    base,
+                )
             glosses_out += rows
             wrep.update(grep)
             wrep.update(_split_counters(counters, reg.rules))
@@ -233,6 +270,24 @@ def build_lexica(
         matches = _map_roots(
             spec, arts, extra, matcher, {r["key"]: int(r.get("occurrences") or 0) for r in roots}
         )
+        if spec.cfg.get("heads_are_words"):
+            # headings that are words (Baṣāʾir): each read to its root by the Quran's words (lexica/wordread.py)
+            if reader is None:
+                reader = WordReader(ctx.words(), roots, ctx.patterns(), matcher)
+            readings = [reader.read(a.headword) for a in arts]
+            matches = []
+            for a, rs in zip(arts, readings, strict=True):
+                r = rs[0] if rs else None
+                matches.append(
+                    Match(r.root_key, "loose", r.confidence, r.rule, r.alternatives)
+                    if r is not None and r.root_key
+                    else Match(None, None)
+                )
+                # every word's root (the first's, and the others' read with confidence) for the dictionary's pages
+                read = [x.root_key for x in rs if x.root_key and x.confidence == "high"]
+                a.match_heads = list(dict.fromkeys(read)) or [a.headword]
+            wrep["word_readings"] = dict(Counter(rs[0].rule if rs else "not-a-word" for rs in readings))
+            wrep["headings_of_several_words"] = sum(1 for rs in readings if len(rs) > 1)
         unmatched: list[dict[str, Any]] = []
         lane_tokens = extra.get("lane_tokens")
         lane_words = extra.get("lane_words")
@@ -253,6 +308,12 @@ def build_lexica(
                     "source_ref": a.source_ref,
                     # the headings it is filed under, for the dictionary's roots (lexica/dictroots.py); not loaded
                     "heads": lane_tokens[n - 1] if lane_tokens is not None else a.match_heads,
+                    # the other words' roots of a heading read word by word (Baṣāʾir); not loaded
+                    **(
+                        {"also_roots": [h for h in (a.match_heads or [])[1:] if h in root_keys]}
+                        if spec.cfg.get("heads_are_words")
+                        else {}
+                    ),
                     # Lane's words, paragraph by paragraph (lexica/lane_words.py); not loaded
                     **({"lane_words": lane_words[n - 1]} if lane_words is not None else {}),
                 }
