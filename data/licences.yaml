@@ -1298,15 +1298,15 @@ licences:
   - https://qul.tarteel.ai/resources/308/copyright
   - https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json
   - https://qul.tarteel.ai/faq
-  fetched: '2026-10-03'
+  fetched: '2026-12-16'
   page_sha256:
     https://qul.tarteel.ai/resources/tafsir/308: 3765e4636a08614343b1fc9eb840c654da94b9d07a8b4deeca99d7adf7f08132
-    https://qul.tarteel.ai/resources/308/copyright: aba288ce71b7b7d3245f3922a04cb4954217ac820eea57399698593b1663df1d
+    https://qul.tarteel.ai/resources/308/copyright: 7d227ab5e83782aa791d4f89661313d5f1b1cc3511ee89d3e31c5a7d999777b9
     https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json: f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06
     https://qul.tarteel.ai/faq: 04294627b9d0fc07a59017243cedaac341b4e7abd92651da21f9d1196e875078
   clauses:
   - topic: other
-    quote: We don’t have copyright information for this resource.
+    quote: We have not confirmed the licence of this resource yet. Until we do, treat it as all rights reserved and check its terms with the publisher before you use it.
     url: https://qul.tarteel.ai/resources/308/copyright
   - topic: other
     quote: '"slug": "ar-tafsir-as-saadi", "source": "https://qul.tarteel.ai/resources/tafsir/308"'
@@ -1317,6 +1317,7 @@ licences:
   our_use: 'Medium-length Arabic tafsir shown in the reader (QUL 308 via tafsir_api v1.2.2, passages regrouped, text unchanged), credited to the author with ''مصدر النص الرقمي: QUL''; served by the public API; not in the bulk release.'
   status: attention
   notes:
+  - 'Re-read 2026-12-16: QUL''s licence tab no longer says it has no copyright information; it now says the licence is not yet confirmed and asks users to treat the resource as all rights reserved until it is. The other pages read here are unchanged. Nothing in the chain grants a right; the basis stays the author''s public-domain status (D22).'
   - 'No licence anywhere in the chain (QUL: no copyright information; tafsir_api: MIT for its code only).'
   - 'The author died in 1376 AH / 1956 CE: public domain under life + 50 (Saudi Arabia and most Arab states) and, in life + 70 countries, only from 2027-01-01.'
   - The edition behind QUL's text is not named (research 03 points to al-Luwayhiq's Mu'assasat al-Risala edition); editor rights in a modern edition are the D22 question.
@@ -1327,15 +1328,15 @@ licences:
   - https://qul.tarteel.ai/resources/27/copyright
   - https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json
   - https://qul.tarteel.ai/faq
-  fetched: '2026-10-03'
+  fetched: '2026-12-16'
   page_sha256:
     https://qul.tarteel.ai/resources/tafsir/27: 92e297541a9a93142565534529ec1bec389a21e60789d127a66e7f9313eb35e3
-    https://qul.tarteel.ai/resources/27/copyright: 23a3b9a4e9e211034b10b3a8ed5605e7323c1426b044c060dbc57096e10a3cdb
+    https://qul.tarteel.ai/resources/27/copyright: 7bde6eb6eb4a658781a45d6765521f0f2bdc0753f4d1238c3da3b32798de868e
     https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json: f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06
     https://qul.tarteel.ai/faq: 04294627b9d0fc07a59017243cedaac341b4e7abd92651da21f9d1196e875078
   clauses:
   - topic: other
-    quote: We don’t have copyright information for this resource.
+    quote: We have not confirmed the licence of this resource yet. Until we do, treat it as all rights reserved and check its terms with the publisher before you use it.
     url: https://qul.tarteel.ai/resources/27/copyright
   - topic: other
     quote: '"slug": "ar-tafsir-al-baghawi", "source": "https://qul.tarteel.ai/resources/tafsir/27"'
@@ -1346,6 +1347,7 @@ licences:
   our_use: Detailed tafsir shown in the reader (QUL 27 via tafsir_api v1.2.2), with the modern editor's inline footnotes ([[…]]) and manuscript folio marks stripped at build (D22); served by the public API; not in the bulk release.
   status: attention
   notes:
+  - 'Re-read 2026-12-16: QUL''s licence tab no longer says it has no copyright information; it now says the licence is not yet confirmed and asks users to treat the resource as all rights reserved until it is. The other pages read here are unchanged. Nothing in the chain grants a right; the basis stays the author''s public-domain status (D22).'
   - 'Author d. 516 AH / 1122 CE: public domain everywhere; no licence is offered or needed for the author''s words.'
   - QUL gives no copyright information and no edition, and works.yaml cites none — unlike the lexica, whose edition is cited. The inline footnotes we strip show the text comes from a modern critical edition, so the D22 edition question applies here too.
   - 'Owner: have the edition identified and cited, or accept the risk, under D22; no stated term requires anything further.'
@@ -1356,15 +1358,15 @@ licences:
   - https://qul.tarteel.ai/resources/22/copyright
   - https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json
   - https://qul.tarteel.ai/faq
-  fetched: '2026-10-03'
+  fetched: '2026-12-16'
   page_sha256:
     https://qul.tarteel.ai/resources/tafsir/22: ced5f205cd879baa6177646c0b3e7f681b6cbb3a1090ea4df1512ea39b62a269
-    https://qul.tarteel.ai/resources/22/copyright: 8e178e526bb27eb998d5858bacf3574fcb5ef1fea78d194cf812fc1b6237bd1e
+    https://qul.tarteel.ai/resources/22/copyright: 0a577368c63ab2b6eaf2247e7c398a1e850e7cb10b1390bd1cf611d817ccf26c
     https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json: f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06
     https://qul.tarteel.ai/faq: 04294627b9d0fc07a59017243cedaac341b4e7abd92651da21f9d1196e875078
   clauses:
   - topic: other
-    quote: We don’t have copyright information for this resource.
+    quote: We have not confirmed the licence of this resource yet. Until we do, treat it as all rights reserved and check its terms with the publisher before you use it.
     url: https://qul.tarteel.ai/resources/22/copyright
   - topic: other
     quote: '"slug": "ar-tafsir-ibn-kathir", "source": "https://qul.tarteel.ai/resources/tafsir/22"'
@@ -1375,6 +1377,7 @@ licences:
   our_use: Detailed tafsir shown in the reader (QUL 22 via tafsir_api v1.2.2), with the modern editor's inline footnotes ([[…]]) stripped at build (D22); served by the public API; not in the bulk release.
   status: attention
   notes:
+  - 'Re-read 2026-12-16: QUL''s licence tab no longer says it has no copyright information; it now says the licence is not yet confirmed and asks users to treat the resource as all rights reserved until it is. The other pages read here are unchanged. Nothing in the chain grants a right; the basis stays the author''s public-domain status (D22).'
   - 'Author d. 774 AH / 1373 CE: public domain everywhere; no licence is offered or needed for the author''s words.'
   - QUL gives no copyright information and no edition, and works.yaml cites none — unlike the lexica, whose edition is cited. The inline footnotes we strip show the text comes from a modern critical edition, so the D22 edition question applies here too.
   - 'Owner: have the edition identified and cited, or accept the risk, under D22; no stated term requires anything further.'
@@ -1385,15 +1388,15 @@ licences:
   - https://qul.tarteel.ai/resources/23/copyright
   - https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json
   - https://qul.tarteel.ai/faq
-  fetched: '2026-10-03'
+  fetched: '2026-12-16'
   page_sha256:
     https://qul.tarteel.ai/resources/tafsir/23: 27ed71285391b66dd81c92340d3171fed972523cde55111112b4245a2c113241
-    https://qul.tarteel.ai/resources/23/copyright: a28275d35b4272666b3e84ebb52d2d072ed823c24aae0d3b1b91c7a398792f6d
+    https://qul.tarteel.ai/resources/23/copyright: 709df82df6f6b8922372fde2deebd47d253e21308679eb4cafaefd3aae3b6ca4
     https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json: f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06
     https://qul.tarteel.ai/faq: 04294627b9d0fc07a59017243cedaac341b4e7abd92651da21f9d1196e875078
   clauses:
   - topic: other
-    quote: We don’t have copyright information for this resource.
+    quote: We have not confirmed the licence of this resource yet. Until we do, treat it as all rights reserved and check its terms with the publisher before you use it.
     url: https://qul.tarteel.ai/resources/23/copyright
   - topic: other
     quote: '"slug": "ar-tafseer-al-qurtubi", "source": "https://qul.tarteel.ai/resources/tafsir/23"'
@@ -1404,6 +1407,7 @@ licences:
   our_use: Detailed tafsir shown in the reader (QUL 23 via tafsir_api v1.2.2), with the modern editor's inline footnotes ([[…]]) stripped at build (D22); served by the public API; not in the bulk release.
   status: attention
   notes:
+  - 'Re-read 2026-12-16: QUL''s licence tab no longer says it has no copyright information; it now says the licence is not yet confirmed and asks users to treat the resource as all rights reserved until it is. The other pages read here are unchanged. Nothing in the chain grants a right; the basis stays the author''s public-domain status (D22).'
   - 'Author d. 671 AH / 1273 CE: public domain everywhere; no licence is offered or needed for the author''s words.'
   - QUL gives no copyright information and no edition, and works.yaml cites none — unlike the lexica, whose edition is cited. The inline footnotes we strip show the text comes from a modern critical edition, so the D22 edition question applies here too.
   - 'Owner: have the edition identified and cited, or accept the risk, under D22; no stated term requires anything further.'
@@ -1414,15 +1418,15 @@ licences:
   - https://qul.tarteel.ai/resources/37/copyright
   - https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json
   - https://qul.tarteel.ai/faq
-  fetched: '2026-10-03'
+  fetched: '2026-12-16'
   page_sha256:
     https://qul.tarteel.ai/resources/tafsir/37: f3861fbd8886309dd76c7ffe0c8d44151518b047f23816917f5da2af536d5be3
-    https://qul.tarteel.ai/resources/37/copyright: 8021385cfa47a6f1b131f7ce8b6330f9b759d05dcce8cc86ed2fad0c630e9bb0
+    https://qul.tarteel.ai/resources/37/copyright: d0b808b1ea7520f8afa15feb0854e8615d8d4914e5fe380bb3476fe40adb27c4
     https://raw.githubusercontent.com/spa5k/tafsir_api/eb82bb6294efe30ad5c135c03b1864afaa70e855/tafsir/editions.json: f02c69bc447c7e1c6d388db27606ff83bc909cc269c22d565a109dfb9d747b06
     https://qul.tarteel.ai/faq: 04294627b9d0fc07a59017243cedaac341b4e7abd92651da21f9d1196e875078
   clauses:
   - topic: other
-    quote: We don’t have copyright information for this resource.
+    quote: We have not confirmed the licence of this resource yet. Until we do, treat it as all rights reserved and check its terms with the publisher before you use it.
     url: https://qul.tarteel.ai/resources/37/copyright
   - topic: other
     quote: '"slug": "ar-tafsir-al-tabari", "source": "https://qul.tarteel.ai/resources/tafsir/37"'
@@ -1433,6 +1437,7 @@ licences:
   our_use: Detailed tafsir shown in the reader (QUL 37 via tafsir_api v1.2.2), with the modern editor's inline footnotes ([[…]]) stripped at build (D22); served by the public API; not in the bulk release.
   status: attention
   notes:
+  - 'Re-read 2026-12-16: QUL''s licence tab no longer says it has no copyright information; it now says the licence is not yet confirmed and asks users to treat the resource as all rights reserved until it is. The other pages read here are unchanged. Nothing in the chain grants a right; the basis stays the author''s public-domain status (D22).'
   - 'Author d. 310 AH / 923 CE: public domain everywhere; no licence is offered or needed for the author''s words.'
   - QUL gives no copyright information and no edition, and works.yaml cites none — unlike the lexica, whose edition is cited. The inline footnotes we strip show the text comes from a modern critical edition, so the D22 edition question applies here too.
   - 'Owner: have the edition identified and cited, or accept the risk, under D22; no stated term requires anything further.'
