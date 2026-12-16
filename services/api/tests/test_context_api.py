@@ -220,7 +220,8 @@ def test_without_a_context_the_sources_groupings_are_shown_and_none_is_called_th
         tafsir = accounts.q(
             conn,
             """select work_id, verse_from, verse_to from content.work_passages where work_id in
-               ('saadi', 'wahidi-wasit', 'baghawi', 'ibn-kathir', 'qurtubi', 'tabari') and verse_from <= :v
+               ('saadi', 'wahidi-wasit', 'baghawi', 'ibn-kathir', 'qurtubi', 'tabari', 'ibn-ashur', 'zilal', 'darwaza')
+               and verse_from <= :v
                and verse_to >= :v
                and verse_to > verse_from""",
             {"v": v["id"]},
