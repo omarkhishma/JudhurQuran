@@ -305,7 +305,7 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
     sources hold the word whole (counted in Postgres, marks aside) and more by its stems (والصبر, بالصبر); each verse
     once, counted once, paged to the end; up to three sources a verse, each credited to its work with the words marked;
     English finds the translations alone; a verse reference asks nothing of them. A book keyed by citation (al-Saʿdī's
-    rules) is not among the sources: its words are about the rule, not the verse it quotes (D-TAF1)."""
+    rules, Ibn Taymiyya's Daqāʾiq) is not among the sources: its words are about the rule, not the verse it quotes (D-TAF1)."""
     from jadhr_api.db import connect, rows, scalar
 
     marks = "[" + chr(0x064B) + "-" + chr(0x065F) + chr(0x0670) + chr(0x0640) + "]"
@@ -348,7 +348,7 @@ def test_the_meanings_are_searched_in_the_sources_words() -> None:
                            where w.keyed_by = 'passage') + (select count(*) from content.gharib_meanings)""",
             )
         )
-    assert len(held) > 50 and held_en and cited == {"saadi-qawaid"}
+    assert len(held) > 50 and held_en and cited == {"saadi-qawaid", "daqaiq"}
     assert searchindex.status()["indices"]["meanings"]["documents"] == docs
 
     def every(q: str) -> list[dict]:
