@@ -814,7 +814,8 @@
     "tafsirNotNamed": "This tafsir does not name the word as it is written here.",
     "noCitation": "The author does not quote this verse in this book.",
     "citedInRules": "{count, plural, one {Quoted in one rule} other {Quoted in {n} rules}}",
-    "toCitation": "To where the verse is quoted"
+    "toCitation": "To where the verse is quoted",
+    "toVersePlace": "To where it takes up this verse"
   },
   "roots": {
     "indexTitle": "Roots of the Quran",

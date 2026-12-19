@@ -7,6 +7,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { cnt, verseRef } from "@/lib/format";
 import { getJSON } from "@/lib/reader/api";
 import { findWord } from "@/lib/reader/findWord";
+import { versePlace } from "@/lib/reader/versePlace";
 import { usePrefs, useReader } from "@/lib/reader/store";
 import type { Commentary, CommentaryPassage, Work } from "@/lib/types";
 
@@ -140,9 +141,7 @@ export function TafsirSection({ verseKey }: { verseKey: string }) {
                     {p.verse_from !== p.verse_to && (
                       <p className="text-[12px] text-t3">{t("passageRange", { from: verseRef(p.verse_from, locale), to: verseRef(p.verse_to, locale) })}</p>
                     )}
-                    <div className="ar-classical whitespace-pre-line text-[17px] leading-[2.05] text-t1" dir="rtl" lang="ar">
-                      <Marked text={p.text} word={word} />
-                    </div>
+                    <PassageText passage={p} verseKey={verseKey} word={word} />
                     {p.footnotes && (
                       <details className="tafsir-notes">
                         <summary className="more-toggle cursor-pointer text-t3">{t("footnotes")}</summary>
@@ -173,6 +172,39 @@ export function TafsirSection({ verseKey }: { verseKey: string }) {
           <WorkCredit work={trans.work} />
         </section>
       )}
+    </>
+  );
+}
+
+/** A commentary's passage. Where it heads many verses at once and takes this one up at a place of its own (the
+ * print's «[٥]» before the verse, B73), the place is marked and one tap away: Ibn ʿĀshūr's al-Fātiḥa is one passage of
+ * 211,000 characters, and the reader at 1:5 wants «إِيَّاكَ نَعْبُدُ», not the sūra's introduction. */
+function PassageText({ passage, verseKey, word }: { passage: CommentaryPassage; verseKey: string; word: string | null }) {
+  const t = useTranslations("panel");
+  const body = useRef<HTMLDivElement>(null);
+  const many = passage.verse_from !== passage.verse_to;
+  // the verse's everyday text, to know the place by the quotation that follows its number
+  const verse = useQuery({
+    queryKey: ["verse-text", verseKey],
+    enabled: many,
+    staleTime: Infinity,
+    queryFn: () => getJSON<{ text_imlaei: string }>(`/verses/${verseKey}`),
+  });
+  const place = many && verse.data ? versePlace(passage.text, Number(verseKey.split(":")[1]), verse.data.text_imlaei) : null;
+  return (
+    <>
+      {place && (
+        <button
+          type="button"
+          className="btn tafsir-rule-jump self-start"
+          onClick={() => body.current?.querySelector("mark.tafsir-cite")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+        >
+          {t("toVersePlace")}
+        </button>
+      )}
+      <div ref={body} className="ar-classical whitespace-pre-line text-[17px] leading-[2.05] text-t1" dir="rtl" lang="ar">
+        <Marked text={passage.text} word={word} cites={place ? [place] : []} />
+      </div>
     </>
   );
 }

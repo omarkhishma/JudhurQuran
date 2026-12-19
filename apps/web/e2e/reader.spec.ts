@@ -641,6 +641,23 @@ test("the owner's four tafsirs: a sūra's introduction opens its first passage, 
   await expectNoHorizontalScroll(page);
 });
 
+test("a commentary that heads many verses at once is opened at the place it takes this verse up (B73)", async ({ page }) => {
+  await returning(page);
+  // Ibn ʿĀshūr's al-Fātiḥa is one passage of 211,000 characters: at 1:5 the reader is taken to «[٥] إِيَّاكَ نَعْبُدُ»
+  await atVerse(page, "1:5");
+  const p = panel(page);
+  await p.getByRole("group", { name: "اختر التفسير" }).getByRole("button", { name: "ابن عاشور" }).click();
+  const work = p.locator('article[data-work="ibn-ashur"]');
+  const place = work.locator("mark.tafsir-cite");
+  await expect(place).toHaveCount(1);
+  await expect(place).toContainText("[٥]");
+  await work.getByRole("button", { name: "إلى حيث يتناول هذه الآية" }).click();
+  await expect(place).toBeInViewport({ timeout: 15_000 });
+  // a passage over one verse has nothing to jump to
+  await atVerse(page, "2:2");
+  await expect(panel(page).getByRole("button", { name: "إلى حيث يتناول هذه الآية" })).toHaveCount(0);
+});
+
 test("the word opened is marked where each tafsir names it, side by side, and a tafsir that does not says so (B3)", async ({ page }) => {
   await returning(page);
   await page.goto("/quran/1");
