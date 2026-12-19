@@ -35,13 +35,14 @@ from typing import Any
 from .ecosystem.commentary import _surah_of
 from .relations.openiti import clean as openiti_clean
 from .relations.quran import QuranIndex
-from .tafsir_shamela import _letters
+
+# a page that ends on one of these ends a sentence; otherwise the next page runs on after a space (as al-Wasīṭ's)
+from .tafsir_shamela import _ENDS, _letters
 
 Row = tuple[
     int, int, int, str | None, str, str | None, list[list[int]] | None
 ]  # sūra, from, to, heading, text, notes, marks
 
-_ENDS = re.compile(r"[.؟?!:»\"﴾\])،؛]\s*$|ﷺ\s*$")
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 
 
